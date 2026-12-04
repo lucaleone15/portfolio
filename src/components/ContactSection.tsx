@@ -9,13 +9,9 @@ import { Icon } from './Icon';
 import { chipVariants, ContactRow, FloatingField, formRowVariants, RevealHeadline, RevealWords, Signature } from './ContactExtras';
 
 const TOPICS = {
-  fr: ['Projet', 'Collaboration', 'Travail de Bachelor', 'Stage / emploi', 'Autre'],
-  en: ['Project', 'Collaboration', 'Bachelor thesis', 'Internship / job', 'Other'],
+  fr: ['Projet', 'Collaboration', 'Stage / emploi', 'Autre'],
+  en: ['Project', 'Collaboration', 'Internship / job', 'Other'],
 };
-
-/** Fired by the hero's availability line: preselects the "Bachelor thesis" topic. */
-export const PRESELECT_TOPIC_EVENT = 'contact-preselect-topic';
-export const BACHELOR_TOPIC_INDEX = 2;
 
 
 /** `asPage`: on the Contact page, the section's title is the page's h1 */
@@ -90,15 +86,6 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
     });
   }, [lang]);
 
-  useEffect(() => {
-    const onPreselect = (e: Event) => {
-      const index = (e as CustomEvent<number>).detail;
-      setFormData((prev) => ({ ...prev, subject: TOPICS[lang][index] ?? prev.subject }));
-      setTopicMissing(false);
-    };
-    window.addEventListener(PRESELECT_TOPIC_EVENT, onPreselect);
-    return () => window.removeEventListener(PRESELECT_TOPIC_EVENT, onPreselect);
-  }, [lang]);
 
 
   // The address row opens the mail app; this separate button copies it (for webmail users,
@@ -230,14 +217,11 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
         >
           {lang === 'fr' ? (
             <>
-              Un projet, une collaboration, un stage ou un sujet pour mon{' '}
-              <strong className="font-bold text-white">travail de Bachelor</strong> ? Écrivez-moi, je reviens vers vous
-              rapidement.
+              Un projet, une collaboration ou un stage ? Écrivez-moi, je reviens vers vous rapidement.
             </>
           ) : (
             <>
-              A project, a collaboration, an internship or a topic for my{' '}
-              <strong className="font-bold text-white">Bachelor thesis</strong>? Get in touch, I'll get back to you soon.
+              A project, a collaboration or an internship? Get in touch, I'll get back to you soon.
             </>
           )}
         </motion.p>
@@ -262,9 +246,8 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                 (the pointer outline wraps them, like every other button),
                 exposed as a radio group: arrow keys move the choice, Tab enters and leaves the group.
                 Each chip carries a "+" that turns into a tick once chosen, so it reads as an action.
-                Grid, so a second line stays a clean block: phones 2 columns with the long "Bachelor"
-                chip across both; wider screens 3 chips then 2 (6-column grid), each row filling the width,
-                so no single chip looks more important than the others. */}
+                Grid of equal chips: 2 by 2 on phones, one row of 4 on wider screens, so no single
+                chip looks more important than the others. */}
             <motion.div
               {...row(1)}
               role="radiogroup"
@@ -282,7 +265,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                 chooseTopic(TOPICS[lang][next]);
                 chips[next]?.focus();
               }}
-              className="lg:col-span-7 lg:row-start-2 self-center grid grid-cols-2 sm:grid-cols-6 gap-2"
+              className="lg:col-span-7 lg:row-start-2 self-center grid grid-cols-2 sm:grid-cols-4 gap-2"
             >
                     {TOPICS[lang].map((topic, i) => {
                       const selected = formData.subject === topic;
@@ -298,9 +281,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                           aria-checked={selected}
                           tabIndex={tabStop ? 0 : -1}
                           onClick={() => chooseTopic(topic)}
-                          className={`font-syne group h-11 px-2.5 sm:px-3 max-[359px]:text-[13px] inline-flex items-center justify-center gap-1.5 rounded-full border text-sm font-bold whitespace-nowrap ${
-                            i === 2 ? 'col-span-2' : i < 2 ? 'sm:col-span-2' : 'sm:col-span-3'
-                          } transition-[background-color,border-color,color,scale] duration-200 active:scale-[0.97] cursor-pointer ${
+                          className={`font-syne group h-11 px-2.5 sm:px-3 max-[359px]:text-[13px] inline-flex items-center justify-center gap-1.5 rounded-full border text-sm font-bold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-200 active:scale-[0.97] cursor-pointer ${
                             selected
                               ? 'bg-white border-white text-[var(--accent-light)]'
                               : `bg-transparent text-white hover:bg-white/15 hover:border-white ${topicMissing ? 'border-white' : 'border-white/50'}`

@@ -523,14 +523,14 @@
     },
     "contact": {
       "title": {
-        "fr": "Contacter Luca Leone · Travail de Bachelor, stage, projet",
-        "en": "Contact Luca Leone · Bachelor thesis, internship, project",
-        "enOf": "535878af"
+        "fr": "Contacter Luca Leone · Projet, stage, collaboration",
+        "en": "Contact Luca Leone · Project, internship, collaboration",
+        "enOf": "da0dba14"
       },
       "description": {
-        "fr": "Écrivez à Luca Leone pour un travail de Bachelor, un stage, un emploi ou un projet en communication digitale, UX/UI ou web.",
-        "en": "Write to Luca Leone about a Bachelor thesis, an internship, a job or a project in digital communication, UX/UI or web development.",
-        "enOf": "3b4f65a9"
+        "fr": "Écrivez à Luca Leone pour un projet, un stage, un emploi ou une collaboration en communication digitale, UX/UI ou web.",
+        "en": "Write to Luca Leone about a project, an internship, a job or a collaboration in digital communication, UX/UI or web development.",
+        "enOf": "42ded2cd"
       }
     },
     "privacy": {
