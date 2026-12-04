@@ -36,7 +36,7 @@ export function fillTemplate(text: string, c: Content, lang: Language, escape: (
 /** A value inside a JSON string: quotes and backslashes escaped */
 const jsonString = (v: string) => JSON.stringify(v).slice(1, -1);
 
-const KIND_FR = { pro: 'Expérience professionnelle', 'school-client': 'Projet académique avec un vrai client', school: 'Projet académique' };
+const KIND_FR = { pro: 'Expérience professionnelle', personal: 'Projet personnel', 'school-client': 'Projet académique avec un vrai client', school: 'Projet académique' };
 
 /** The numbered project list of llms.txt: each project's own entry, or one built from its card */
 export function llmsProjectsBlock(c: Content): string {

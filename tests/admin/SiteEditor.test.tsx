@@ -42,5 +42,5 @@ test('contact: replacing the CV updates contact.cv', async () => {
 
 test('SEO: the {N} placeholder is explained with its current value', () => {
   render(<Harness tab="seo" onSite={() => {}} />);
-  expect(screen.getByText(/Six projets de Luca Leone/)).toBeTruthy();
+  expect(screen.getByText(/Sept projets de Luca Leone/)).toBeTruthy();
 });

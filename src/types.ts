@@ -13,7 +13,7 @@ export interface ProjectLogo {
 
 export interface Project {
   id: string;
-  kind: 'pro' | 'school-client' | 'school';
+  kind: 'pro' | 'personal' | 'school-client' | 'school';
   name: string;
   number: string;
   subtitle: string;

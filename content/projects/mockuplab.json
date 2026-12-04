@@ -1,0 +1,983 @@
+{
+  "id": "mockuplab",
+  "kind": "personal",
+  "name": "MockupLab",
+  "number": "07",
+  "year": "2026",
+  "published": "2026-11-26",
+  "imageUrl": "/images/mockuplab-apercu.webp",
+  "stack": [
+    {
+      "fr": "Produit web",
+      "en": "Web product",
+      "enOf": "45b2786c"
+    },
+    {
+      "fr": "3D temps réel (Three.js)",
+      "en": "Real-time 3D (Three.js)",
+      "enOf": "fee69581"
+    },
+    {
+      "fr": "React & TypeScript",
+      "en": "React & TypeScript",
+      "enOf": "e7efbf39"
+    },
+    {
+      "fr": "UX/UI design",
+      "en": "UX/UI design",
+      "enOf": "6c8d968b"
+    },
+    {
+      "fr": "SEO & lancement",
+      "en": "SEO & launch",
+      "enOf": "800e9c1f"
+    }
+  ],
+  "accentColor": "#2A62F0",
+  "accentColorDark": "#4B8BFF",
+  "logo": {
+    "src": "/images/logos/mockuplab.webp",
+    "srcDark": "/images/logos/mockuplab-dark.webp",
+    "width": 810,
+    "height": 160,
+    "display": 30
+  },
+  "video": "/videos/mockuplab-dive.mp4",
+  "card": {
+    "subtitle": {
+      "fr": "Générateur de mock-ups 3D, gratuit et dans le navigateur",
+      "en": "A free 3D mock-up generator that runs in the browser",
+      "enOf": "c1cb8480"
+    },
+    "category": {
+      "fr": "Produit web",
+      "en": "Web product",
+      "enOf": "45b2786c"
+    },
+    "hook": {
+      "fr": "Fini les trois mêmes mock-ups.",
+      "en": "No more of the same three mock-ups.",
+      "enOf": "34d22e51"
+    },
+    "badge": {
+      "fr": "Projet solo",
+      "en": "Solo project",
+      "enOf": "2246846a"
+    },
+    "summary": {
+      "fr": "Un outil que j’ai conçu et mis en ligne pour mettre n’importe quel design en scène sur de vrais appareils, en 3D, en quelques secondes.",
+      "en": "A tool I designed and launched to stage any design on real devices, in 3D, in a few seconds.",
+      "enOf": "4856870d"
+    },
+    "overview": {
+      "fr": "Projet personnel né en faisant ce portfolio : on glisse une capture, elle se pose sur un téléphone, un ordinateur ou une affiche, dans un vrai studio photo, et on exporte une image 4K ou une vidéo. Gratuit, sans compte, et rien ne quitte l’ordinateur.",
+      "en": "A personal project born while building this portfolio: drop a screenshot, it lands on a phone, a laptop or a poster, in a real photo studio, and you export a 4K image or a video. Free, no account, and nothing leaves your computer.",
+      "enOf": "a759fa07"
+    }
+  },
+  "seo": {
+    "title": {
+      "fr": "MockupLab : mock-ups 3D gratuits dans le navigateur | Luca Leone",
+      "en": "MockupLab: free 3D mock-ups in the browser | Luca Leone",
+      "enOf": "362535d7"
+    },
+    "description": {
+      "fr": "MockupLab, l’outil que j’ai conçu et développé : un studio photo 3D dans le navigateur pour mettre ses designs sur de vrais appareils, en 4K.",
+      "en": "MockupLab, the tool I designed and built: a 3D photo studio in the browser that puts your designs on real devices, in 4K.",
+      "enOf": "dfd7f149"
+    },
+    "llms": "**[MockupLab](https://luca-leone.ch/projets/mockuplab)** (2026) :\n   - *Type* : Projet personnel, en ligne sur https://mockuplab.luca-leone.ch (code source ouvert, licence MIT : https://github.com/lucaleone15/MockupLab).\n   - *Description* : générateur de mock-ups 3D gratuit qui tourne entièrement dans le navigateur : on dépose une capture, elle s'affiche sur un téléphone, un ordinateur, une tablette ou un support imprimé (affiche, flyer, carte de visite, magazine) dans un studio photo réglable, puis on exporte une image jusqu'en 4K (PNG, JPG, WebP) ou une vidéo (MP4, GIF). Trois modes : Studio, Rapide, Projet. En français et en anglais, installable et utilisable hors ligne.\n   - *Rôle* : Conception, design, développement et lancement, seul, en binôme avec l'assistant de programmation Claude Code.\n   - *Résultat* : environ 2 mois de développement, plus de 200 versions publiées ; tous les mock-ups du portfolio de Luca Leone sont faits avec MockupLab ; à son annonce sur LinkedIn, plusieurs personnes ont dit l'avoir déjà utilisé pour leur propre portfolio, en disant y avoir gagné beaucoup de temps.\n   - *Outils* : React, TypeScript, Three.js (React Three Fiber), Tailwind CSS, Vite."
+  },
+  "study": {
+    "kicker": {
+      "fr": "Produit web · 3D dans le navigateur",
+      "en": "Web product · 3D in the browser",
+      "enOf": "5c4298f9"
+    },
+    "title": {
+      "fr": "MockupLab",
+      "en": "MockupLab",
+      "enOf": "447df5d5"
+    },
+    "hook": {
+      "fr": "Un beau mock-up, c’était des heures de calques ou un modèle payant. Il fallait que ça prenne trente secondes.",
+      "en": "A good mock-up used to mean hours of layers or a paid template. It had to take thirty seconds.",
+      "enOf": "0168d43b"
+    },
+    "intro": {
+      "fr": "J’ai conçu, développé et mis en ligne un studio photo 3D qui tourne dans le navigateur : on glisse une capture, on choisit l’appareil, le décor et la lumière, et on télécharge une image 4K ou une vidéo.",
+      "en": "I designed, built and launched a 3D photo studio that runs in the browser: drop a screenshot, pick the device, the set and the light, and download a 4K image or a video.",
+      "enOf": "23c711e5"
+    },
+    "meta": [
+      {
+        "label": {
+          "fr": "Contexte",
+          "en": "Context",
+          "enOf": "4debab7b"
+        },
+        "value": {
+          "fr": "Projet personnel",
+          "en": "Personal project",
+          "enOf": "2b421343"
+        }
+      },
+      {
+        "label": {
+          "fr": "Année",
+          "en": "Year",
+          "enOf": "26a73d12"
+        },
+        "value": {
+          "fr": "2026",
+          "en": "2026",
+          "enOf": "40293d93"
+        }
+      },
+      {
+        "label": {
+          "fr": "Durée",
+          "en": "Duration",
+          "enOf": "2e6ca78a"
+        },
+        "value": {
+          "fr": "Octobre – novembre 2026",
+          "en": "October – November 2026",
+          "enOf": "b6ce8efa"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mon rôle",
+          "en": "My role",
+          "enOf": "4f1073ea"
+        },
+        "value": {
+          "fr": "Concept, design, développement et lancement",
+          "en": "Concept, design, development and launch",
+          "enOf": "3ca803e1"
+        }
+      },
+      {
+        "label": {
+          "fr": "Équipe",
+          "en": "Team",
+          "enOf": "b3e19a1e"
+        },
+        "value": {
+          "fr": "Projet solo",
+          "en": "Solo project",
+          "enOf": "2246846a"
+        }
+      },
+      {
+        "label": {
+          "fr": "Outils",
+          "en": "Tools",
+          "enOf": "e7781d3b"
+        },
+        "value": {
+          "fr": "React, Three.js, Tailwind CSS, Vite",
+          "en": "React, Three.js, Tailwind CSS, Vite",
+          "enOf": "5773bf40"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "fr": "Ouvrir MockupLab",
+          "en": "Open MockupLab",
+          "enOf": "ea331b9c"
+        },
+        "href": "https://mockuplab.luca-leone.ch/"
+      },
+      {
+        "label": {
+          "fr": "Code source sur GitHub",
+          "en": "Source code on GitHub",
+          "enOf": "b8d2544a"
+        },
+        "href": "https://github.com/lucaleone15/MockupLab"
+      }
+    ],
+    "sources": [
+      {
+        "label": {
+          "fr": "MockupLab, le site",
+          "en": "MockupLab, the site",
+          "enOf": "5e57b0a1"
+        },
+        "href": "https://mockuplab.luca-leone.ch/"
+      },
+      {
+        "label": {
+          "fr": "MockupLab, le code source (licence MIT)",
+          "en": "MockupLab, the source code (MIT licence)",
+          "enOf": "3dd51ac0"
+        },
+        "href": "https://github.com/lucaleone15/MockupLab"
+      },
+      {
+        "label": {
+          "fr": "Three.js, la 3D dans le navigateur",
+          "en": "Three.js, 3D in the browser",
+          "enOf": "5476eedb"
+        },
+        "href": "https://threejs.org/"
+      },
+      {
+        "label": {
+          "fr": "React Three Fiber",
+          "en": "React Three Fiber",
+          "enOf": "701859be"
+        },
+        "href": "https://r3f.docs.pmnd.rs/"
+      }
+    ],
+    "brief": [
+      {
+        "label": {
+          "fr": "Le problème",
+          "en": "The problem",
+          "enOf": "e89fc97b"
+        },
+        "text": {
+          "fr": "Les mock-ups qu’on trouve sont payants, figés ou tous pareils.",
+          "en": "The mock-ups out there are paid, rigid or all alike.",
+          "enOf": "8d6341c2"
+        }
+      },
+      {
+        "label": {
+          "fr": "Ma réponse",
+          "en": "My answer",
+          "enOf": "24ca2121"
+        },
+        "text": {
+          "fr": "Un studio 3D gratuit où l’on compose sa scène, dans le navigateur.",
+          "en": "A free 3D studio where you compose your own scene, in the browser.",
+          "enOf": "db793ccb"
+        }
+      },
+      {
+        "label": {
+          "fr": "Le résultat",
+          "en": "The result",
+          "enOf": "4f44b406"
+        },
+        "text": {
+          "fr": "En ligne, et déjà utilisé par d’autres pour leur propre portfolio.",
+          "en": "Live, and already used by others for their own portfolio.",
+          "enOf": "af5e4266"
+        }
+      }
+    ],
+    "sections": [
+      {
+        "id": "probleme",
+        "nav": {
+          "fr": "Le problème",
+          "en": "The problem",
+          "enOf": "e89fc97b"
+        },
+        "title": {
+          "fr": "Toujours les trois mêmes mock-ups",
+          "en": "Always the same three mock-ups",
+          "enOf": "ce255b62"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Tout a commencé en faisant ce portfolio. Pour montrer mes projets, il me fallait des mock-ups. Sur Figma, ceux qu’on trouve ont une direction artistique qui ne colle pas forcément au projet, et le choix est limité : on finit avec huit projets présentés avec les huit mêmes images, ou avec une seule image par projet, et tant pis.",
+              "en": "It all started while building this portfolio. To show my projects, I needed mock-ups. The ones you find for Figma have an art direction that rarely fits the project, and the choice is narrow: you end up with eight projects shown with the same eight pictures, or with a single picture per project, and too bad.",
+              "enOf": "049d01da"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Photoshop, ce n’est pas mieux : c’est peu pratique et chaque image prend un temps fou. Les générateurs en ligne, eux, sont souvent payants, limités ou couverts de filigranes, et la plupart envoient les images sur leurs serveurs.",
+              "en": "Photoshop isn’t better: it’s awkward and every picture takes ages. Online generators are often paid, limited or covered in watermarks, and most of them upload your images to their servers.",
+              "enOf": "7391b443"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Je voulais l’inverse : un outil gratuit où l’on glisse une capture et où l’on obtient, en quelques secondes, une image qui a l’air photographiée, prête pour un portfolio, un client ou un post.",
+              "en": "I wanted the opposite: a free tool where you drop a screenshot and get, in a few seconds, a picture that looks photographed, ready for a portfolio, a client or a post.",
+              "enOf": "ebd68b05"
+            }
+          },
+          {
+            "type": "image",
+            "image": {
+              "src": "/images/case/mockuplab/hero-still.webp",
+              "width": 1600,
+              "height": 900,
+              "alt": {
+                "fr": "Un ordinateur portable et un téléphone affichant des designs, rendus par MockupLab sur un fond bleu nuit",
+                "en": "A laptop and a phone showing designs, rendered by MockupLab on a night-blue background",
+                "enOf": "31ed870d"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "idee",
+        "nav": {
+          "fr": "L’idée",
+          "en": "The idea",
+          "enOf": "18484b59"
+        },
+        "title": {
+          "fr": "Un studio photo, pas un catalogue de modèles",
+          "en": "A photo studio, not a template catalogue",
+          "enOf": "77962225"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "La plupart des outils proposent des scènes figées : on choisit un modèle, on remplace l’écran, c’est tout. J’ai pris le contre-pied : on pose son visuel, puis on compose sa scène comme on veut, avec un rendu 3D qui suit chaque réglage en direct. Deux mots ont guidé tout le projet : la liberté et l’immédiat.",
+              "en": "Most tools offer fixed scenes: you pick a template, swap the screen, and that’s it. I went the other way: you place your visual, then compose your scene however you like, with a 3D render that follows every setting live. Two words guided the whole project: freedom and immediacy.",
+              "enOf": "96761988"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "L’interface est pensée comme du matériel de studio : discrète, claire, précise, pour que rien ne fasse concurrence au design de la personne. Une seule couleur, un bleu, et aucune autre teinte dans l’interface : la couleur vient des designs et des fonds. Le logo reprend l’idée : un téléphone debout, et sa copie plus claire derrière lui pour la profondeur, la « 3D ».",
+              "en": "The interface is designed like studio equipment: quiet, clear, precise, so that nothing competes with the person’s design. A single colour, one blue, and no other hue in the interface: colour comes from the designs and backgrounds. The logo follows the same idea: an upright phone, with a lighter copy behind it for depth, the “3D”.",
+              "enOf": "b8d993a0"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Même règle pour les images qui présentent l’outil : uniquement de vrais rendus faits avec MockupLab, sur des fonds de studio propres, sans accessoires. L’appareil et le design sont le sujet.",
+              "en": "Same rule for the pictures that present the tool: only real renders made with MockupLab, on clean studio backdrops, with no props. The device and the design are the subject.",
+              "enOf": "7355455f"
+            }
+          }
+        ]
+      },
+      {
+        "id": "outil",
+        "nav": {
+          "fr": "L’outil",
+          "en": "The tool",
+          "enOf": "e89728df"
+        },
+        "title": {
+          "fr": "Trois façons de créer",
+          "en": "Three ways to create",
+          "enOf": "c4eaf748"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Tout le monde n’a pas le même besoin : certains veulent régler chaque détail, d’autres veulent juste une belle image tout de suite, d’autres encore préparent tous les visuels d’un client. MockupLab a donc trois modes, qui partagent les mêmes appareils et le même moteur de rendu.",
+              "en": "Not everyone needs the same thing: some want to tune every detail, others just want a good picture right away, others are preparing all of a client’s visuals. So MockupLab has three modes, which share the same devices and the same render engine.",
+              "enOf": "cba0bd66"
+            }
+          },
+          {
+            "type": "steps",
+            "frame": "mockup",
+            "steps": [
+              {
+                "text": {
+                  "fr": "La page d’accueil va droit au but : « Le studio photo de tes designs. » On ouvre le Studio ou on importe une capture, sans compte ni installation. On peut aussi déposer ou coller une image n’importe où sur la page : le Studio s’ouvre avec le mock-up déjà fait.",
+                  "en": "The home page gets straight to the point: “The photo studio for your designs.” You open the Studio or import a screenshot, with no account and nothing to install. You can also drop or paste an image anywhere on the page: the Studio opens with the mock-up already made.",
+                  "enOf": "d51d9ea3"
+                },
+                "image": {
+                  "src": "/images/case/mockuplab/app-landing-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "La page d’accueil de MockupLab sur un ordinateur portable",
+                    "en": "MockupLab’s home page on a laptop",
+                    "enOf": "810e7dba"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "fr": "Le Studio : sa scène 3D réglée dans le moindre détail. Appareils, fond uni ou en dégradé, studio photo, podium ou vraie table, lumière, caméra, textes, kit de marque et vidéo. Plusieurs appareils se rangent tout seuls, et « Varier ma scène » propose d’autres angles et d’autres lumières en gardant les images.",
+                  "en": "The Studio: your 3D scene, tuned down to the last detail. Devices, a plain or gradient background, a photo studio, podium or real table, light, camera, text, brand kit and video. Several devices arrange themselves, and “Vary my scene” suggests other angles and lighting while keeping the images.",
+                  "enOf": "a4b58c79"
+                },
+                "image": {
+                  "src": "/images/case/mockuplab/app-studio-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "Le Studio de MockupLab, panneau Décor ouvert, avec un ordinateur et un téléphone dans la scène",
+                    "en": "MockupLab’s Studio with the Set panel open, a laptop and a phone in the scene",
+                    "enOf": "ba08d0e8"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "fr": "Rapide : une seule image, une couleur de fond, et une galerie de mock-ups tout faits, de face, de trois quarts, sur un podium, vus de dessus, en gros plan. On choisit, on télécharge.",
+                  "en": "Quick: one image, a background colour, and a gallery of ready-made mock-ups: front-on, three-quarter, on a podium, from above, close-up. Pick one, download it.",
+                  "enOf": "847b1a28"
+                },
+                "image": {
+                  "src": "/images/case/mockuplab/app-rapide-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "Le mode Rapide : une grille de mock-ups générés à partir d’une image",
+                    "en": "Quick mode: a grid of mock-ups generated from one image",
+                    "enOf": "ae38d460"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "fr": "Projet : tous les visuels d’un client en un pack assorti, avec sa planche de présentation. La palette est tirée des images elles-mêmes, puis ajustable couleur par couleur. Chaque export garde ses réglages pour être repris plus tard.",
+                  "en": "Project: all of a client’s visuals in one matching pack, with its presentation board. The palette is taken from the images themselves, then adjustable colour by colour. Every export keeps its settings so it can be picked up later.",
+                  "enOf": "4375dbc3"
+                },
+                "image": {
+                  "src": "/images/case/mockuplab/app-projet-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "Le mode Projet : un pack de visuels assortis pour un client",
+                    "en": "Project mode: a matching pack of visuals for a client",
+                    "enOf": "42c7613f"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rendus",
+        "nav": {
+          "fr": "Les rendus",
+          "en": "The renders",
+          "enOf": "f843f256"
+        },
+        "title": {
+          "fr": "Ce qui en sort",
+          "en": "What comes out",
+          "enOf": "4c473721"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Téléphones, tablettes, ordinateurs, écrans, montre, fenêtre de navigateur, mais aussi tout ce qui s’imprime : affiches, flyers, cartes de visite, magazines, livres, badges, roll-up, et même des objets comme un mug, une bouteille ou un t-shirt. Chaque support est à son vrai format, et on peut importer son propre modèle 3D.",
+              "en": "Phones, tablets, laptops, monitors, a watch, a browser window, and everything that gets printed too: posters, flyers, business cards, magazines, books, badges, roll-up banners, and even objects like a mug, a bottle or a T-shirt. Each one is at its real size, and you can import your own 3D model.",
+              "enOf": "c72183c1"
+            }
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": 34,
+                "label": {
+                  "fr": "supports à mettre en scène",
+                  "en": "objects to stage",
+                  "enOf": "b2e045b4"
+                }
+              },
+              {
+                "value": 13,
+                "label": {
+                  "fr": "mouvements de caméra pour la vidéo",
+                  "en": "camera moves for video",
+                  "enOf": "32dcf352"
+                }
+              },
+              {
+                "value": 4,
+                "suffix": {
+                  "fr": "K",
+                  "en": "K",
+                  "enOf": "ce0c068a"
+                },
+                "label": {
+                  "fr": "en image, PNG, JPG ou WebP",
+                  "en": "for images, PNG, JPG or WebP",
+                  "enOf": "421804bf"
+                }
+              }
+            ],
+            "source": {
+              "fr": "Catalogue et réglages d’export de MockupLab, novembre 2026",
+              "en": "MockupLab’s catalogue and export settings, November 2026",
+              "enOf": "6dc8f675"
+            }
+          },
+          {
+            "type": "gallery",
+            "cols": 2,
+            "items": [
+              {
+                "src": "/images/case/mockuplab/devices-phones.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": {
+                  "fr": "Trois téléphones en éventail affichant des écrans d’application",
+                  "en": "Three phones fanned out, showing app screens",
+                  "enOf": "934c220d"
+                }
+              },
+              {
+                "src": "/images/case/mockuplab/devices-print.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": {
+                  "fr": "Des prints posés à plat : affiche, cartes de visite et magazine",
+                  "en": "Print pieces laid flat: a poster, business cards and a magazine",
+                  "enOf": "2b4c14f2"
+                }
+              },
+              {
+                "src": "/images/case/mockuplab/studio-podium.webp",
+                "width": 1600,
+                "height": 900,
+                "alt": {
+                  "fr": "Un téléphone sur un podium dans un studio photo",
+                  "en": "A phone on a podium in a photo studio",
+                  "enOf": "237bb2ac"
+                }
+              },
+              {
+                "src": "/images/case/mockuplab/motion-still.webp",
+                "width": 1280,
+                "height": 720,
+                "alt": {
+                  "fr": "Un ordinateur portable en plein mouvement de caméra",
+                  "en": "A laptop mid camera move",
+                  "enOf": "dafd7d17"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Pour les réseaux, le visuel peut s’afficher dans un post, une story ou un Reel, avec le nom du compte et la légende, sur un vrai téléphone. Et chaque scène peut devenir un petit film : rotation, travelling, plongée dans l’écran, avec flou de mouvement.",
+              "en": "For social media, the visual can appear inside a post, a story or a Reel, with the account name and caption, on a real phone. And every scene can become a short film: turntable, tracking shot, a dive into the screen, with motion blur.",
+              "enOf": "4310b11f"
+            }
+          },
+          {
+            "type": "video",
+            "src": "/images/case/mockuplab/motion.mp4",
+            "poster": "/images/case/mockuplab/motion-still.webp",
+            "width": 1280,
+            "height": 720,
+            "caption": {
+              "fr": "Un plan vidéo exporté par MockupLab, en MP4 ; le GIF est aussi possible.",
+              "en": "A video shot exported by MockupLab, as MP4; GIF works too.",
+              "enOf": "eb31973c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "iterations",
+        "nav": {
+          "fr": "Les itérations",
+          "en": "Iterations",
+          "enOf": "25742935"
+        },
+        "title": {
+          "fr": "Construire vite, puis enlever",
+          "en": "Build fast, then take away",
+          "enOf": "0bade5eb"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "La première version complète est sortie en trois jours, en neuf étapes : un téléphone et l’export d’image, puis tous les appareils, le décor et la lumière, les compositions à plusieurs appareils, le print, les variantes, et enfin la vidéo. Tout marchait. Mais tout était là en même temps.",
+              "en": "The first complete version came out in three days, in nine steps: a phone and image export, then every device, the set and the light, multi-device compositions, print, variants, and finally video. Everything worked. But everything was there at once.",
+              "enOf": "3e7edb21"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "En m’en servant pour de vrai, le constat était clair : trop de réglages au premier coup d’œil. J’ai donc fait plusieurs tours où la règle était d’enlever plutôt que d’ajouter : chaque page devait montrer moins de choses qu’avant.",
+              "en": "Using it for real, the verdict was clear: too many settings at first glance. So I did several rounds where the rule was to remove rather than add: every page had to show fewer things than before.",
+              "enOf": "b25bfc04"
+            }
+          },
+          {
+            "type": "quote",
+            "text": {
+              "fr": "Il y a trop d’options, c’est pas clair. Le plus important, c’est de mettre la couleur de fond.",
+              "en": "There are too many options, it’s not clear. The most important thing is setting the background colour.",
+              "enOf": "26a1ac8a"
+            },
+            "source": {
+              "fr": "Mes notes de test, 20 octobre 2026",
+              "en": "My test notes, 20 October 2026",
+              "enOf": "2b1074ae"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Ce tour a retiré un mode entier, replié les réglages fins sous « Paramètres avancés », réduit la lumière à des ambiances, réuni l’export d’image et de vidéo dans une seule fenêtre, et fait que chaque projet a un nom et retrouve tous ses exports. J’ai aussi fait une app de bureau pour Mac et Windows, puis je l’ai retirée : le site s’installe déjà comme une app et marche hors ligne, une seule version suffit.",
+              "en": "That round removed an entire mode, folded fine-tuning under “Advanced settings”, cut lighting down to moods, put image and video export in a single window, and made every project have a name and find all its exports again. I also built a desktop app for Mac and Windows, then removed it: the site already installs like an app and works offline, one version is enough.",
+              "enOf": "8a1312f0"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Dernière étape avant le lancement : le téléphone. Le lien allait circuler sur LinkedIn, qu’on lit surtout sur mobile, alors l’éditeur devait marcher entièrement au doigt. Pas de version simplifiée à côté : la même interface, qui se réorganise sous 768 px, avec les pages du Studio en barre d’onglets en bas.",
+              "en": "Last step before launch: the phone. The link was going to circulate on LinkedIn, which people mostly read on mobile, so the editor had to work entirely by touch. No separate simplified version: the same interface, rearranged below 768 px, with the Studio’s pages as a tab bar at the bottom.",
+              "enOf": "c81d599a"
+            }
+          },
+          {
+            "type": "image",
+            "image": {
+              "src": "/images/case/mockuplab/app-mobile-mockup.webp",
+              "width": 1600,
+              "height": 1200,
+              "alt": {
+                "fr": "L’éditeur de MockupLab sur deux téléphones : le Studio avec sa barre d’onglets, et le mode Rapide",
+                "en": "MockupLab’s editor on two phones: the Studio with its tab bar, and Quick mode",
+                "enOf": "d0bbc4e5"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "technique",
+        "nav": {
+          "fr": "Sous le capot",
+          "en": "Under the hood",
+          "enOf": "fa1592e5"
+        },
+        "title": {
+          "fr": "Tout dans le navigateur",
+          "en": "Everything in the browser",
+          "enOf": "96e0a2f2"
+        },
+        "tone": "accent",
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "La 3D tourne en temps réel avec WebGL, grâce à Three.js et React. Les rendus 4K et les vidéos sont calculés sur l’appareil de la personne : aucun serveur ne reçoit ses images, et ses projets s’enregistrent dans son navigateur. C’est ce qui permet que l’outil soit gratuit sans rien revendre.",
+              "en": "The 3D runs in real time with WebGL, through Three.js and React. 4K renders and videos are computed on the person’s own device: no server ever receives their images, and their projects are saved in their browser. That’s what lets the tool be free without selling anything.",
+              "enOf": "a7e4211f"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Chaque support est construit en code à ses vraies dimensions, avec ses matières et ses reflets, pour rester net jusqu’en 4K. Pour la vidéo, chaque image est rendue plusieurs fois à des instants proches puis moyennée, comme l’obturateur d’une caméra, ce qui donne le flou de mouvement.",
+              "en": "Every object is built in code at its real size, with its materials and reflections, so it stays sharp up to 4K. For video, each frame is rendered several times at nearby instants and then averaged, like a camera shutter, which gives the motion blur.",
+              "enOf": "4a309d74"
+            }
+          },
+          {
+            "type": "architecture",
+            "nodes": [
+              {
+                "title": {
+                  "fr": "Interface",
+                  "en": "Interface",
+                  "enOf": "7d000dd0"
+                },
+                "sub": {
+                  "fr": "React, Tailwind CSS",
+                  "en": "React, Tailwind CSS",
+                  "enOf": "170efe47"
+                },
+                "note": {
+                  "fr": "Studio, Rapide, Projet, en français et en anglais",
+                  "en": "Studio, Quick, Project, in French and English",
+                  "enOf": "c9d059a1"
+                }
+              },
+              {
+                "title": {
+                  "fr": "Scène 3D",
+                  "en": "3D scene",
+                  "enOf": "e7c1b66f"
+                },
+                "sub": {
+                  "fr": "Three.js, React Three Fiber",
+                  "en": "Three.js, React Three Fiber",
+                  "enOf": "19ede255"
+                },
+                "note": {
+                  "fr": "Supports modélisés en code, studio, lumière, caméra",
+                  "en": "Objects modelled in code, studio, light, camera",
+                  "enOf": "5112a573"
+                },
+                "highlight": true
+              },
+              {
+                "title": {
+                  "fr": "Export",
+                  "en": "Export",
+                  "enOf": "e86349d3"
+                },
+                "sub": {
+                  "fr": "Image et vidéo",
+                  "en": "Image and video",
+                  "enOf": "c44e7cf8"
+                },
+                "note": {
+                  "fr": "PNG, JPG, WebP jusqu’en 4K ; MP4 et GIF",
+                  "en": "PNG, JPG, WebP up to 4K; MP4 and GIF",
+                  "enOf": "9e87d8b9"
+                }
+              }
+            ],
+            "links": [
+              {
+                "fr": "décrit la scène",
+                "en": "describes the scene",
+                "enOf": "e3ce1f22"
+              },
+              {
+                "fr": "rend chaque image",
+                "en": "renders each frame",
+                "enOf": "da2610f8"
+              }
+            ],
+            "caption": {
+              "fr": "Tout est calculé sur l’appareil : rien n’est envoyé à un serveur.",
+              "en": "Everything is computed on the device: nothing is sent to a server.",
+              "enOf": "a9f64725"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Pour ne rien casser en avançant vite, 47 scripts de vérification contrôlent l’outil, et quatre parcours automatisés le testent comme le feraient de vraies personnes : une débutante, un graphiste print, une freelance qui prépare un pack client et un créateur vidéo.",
+              "en": "To avoid breaking things while moving fast, 47 check scripts test the tool, and four automated journeys use it the way real people would: a beginner, a print designer, a freelancer preparing a client pack and a video creator.",
+              "enOf": "7147435c"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "J’ai imaginé le design, les fonctionnalités et l’expérience, puis je les ai développés en binôme avec Claude Code, un assistant de programmation : une façon de travailler qui m’a permis d’aller beaucoup plus loin seul.",
+              "en": "I came up with the design, the features and the experience, then built them together with Claude Code, a programming assistant: a way of working that let me go much further on my own.",
+              "enOf": "a5edec86"
+            }
+          }
+        ]
+      },
+      {
+        "id": "resultats",
+        "nav": {
+          "fr": "Résultats",
+          "en": "Results",
+          "enOf": "89638ae2"
+        },
+        "title": {
+          "fr": "Un outil qui sert à d’autres",
+          "en": "A tool others use",
+          "enOf": "d05f787f"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "MockupLab a d’abord servi ici : chaque écran des études de cas de ce portfolio, les couvertures et les vidéos au survol des cartes sont sortis de l’outil, refaits d’un coup par un script quand un écran change.",
+              "en": "MockupLab’s first job was here: every screen in this portfolio’s case studies, the card covers and the hover videos came out of the tool, redone at once by a script whenever a screen changes.",
+              "enOf": "70875337"
+            }
+          },
+          {
+            "type": "gallery",
+            "cols": 3,
+            "items": [
+              {
+                "src": "/images/case/hug/site-accueil-mockup-2.webp",
+                "width": 1600,
+                "height": 1200,
+                "alt": {
+                  "fr": "Le site de HUG Sangsationnel sur un ordinateur, rendu par MockupLab",
+                  "en": "The HUG Sangsationnel website on a laptop, rendered by MockupLab",
+                  "enOf": "552ba693"
+                }
+              },
+              {
+                "src": "/images/case/f1-pitwall/app-accueil-mockup.webp",
+                "width": 1600,
+                "height": 1200,
+                "alt": {
+                  "fr": "Deux écrans de F1 PitWall sur des téléphones, rendus par MockupLab",
+                  "en": "Two F1 PitWall screens on phones, rendered by MockupLab",
+                  "enOf": "1e8cfd0b"
+                }
+              },
+              {
+                "src": "/images/case/oceansight/app-1-accueil-mockup.webp",
+                "width": 1600,
+                "height": 1200,
+                "alt": {
+                  "fr": "L’accueil d’OceanSight sur un téléphone, rendu par MockupLab",
+                  "en": "OceanSight’s home screen on a phone, rendered by MockupLab",
+                  "enOf": "42835158"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Il est en ligne sur sa propre adresse, en français et en anglais, lisible par les moteurs de recherche et les IA, installable et utilisable hors ligne, et chaque modification est mise en ligne toute seule. Je l’ai annoncé sur LinkedIn avec de vrais rendus faits par l’outil.",
+              "en": "It’s live at its own address, in French and English, readable by search engines and AI, installable and usable offline, and every change goes live on its own. I announced it on LinkedIn with real renders made by the tool.",
+              "enOf": "14cac0a1"
+            }
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": 2,
+                "suffix": {
+                  "fr": " mois",
+                  "en": " months",
+                  "enOf": "5d3a1a7f"
+                },
+                "label": {
+                  "fr": "de développement",
+                  "en": "of development",
+                  "enOf": "ef6f44e4"
+                }
+              },
+              {
+                "value": 200,
+                "suffix": {
+                  "fr": "+",
+                  "en": "+",
+                  "enOf": "2e0c9daa"
+                },
+                "label": {
+                  "fr": "versions publiées",
+                  "en": "versions published",
+                  "enOf": "58b3f41f"
+                }
+              },
+              {
+                "value": 100,
+                "suffix": {
+                  "fr": " %",
+                  "en": " %",
+                  "enOf": "acc5aaae"
+                },
+                "label": {
+                  "fr": "dans le navigateur",
+                  "en": "in the browser",
+                  "enOf": "cca57bb8"
+                }
+              },
+              {
+                "value": 0,
+                "label": {
+                  "fr": "compte à créer",
+                  "en": "account to create",
+                  "enOf": "f5dc92aa"
+                }
+              }
+            ],
+            "source": {
+              "fr": "Page « À propos » de MockupLab",
+              "en": "MockupLab’s About page",
+              "enOf": "9e3ccc18"
+            }
+          }
+        ]
+      },
+      {
+        "id": "retours",
+        "nav": {
+          "fr": "Les retours",
+          "en": "Feedback",
+          "enOf": "16e93e47"
+        },
+        "title": {
+          "fr": "Les premiers retours",
+          "en": "First feedback",
+          "enOf": "f95cbc2c"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Les retours ont été très positifs : plusieurs personnes l’avaient déjà utilisé pour leur portfolio et y ont gagné beaucoup de temps.",
+              "en": "The feedback was very positive: several people had already used it for their portfolio and saved a lot of time.",
+              "enOf": "bcaa388b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "retenu",
+        "nav": {
+          "fr": "Ce que je retiens",
+          "en": "What I learned",
+          "enOf": "efd73be7"
+        },
+        "title": {
+          "fr": "Ce que je retiens",
+          "en": "What I learned",
+          "enOf": "efd73be7"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Construire vite n’est pas le plus difficile : la première version marchait au bout de trois jours. Le vrai travail, c’est d’enlever. Chaque tour de tests m’a appris à cacher un réglage plutôt qu’en ajouter un, et à garder ce qui compte vraiment pour la personne : son image, une couleur de fond, et le bouton Exporter.",
+              "en": "Building fast isn’t the hard part: the first version worked after three days. The real work is taking things away. Every round of testing taught me to hide a setting rather than add one, and to keep what really matters to the person: their image, a background colour, and the Export button.",
+              "enOf": "b91bb49e"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "J’ai aussi vu qu’un outil n’est pas fini quand il marche chez moi. L’adresse, les deux langues, le référencement, le téléphone et la mise en ligne automatique ont demandé autant de soin que la 3D. Et développer avec un assistant de programmation m’a permis d’aller beaucoup plus loin seul, à condition de garder la main sur le design et sur chaque décision.",
+              "en": "I also saw that a tool isn’t finished when it works on my machine. The address, the two languages, search visibility, the phone and automatic deployment took as much care as the 3D. And building with a programming assistant let me go much further on my own, as long as I kept control of the design and of every decision.",
+              "enOf": "5539227e"
+            }
+          }
+        ]
+      }
+    ],
+    "credits": [
+      {
+        "name": "Luca Leone",
+        "role": {
+          "fr": "Concept, design, développement et lancement",
+          "en": "Concept, design, development and launch",
+          "enOf": "3ca803e1"
+        }
+      }
+    ],
+    "creditsNote": {
+      "fr": "Développé en binôme avec Claude Code, un assistant de programmation.",
+      "en": "Built together with Claude Code, a programming assistant.",
+      "enOf": "230661db"
+    }
+  }
+}

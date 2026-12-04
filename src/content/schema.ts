@@ -156,7 +156,7 @@ const LogoSchema = z
 export const StoredProjectSchema = z
   .object({
     id: z.string().regex(PROJECT_ID_RE).describe('Adresse (slug)'),
-    kind: z.enum(['pro', 'school-client', 'school']).describe('Type de projet'),
+    kind: z.enum(['pro', 'personal', 'school-client', 'school']).describe('Type de projet'),
     name: str('Nom'),
     number: str('Numéro'),
     year: str('Année'),

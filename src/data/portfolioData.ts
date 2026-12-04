@@ -51,11 +51,12 @@ export function projectAccentVars(project: Pick<Project, 'accentColor' | 'accent
   } as React.CSSProperties;
 }
 
-export type ProjectKind = 'pro' | 'school-client' | 'school';
+export type ProjectKind = 'pro' | 'personal' | 'school-client' | 'school';
 
 /** How a project came about, shown on its card and page */
 export const PROJECT_KIND_LABEL: Record<ProjectKind, { fr: string; en: string }> = {
   pro: { fr: 'Projet professionnel', en: 'Professional work' },
+  personal: { fr: 'Projet personnel', en: 'Personal project' },
   'school-client': { fr: 'Académique · vrai client', en: 'Academic · real client' },
   school: { fr: 'Projet académique', en: 'Academic project' },
 };
