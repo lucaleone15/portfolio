@@ -34,7 +34,9 @@ function bioWords(paragraph: string) {
   );
 }
 
-export function AboutSection() {
+/** `asPage`: on the About page, the section's title is the page's h1 */
+export function AboutSection({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2';
   const { lang, t } = useLanguage();
 
   const { bio, quote, education, experience, languages, passions } = useSite().about;
@@ -122,12 +124,14 @@ export function AboutSection() {
           className="border-b border-black/[0.08] dark:border-white/[0.08] pb-6 mb-12 flex flex-wrap items-center justify-between gap-4"
         >
           <div className="flex items-baseline gap-3.5">
-            <span className="index-number text-2xl sm:text-3xl text-neutral-500 dark:text-white/40">
-              {t('about.index')}
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl text-neutral-900 dark:text-white tracking-tight font-extrabold">
+            {!asPage && (
+              <span className="index-number text-2xl sm:text-3xl text-neutral-500 dark:text-white/40">
+                {t('about.index')}
+              </span>
+            )}
+            <Heading className="text-3xl sm:text-4xl lg:text-5xl text-neutral-900 dark:text-white tracking-tight font-extrabold">
               {t('about.title')}
-            </h2>
+            </Heading>
           </div>
 
           {/* CV: same place and style as the projects filter button */}

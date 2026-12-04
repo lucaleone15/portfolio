@@ -18,7 +18,9 @@ export const PRESELECT_TOPIC_EVENT = 'contact-preselect-topic';
 export const BACHELOR_TOPIC_INDEX = 2;
 
 
-export function ContactSection() {
+/** `asPage`: on the Contact page, the section's title is the page's h1 */
+export function ContactSection({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2';
   const contact = useContact();
   const { lang, t } = useLanguage();
   const [copied, setCopied] = useState(false);
@@ -200,10 +202,12 @@ export function ContactSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="flex items-baseline gap-3.5 border-b border-white/20 pb-6 mb-12 sm:mb-16"
         >
-          <span className="index-number text-2xl sm:text-3xl text-white/70">
-            {t('contact.index')}
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight font-extrabold">{t('contact.title')}</h2>
+          {!asPage && (
+            <span className="index-number text-2xl sm:text-3xl text-white/70">
+              {t('contact.index')}
+            </span>
+          )}
+          <Heading className="text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight font-extrabold">{t('contact.title')}</Heading>
         </motion.div>
 
         {/* Headline: words rise out of their masks */}

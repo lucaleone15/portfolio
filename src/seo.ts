@@ -44,7 +44,7 @@ export interface HeadData {
   dates?: PageDates;
 }
 
-/** The author's page: the "about" section of the home page in that language */
+/** The author's page: the About page in that language */
 export const authorUrl = (lang: Language) => abs(sectionPath(lang, 'a-propos'));
 
 /** The author, as every page's structured data names it */
@@ -54,7 +54,7 @@ export function getAllRoutes(): Route[] {
   const langs: Language[] = ['fr', 'en'];
   return langs.flatMap((lang) => [
     { name: 'home', lang } as Route,
-    ...SECTION_IDS.map((section) => ({ name: 'home', lang, section }) as Route),
+    ...SECTION_IDS.map((page) => ({ name: 'page', lang, page }) as Route),
     ...visibleProjects(CONTENT, lang).map((p) => ({ name: 'project', lang, slug: p.id }) as Route),
     { name: 'privacy', lang } as Route,
     { name: 'stand', lang } as Route,
@@ -249,14 +249,21 @@ const SECTION_COPY: Record<Language, Record<SectionId, { title: string; descript
 };
 
 /**
- * /projets, /a-propos, /contact: the home page landing on a section. Own title and
- * description (browser tab, link previews), but the canonical stays the home page, so
- * search engines don't see four copies of the same content (and they're not in the sitemap).
+ * /projets, /a-propos, /contact: pages of their own, with their own title, description,
+ * canonical and FR/EN alternates (the home's image and structured data otherwise).
  */
-function sectionHead(lang: Language, section: SectionId): HeadData {
+function pageHead(lang: Language, page: SectionId): HeadData {
   const home = homeHead(lang);
-  const copy = SECTION_COPY[lang][section];
-  return { ...home, ...copy, url: abs(sectionPath(lang, section)), alternates: [] };
+  const copy = SECTION_COPY[lang][page];
+  return {
+    ...home,
+    ...copy,
+    canonical: abs(sectionPath(lang, page)),
+    url: undefined,
+    alternates: alternatesFor({ name: 'page', lang, page }),
+    // The person's structured data lives on the About page (the author URL) and the home page
+    jsonLd: page === 'a-propos' ? home.jsonLd : null,
+  };
 }
 
 function blockImages(block: CaseBlock): string[] {
@@ -452,7 +459,7 @@ export function getHeadData(route: Route): HeadData {
   if (route.name === 'notFound') return notFoundHead(route.lang);
   if (route.name === 'privacy') return privacyHead(route.lang);
   if (route.name === 'stand' || route.name === 'podium') return hiddenHead(route.lang, route.name);
-  if (route.section) return sectionHead(route.lang, route.section);
+  if (route.name === 'page') return pageHead(route.lang, route.page);
   return homeHead(route.lang);
 }
 
@@ -513,8 +520,7 @@ export function renderHeadTags(head: HeadData): string {
 }
 
 /**
- * sitemap.xml: indexable canonical pages only (the section URLs point to the home page, the
- * privacy policy is noindex), each with its
+ * sitemap.xml: indexable canonical pages only (the privacy policy is noindex), each with its
  * FR/EN alternates and the images it shows (Google Images), plus the CV. A page's `lastmod` is
  * its dateModified (src/content/pageDates.ts: date of its last commit), so it only moves when the
  * page really changes; Google ignores a lastmod that changes on every build. The CV's comes
@@ -524,7 +530,7 @@ export function renderSitemap(lastmod: { cv: string }): string {
   const imageTags = (paths: string[]) => paths.map((p) => `    <image:image><image:loc>${abs(p)}</image:loc></image:image>`);
 
   const pages = getAllRoutes()
-    .filter((route) => !(route.name === 'home' && route.section) && !getHeadData(route).noindex)
+    .filter((route) => !getHeadData(route).noindex)
     .map((route) => {
       const head = getHeadData(route);
       const links = head.alternates.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`);

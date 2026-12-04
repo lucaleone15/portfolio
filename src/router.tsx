@@ -22,13 +22,11 @@ import { Language } from './types';
  *   /confidentialite     FR privacy     /en/privacy            EN privacy
  *   /stand  /podium      hidden pages (easter eggs), same slugs in English under /en
  *
- * The home page is one long scrolling page, but each of its sections has its own URL:
  *   /projets  /a-propos  /contact        /en/projects  /en/about  /en/contact
- * They all render the home page and land on that section. Moving between them never
- * reloads: menu links scroll smoothly, and the URL follows the scroll (see syncPath).
+ * are pages of their own (all projects, about, contact); the home page shows a selection.
  */
 
-/** DOM ids of the home page sections */
+/** The site's own pages (and the DOM ids of their sections) */
 export type SectionId = 'projets' | 'a-propos' | 'contact';
 export const SECTION_IDS: SectionId[] = ['projets', 'a-propos', 'contact'];
 
@@ -38,7 +36,8 @@ const SECTION_SLUGS: Record<Language, Record<SectionId, string>> = {
 };
 
 export type Route =
-  | { name: 'home'; lang: Language; section?: SectionId }
+  | { name: 'home'; lang: Language }
+  | { name: 'page'; lang: Language; page: SectionId }
   | { name: 'project'; lang: Language; slug: string }
   | { name: 'privacy'; lang: Language }
   | { name: 'stand'; lang: Language }
@@ -62,7 +61,7 @@ export function privacyPath(lang: Language): string {
   return lang === 'fr' ? '/confidentialite' : '/en/privacy';
 }
 
-/** A section of the home page, e.g. sectionPath('en', 'a-propos') -> /en/about */
+/** One of the site's pages, e.g. sectionPath('en', 'a-propos') -> /en/about */
 export function sectionPath(lang: Language, section: SectionId): string {
   return `${lang === 'fr' ? '' : '/en'}/${SECTION_SLUGS[lang][section]}`;
 }
@@ -71,7 +70,7 @@ export function pathFor(route: Route): string {
   if (route.name === 'project') return projectPath(route.lang, route.slug);
   if (route.name === 'privacy') return privacyPath(route.lang);
   if (route.name === 'stand' || route.name === 'podium') return hiddenPath(route.lang, route.name);
-  if (route.name === 'home' && route.section) return sectionPath(route.lang, route.section);
+  if (route.name === 'page') return sectionPath(route.lang, route.page);
   return homePath(route.lang);
 }
 
@@ -80,7 +79,7 @@ export function alternatePath(route: Route, lang: Language): string {
   return pathFor({ ...route, lang } as Route);
 }
 
-function parsePath(pathname: string): Route {
+export function parsePath(pathname: string): Route {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const isEn = clean === '/en' || clean.startsWith('/en/');
   const lang: Language = isEn ? 'en' : 'fr';
@@ -88,7 +87,7 @@ function parsePath(pathname: string): Route {
 
   if (rest === '/') return { name: 'home', lang };
   const section = SECTION_IDS.find((id) => rest === `/${SECTION_SLUGS[lang][id]}`);
-  if (section) return { name: 'home', lang, section };
+  if (section) return { name: 'page', lang, page: section };
   if (rest === (isEn ? '/privacy' : '/confidentialite')) return { name: 'privacy', lang };
   if (rest === '/stand') return { name: 'stand', lang };
   if (rest === '/podium') return { name: 'podium', lang };
@@ -99,13 +98,8 @@ function parsePath(pathname: string): Route {
   return { name: 'notFound', lang };
 }
 
-/**
- * What's on screen for a path: every section URL of the same home page is one view, so
- * moving between them scrolls instead of swapping the page.
- */
+/** What's on screen for a path: a different value means another page */
 function viewOf(pathname: string): string {
-  const route = parsePath(pathname);
-  if (route.name === 'home') return `home:${route.lang}`;
   return pathname.replace(/\/+$/, '') || '/';
 }
 
@@ -175,7 +169,7 @@ function initialLocation(initialUrl?: string): Location {
   // Old section anchors (/#contact, /en/#a-propos) now have their own URL
   const route = parsePath(window.location.pathname);
   const legacySection = SECTION_IDS.find((id) => window.location.hash === `#${id}`);
-  if (route.name === 'home' && !route.section && legacySection) {
+  if (route.name === 'home' && legacySection) {
     window.history.replaceState(null, '', sectionPath(route.lang, legacySection));
   }
   return { ...base, pathname: window.location.pathname, hash: window.location.hash };
@@ -213,7 +207,7 @@ export function RouterProvider({ initialUrl, children }: { initialUrl?: string; 
   const navigate = useCallback((to: string, options: NavigateOptions = {}) => {
     const url = new URL(to, window.location.href);
     const samePage = viewOf(url.pathname) === viewOf(window.location.pathname);
-    // Moving within the home page (a section, or back to the top) is a scroll, not a page
+    // Moving within the same page (an anchor, or back to the top of home) is a scroll
     const inPage = samePage && (!!url.hash || parsePath(url.pathname).name === 'home');
 
     // Remember where we were, so Back lands on the same spot
@@ -255,9 +249,7 @@ export function RouterProvider({ initialUrl, children }: { initialUrl?: string; 
       window.scrollTo({ top: location.restoreY, behavior: 'instant' });
       return;
     }
-    const target = parsePath(location.pathname);
-    const anchor =
-      target.name === 'home' && target.section ? target.section : decodeURIComponent(location.hash.slice(1));
+    const anchor = decodeURIComponent(location.hash.slice(1));
     if (anchor) {
       const el = document.getElementById(anchor);
       if (el) {
