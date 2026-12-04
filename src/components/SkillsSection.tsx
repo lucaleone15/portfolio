@@ -141,8 +141,8 @@ export function SkillsSection() {
                     aria-hidden="true"
                     className={`absolute right-2 sm:right-6 top-7 sm:top-8 lg:top-1/2 lg:-translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full transition-[rotate,color,background-color] duration-300 ${
                       isOpen
-                        ? 'rotate-180 text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.1)]'
-                        : 'text-neutral-500 dark:text-white/60 group-hover:text-[var(--accent)] group-hover:bg-[rgba(var(--accent-rgb),0.08)]'
+                        ? 'rotate-180 text-[var(--accent)] bg-black/[0.05] dark:bg-white/[0.08]'
+                        : 'text-neutral-500 dark:text-white/60 group-hover:text-[var(--accent)] group-hover:bg-black/[0.05] dark:group-hover:bg-white/[0.08]'
                     }`}
                   >
                     <Icon icon={ArrowDown01Icon} className="w-5 h-5" />

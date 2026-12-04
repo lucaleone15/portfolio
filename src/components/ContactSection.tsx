@@ -484,7 +484,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                   onClick={copyEmailToClipboard}
                   aria-label={lang === 'fr' ? 'Copier l’adresse email' : 'Copy the email address'}
                   title={lang === 'fr' ? 'Copier l’adresse' : 'Copy the address'}
-                  className="shrink-0 w-14 sm:w-16 flex items-center justify-center text-neutral-500 dark:text-[#A1A1AA] hover:text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.08)] transition-colors cursor-pointer"
+                  className="shrink-0 w-14 sm:w-16 flex items-center justify-center text-neutral-500 dark:text-[#A1A1AA] hover:text-[var(--accent)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
                 >
                   <Icon icon={copied ? Tick02Icon : Copy01Icon} className="w-5 h-5" />
                 </button>

@@ -201,7 +201,7 @@ export function ContactRow({
           className="absolute inset-0 bg-[var(--accent)] [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)]"
           aria-hidden="true"
         />
-        <span className="relative w-11 h-11 shrink-0 rounded-full bg-[rgba(var(--accent-rgb),0.1)] text-[var(--accent)] flex items-center justify-center transition-colors duration-300 group-hover:bg-white/15 group-hover:text-[var(--accent-contrast-text)]">
+        <span className="relative w-11 h-11 shrink-0 rounded-full bg-neutral-100 dark:bg-white/[0.08] text-neutral-900 dark:text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-white/15 group-hover:text-[var(--accent-contrast-text)]">
           {icon}
         </span>
         <span className="relative min-w-0 flex-1">
