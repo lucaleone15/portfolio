@@ -100,8 +100,8 @@ export function FloatingField({
   onBlur?: (el: HTMLInputElement | HTMLTextAreaElement) => void;
   className?: string;
 }) {
-  // Styled for the accent contact sheet (white on accent); autofill keeps the sheet's colours
-  const fieldClass = `peer w-full bg-transparent pt-6 pb-2.5 text-base sm:text-lg text-white caret-white outline-none placeholder-transparent border-b border-transparent [&:-webkit-autofill]:[-webkit-text-fill-color:white] [&:-webkit-autofill]:[transition:background-color_99999s]`;
+  // On the page's own background; autofill keeps the field's colours
+  const fieldClass = `peer w-full bg-transparent pt-6 pb-2.5 text-base sm:text-lg text-neutral-900 dark:text-white caret-[var(--accent)] outline-none placeholder-transparent border-b border-transparent [&:-webkit-autofill]:[-webkit-text-fill-color:currentColor] [&:-webkit-autofill]:[transition:background-color_99999s]`;
   const common = {
     id,
     name,
@@ -128,22 +128,22 @@ export function FloatingField({
       )}
       <label
         htmlFor={id}
-        className="pointer-events-none absolute left-0 top-6 origin-left text-base sm:text-lg text-white/70 transition-transform duration-200 ease-out peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-white peer-[:not(:placeholder-shown)]:-translate-y-6 peer-[:not(:placeholder-shown)]:scale-75"
+        className="pointer-events-none absolute left-0 top-6 origin-left text-base sm:text-lg text-neutral-500 dark:text-[#A1A1AA] transition-transform duration-200 ease-out peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:text-[var(--accent)] peer-[:not(:placeholder-shown)]:-translate-y-6 peer-[:not(:placeholder-shown)]:scale-75"
       >
         {label}
         {required && <span aria-hidden="true"> *</span>}
       </label>
       <motion.span
         variants={lineVariants}
-        className={`pointer-events-none absolute left-0 bottom-0 h-px w-full origin-left transition-colors ${error ? 'bg-white' : 'bg-white/35'}`}
+        className={`pointer-events-none absolute left-0 bottom-0 h-px w-full origin-left transition-colors ${error ? 'bg-[var(--accent)]' : 'bg-black/20 dark:bg-white/25'}`}
         aria-hidden="true"
       />
       <span
-        className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 bg-white transition-transform duration-300 ease-out peer-focus:scale-x-100"
+        className="pointer-events-none absolute left-0 bottom-0 h-[2px] w-full origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-300 ease-out peer-focus:scale-x-100"
         aria-hidden="true"
       />
       {error && (
-        <p id={`${id}-error`} className="absolute -bottom-6 left-0 text-xs font-semibold text-white">
+        <p id={`${id}-error`} className="absolute -bottom-6 left-0 text-xs font-semibold text-[var(--accent)]">
           {error}
         </p>
       )}
@@ -152,8 +152,8 @@ export function FloatingField({
 }
 
 /**
- * Big direct-contact row (icon, small label, large value, trailing icon), on the accent sheet.
- * On hover a white band sweeps across from the left and the content turns accent.
+ * Big direct-contact row (icon, small label, large value, trailing icon).
+ * On hover an accent band sweeps across from the left and the content turns to its contrast colour.
  */
 export function ContactRow({
   icon,
@@ -188,31 +188,31 @@ export function ContactRow({
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.7, delay: 0.1 + index * 0.1, ease: EASE_OUT }}
-      className={`flex border-b border-white/25 ${className}`}
+      className={`flex border-b border-black/[0.08] dark:border-white/[0.08] ${className}`}
     >
       <a
         href={href}
         onClick={onClick}
         aria-label={ariaLabel}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        className="group relative flex flex-1 items-center gap-4 px-3 sm:px-4 py-5 sm:py-6 overflow-hidden text-white active:scale-[0.99] transition-transform"
+        className="group relative flex flex-1 items-center gap-4 px-3 sm:px-4 py-5 sm:py-6 overflow-hidden text-neutral-900 dark:text-white active:scale-[0.99] transition-transform"
       >
         <span
-          className="absolute inset-0 bg-white [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)]"
+          className="absolute inset-0 bg-[var(--accent)] [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] transition-[clip-path] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)]"
           aria-hidden="true"
         />
-        <span className="relative w-11 h-11 shrink-0 rounded-full bg-white/15 flex items-center justify-center transition-colors duration-300 group-hover:bg-[var(--accent-light)]/10 group-hover:text-[var(--accent-light)]">
+        <span className="relative w-11 h-11 shrink-0 rounded-full bg-neutral-100 dark:bg-white/[0.08] text-neutral-900 dark:text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-white/15 group-hover:text-[var(--accent-contrast-text)]">
           {icon}
         </span>
         <span className="relative min-w-0 flex-1">
-          <span className="block text-xs text-white/70 transition-colors duration-300 group-hover:text-[var(--accent-light)]/80">
+          <span className="block text-xs text-neutral-500 dark:text-[#A1A1AA] transition-colors duration-300 group-hover:text-[var(--accent-contrast-text)]">
             {label}
           </span>
-          <span className="block text-lg sm:text-2xl font-bold tracking-tight truncate transition-colors duration-300 group-hover:text-[var(--accent-light)]">
+          <span className="block text-lg sm:text-2xl font-bold tracking-tight truncate transition-colors duration-300 group-hover:text-[var(--accent-contrast-text)]">
             {value}
           </span>
         </span>
-        <span className="relative shrink-0 transition-[color,transform] duration-300 group-hover:text-[var(--accent-light)] group-hover:translate-x-1" aria-hidden="true">
+        <span className="relative shrink-0 transition-[color,transform] duration-300 group-hover:text-[var(--accent-contrast-text)] group-hover:translate-x-1" aria-hidden="true">
           {trailing ?? <Icon icon={ArrowUpRight01Icon} className="w-5 h-5" />}
         </span>
       </a>
@@ -229,7 +229,8 @@ export function ContactRow({
  * Width: the word is 5.4× its font size (measured), so the size is derived from the space
  * available (viewport minus side padding, capped by the 1200px container) ÷ 5.5.
  */
-export function Signature() {
+/** `onAccent`: white on the red contact sheet; otherwise ink on the page's own background */
+export function Signature({ onAccent = true }: { onAccent?: boolean }) {
   return (
     <div className="select-none text-[min(calc((100vw-3rem)/5.5),13.6rem)] sm:text-[min(calc((100vw-5rem)/5.5),13.6rem)] pb-[0.04em]" aria-hidden="true">
       <motion.p
@@ -237,7 +238,11 @@ export function Signature() {
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
-        className="inline-block font-serif whitespace-nowrap font-black leading-[0.95] py-[0.14em] tracking-[-0.05em] bg-gradient-to-b from-white via-white/70 to-white/10 bg-clip-text text-transparent"
+        className={`inline-block font-serif whitespace-nowrap font-black leading-[0.95] py-[0.14em] tracking-[-0.05em] bg-gradient-to-b bg-clip-text text-transparent ${
+          onAccent
+            ? 'from-white via-white/70 to-white/10'
+            : 'from-neutral-900 via-neutral-900/60 to-neutral-900/5 dark:from-white dark:via-white/60 dark:to-white/5'
+        }`}
       >
         Luca Leone
         {/* The full stop as a block of the glyph's exact size and place (Plus Jakarta Sans 900:
@@ -249,7 +254,7 @@ export function Signature() {
             const dot = e.currentTarget;
             void import('../easter/dotBall').then((m) => m.launchDot(dot));
           }}
-          className="inline-block w-[0.155em] h-[0.155em] ml-[0.1265em] mr-[0.0765em] align-baseline bg-[#0A0A0C] cursor-pointer"
+          className={`inline-block w-[0.155em] h-[0.155em] ml-[0.1265em] mr-[0.0765em] align-baseline cursor-pointer ${onAccent ? 'bg-[#0A0A0C]' : 'bg-[var(--accent)]'}`}
         />
       </motion.p>
     </div>

@@ -9,12 +9,12 @@ test('counts are written in words', () => {
 
 test('templates count only the visible projects', () => {
   const c = realContent();
-  expect(fillTemplate('{N} projets de Luca Leone', c, 'fr')).toBe('Six projets de Luca Leone');
+  expect(fillTemplate('{N} projets de Luca Leone', c, 'fr')).toBe('Huit projets de Luca Leone');
   c.index.order.push('extra');
   c.projects.extra = { ...structuredClone(c.projects.hug), id: 'extra', name: 'Extra' };
   c.index.hidden = ['extra'];
   expect(fillTemplate('{n} études de cas ({names})', c, 'fr')).toBe(
-    "six études de cas (HUG, Karting de Vuiteboeuf, OceanSight, Étoile Blanche, DriveGear, F1 PitWall)",
+    "huit études de cas (HUG, MockupLab, Karting de Vuiteboeuf, Fribourg-Gottéron, OceanSight, Étoile Blanche, DriveGear, F1 PitWall)",
   );
 });
 
@@ -23,8 +23,8 @@ test('llms.txt block: numbered entries, written ones kept, others built from the
   c.projects.hug.seo.llms = undefined;
   const block = llmsProjectsBlock(c);
   expect(block).toMatch(/^1\. \*\*\[HUG\]\(https:\/\/luca-leone\.ch\/projets\/hug\)\*\* \(2026\) :\n   - \*Type\* : /);
-  expect(block).toContain('\n\n2. **[Karting de Vuiteboeuf](https://luca-leone.ch/projets/karting-vuiteboeuf)** (depuis mai 2026, en cours) :');
-  expect(block.match(/^\d+\. /gm)).toHaveLength(6);
+  expect(block).toContain('\n\n2. **[MockupLab](https://luca-leone.ch/projets/mockuplab)** (2026) :');
+  expect(block.match(/^\d+\. /gm)).toHaveLength(8);
 });
 
 test('names written into a JSON file are escaped (quotes, backslashes)', async () => {

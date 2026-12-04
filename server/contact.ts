@@ -39,7 +39,7 @@ const EMAIL_RE = /^[^\s@?&=,;:<>"'()[\]\\]+@[^\s@?&=,;:<>"'()[\]\\]+\.[^\s@?&=,;
 const CONFIRM_WINDOW_MS = 24 * 60 * 60 * 1000;
 const CONFIRM_MAX = 3;
 // Topics offered by the form (FR and EN); anything else is dropped
-const TOPICS = new Set(['Projet', 'Collaboration', 'Travail de Bachelor', 'Stage / emploi', 'Autre', 'Project', 'Bachelor thesis', 'Internship / job', 'Other']);
+const TOPICS = new Set(['Projet', 'Collaboration', 'Stage / emploi', 'Autre', 'Project', 'Internship / job', 'Other']);
 
 /** The confirmation to the visitor, shared with the delivery test (server/mailTest.ts) */
 export const confirmationMail = (

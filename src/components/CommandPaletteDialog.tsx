@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Command } from 'cmdk';
 import { ArrowUpRight01Icon, Copy01Icon, Folder01Icon, GithubIcon, HashtagIcon, Linkedin02Icon, Moon02Icon, Pdf02Icon, Search01Icon, Sun03Icon, TranslateIcon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
+import { paletteFilter } from './paletteFilter';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { useContact, useProjects } from '../content/ContentContext';
@@ -57,6 +58,7 @@ export default function CommandPaletteDialog({ open, onOpenChange }: { open: boo
 
   return (
     <Command.Dialog
+      filter={paletteFilter}
       open={open}
       onOpenChange={setOpen}
       label={lang === 'fr' ? 'Barre de commande' : 'Command menu'}
@@ -121,6 +123,16 @@ export default function CommandPaletteDialog({ open, onOpenChange }: { open: boo
           </Command.Group>
         )}
 
+        {/* Pages first: cmdk 1.1 ranks items within a group but never reorders the groups */}
+        <Command.Group heading={lang === 'fr' ? 'Aller à' : 'Go to'} className={group}>
+          {sections.map((s) => (
+            <Command.Item key={s.id} value={`${s.fr} ${s.en}`} onSelect={() => run(() => navigate(sectionPath(lang, s.id)))} className={item}>
+              <Icon icon={HashtagIcon} className="w-4 h-4 shrink-0 opacity-60" />
+              {lang === 'fr' ? s.fr : s.en}
+            </Command.Item>
+          ))}
+        </Command.Group>
+
         <Command.Group heading={lang === 'fr' ? 'Projets' : 'Projects'} className={group}>
           {projects.map((p) => (
             <Command.Item
@@ -132,15 +144,6 @@ export default function CommandPaletteDialog({ open, onOpenChange }: { open: boo
               <Icon icon={Folder01Icon} className="w-4 h-4 shrink-0 opacity-60" />
               <span className="font-semibold">{p.name}</span>
               <span className="ml-auto text-xs text-neutral-400 dark:text-[#A1A1AA] truncate">{p.category}</span>
-            </Command.Item>
-          ))}
-        </Command.Group>
-
-        <Command.Group heading={lang === 'fr' ? 'Aller à' : 'Go to'} className={group}>
-          {sections.map((s) => (
-            <Command.Item key={s.id} value={`${s.fr} ${s.en}`} onSelect={() => run(() => navigate(sectionPath(lang, s.id)))} className={item}>
-              <Icon icon={HashtagIcon} className="w-4 h-4 shrink-0 opacity-60" />
-              {lang === 'fr' ? s.fr : s.en}
             </Command.Item>
           ))}
         </Command.Group>

@@ -3,6 +3,7 @@
   "kind": "pro",
   "name": "Karting de Vuiteboeuf",
   "number": "02",
+  "featured": true,
   "year": "2026",
   "published": "2026-10-02",
   "imageUrl": "/images/karting-vuiteboeuf-apercu.webp",

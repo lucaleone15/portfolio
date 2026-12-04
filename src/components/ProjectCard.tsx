@@ -200,7 +200,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
           onTouchCancel={onTouchEnd}
-          // The system pointer and the link outline step aside: the lens below replaces them
+          // The system pointer steps aside: the lens below replaces it
           data-cursor-hidden
           style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1000 }}
           className="relative aspect-[16/10] w-full rounded-2xl bg-neutral-200 dark:bg-[#121215] shrink-0 select-none [-webkit-touch-callout:none]"

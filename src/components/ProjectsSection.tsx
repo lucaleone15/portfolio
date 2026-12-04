@@ -1,24 +1,16 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown01Icon, FilterHorizontalIcon } from '@hugeicons/core-free-icons';
+import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
-import { useProjects } from '../content/ContentContext';
+import { useFeaturedProjects } from '../content/ContentContext';
+import { Link, sectionPath } from '../router';
 import { ProjectCard } from './ProjectCard';
 import { useLanguage } from '../context/LanguageContext';
 
+/** Home: the featured projects and a link to all of them (the Projects page has its own list) */
 export function ProjectsSection() {
-  const [selectedFilter, setSelectedFilter] = useState<string>('all');
-  const [showAllFilterPills, setShowAllFilterPills] = useState<boolean>(false);
   const { lang, t } = useLanguage();
-
-  const currentProjects = useProjects();
-
-  // Dynamically compute category filters based on current projects
-  const uniqueCategories = Array.from(new Set(currentProjects.map((p) => p.category).filter(Boolean)));
-  const categories = [
-    { id: 'all', label: lang === 'fr' ? 'Tous les projets' : 'All projects' },
-    ...uniqueCategories.map((cat) => ({ id: cat, label: cat }))
-  ];
+  const currentProjects = useFeaturedProjects();
 
   // Mobile stack: as the next card slides over, the covered one recedes a little (scale only:
   // what still shows of it stays fully readable).
@@ -50,16 +42,12 @@ export function ProjectsSection() {
       cancelled = true;
       cleanup?.();
     };
-  }, [selectedFilter, lang]);
-
-  const filteredProjects = selectedFilter === 'all'
-    ? currentProjects
-    : currentProjects.filter((p) => p.category === selectedFilter || p.id === selectedFilter);
+  }, [currentProjects, lang]);
 
   return (
     <section id="projets" className="py-20 sm:py-28 border-b border-black/[0.06] dark:border-white/[0.06] bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
-        {/* Section Header: Index "01" + "Projects" + Filter pill */}
+        {/* Section Header: Index "01" + "Projects" + the link to all of them */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -76,45 +64,12 @@ export function ProjectsSection() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowAllFilterPills(!showAllFilterPills)}
-              aria-expanded={showAllFilterPills}
-              className="glass font-syne px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white inline-flex items-center gap-2 cursor-pointer active:scale-[0.97]"
-            >
-              <Icon icon={FilterHorizontalIcon} className="w-4 h-4" />
-              {/* The active filter's name: says what is shown (the button only opens the list) */}
-              <span>{selectedFilter === 'all' ? t('projects.seeAll') : categories.find((c) => c.id === selectedFilter)?.label}</span>
-              <Icon icon={ArrowDown01Icon} className={`w-3.5 h-3.5 transition-transform duration-200 ${showAllFilterPills ? 'rotate-180' : ''}`} />
-            </button>
-          </div>
+          <AllProjectsLink className="hidden sm:inline-flex" />
         </motion.div>
-
-        {/* Optional Filter Pills */}
-        {showAllFilterPills && (
-          <div className="flex flex-wrap gap-2 mb-10 py-2">
-            {/* No generic `transition` here: it would also fade the glass blur when a pill gets
-                selected (.glass brings its own transitions) */}
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedFilter(cat.id)}
-                aria-pressed={selectedFilter === cat.id}
-                className={`font-syne text-xs px-4 py-2 rounded-full cursor-pointer font-bold active:scale-[0.97] ${
-                  selectedFilter === cat.id
-                    ? 'bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs'
-                    : 'glass text-neutral-700 dark:text-[#D4D4D8]'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-        )}
 
         {/* Project Cards Grid with staggered scroll reveal */}
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {filteredProjects.map((project, idx) => (
+          {currentProjects.map((project, idx) => (
             <motion.div
               key={project.id}
               // Rises and fades in without scaling: scaled text renders soft while it moves
@@ -136,7 +91,25 @@ export function ProjectsSection() {
             </motion.div>
           ))}
         </div>
+
+        <div className="mt-12 flex justify-center">
+          <AllProjectsLink />
+        </div>
       </div>
     </section>
+  );
+}
+
+/** « Voir tous les projets → », to the Projects page */
+function AllProjectsLink({ className = 'inline-flex' }: { className?: string }) {
+  const { lang } = useLanguage();
+  return (
+    <Link
+      href={sectionPath(lang, 'projets')}
+      className={`glass font-syne group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white items-center gap-2 cursor-pointer active:scale-[0.97] ${className}`}
+    >
+      {lang === 'fr' ? 'Voir tous les projets' : 'See all projects'}
+      <Icon icon={ArrowRight02Icon} className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+    </Link>
   );
 }

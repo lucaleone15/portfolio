@@ -3,6 +3,7 @@
   "kind": "school-client",
   "name": "HUG",
   "number": "01",
+  "featured": true,
   "year": "2026",
   "published": "2026-10-02",
   "imageUrl": "/images/hug-apercu.webp",

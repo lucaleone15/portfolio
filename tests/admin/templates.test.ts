@@ -6,7 +6,7 @@ test('a new project is valid and has the sections every case study shares', () =
   const p = newProject('test', 'Test', realContent());
   expect(() => StoredProjectSchema.parse(p)).not.toThrow();
   expect(p.study.sections.map((s) => s.id)).toEqual(['idee', 'resultats', 'retenu']);
-  expect(p.number).toBe('07');
+  expect(p.number).toBe('09');
   expect(p.study.meta.map((m) => m.label.fr)).toEqual(['Contexte', 'Année', 'Durée', 'Mon rôle']);
   expect(p.study.brief.map((b) => b.label.fr)).toEqual(['Le problème', 'Ma réponse', 'Le résultat']);
 });

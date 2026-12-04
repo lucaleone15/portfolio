@@ -4,7 +4,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { HeroBandeau } from './HeroBandeau';
 import { NeonBackdrop } from './NeonBackdrop';
 import { Link, sectionPath } from '../router';
-import { BACHELOR_TOPIC_INDEX, PRESELECT_TOPIC_EVENT } from './ContactSection';
 import { introPending, onIntroLifted } from './IntroCurtain';
 import { useSite } from '../content/ContentContext';
 import { useEditAttrs, useEditing } from '../content/edit';
@@ -108,15 +107,14 @@ export function Hero() {
             <p {...edit('hero.lead')} className="text-neutral-600 dark:text-[#A1A1AA]">
               {hero.lead}
             </p>
-            {/* Availability, written as a plain sentence; the key words link to the form with the
-                "Bachelor thesis" topic preselected. Left out when its link text is empty. */}
+            {/* Availability, written as a plain sentence; the key words link to the Contact page.
+                Left out when its link text is empty. */}
             {(hero.availability.link || editing) && (
               <p {...edit('hero.availability')} className="text-neutral-900 dark:text-white">
                 {hero.availability.before}
                 <Link
                   {...edit('hero.availability.link')}
                   href={sectionPath(lang, 'contact')}
-                  onClick={() => window.dispatchEvent(new CustomEvent(PRESELECT_TOPIC_EVENT, { detail: BACHELOR_TOPIC_INDEX }))}
                   className="pointer-events-auto whitespace-nowrap font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-[0.2em] hover:text-[var(--accent)] transition-colors"
                 >
                   {hero.availability.link || '(lien)'}

@@ -4,21 +4,23 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { AboutSection } from './components/AboutSection';
-import { ContactSection } from './components/ContactSection';
 import { ProjectDetailView } from './components/ProjectDetailView';
-import { PointerHighlight } from './components/PointerHighlight';
 import { CommandPalette } from './components/CommandPalette';
 import { IntroCurtain, skipIntro } from './components/IntroCurtain';
 import { NotFound } from './components/NotFound';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { StandPage } from './components/StandPage';
 import { PodiumPage } from './components/PodiumPage';
+import { PageFooter } from './components/SiteFooter';
+import { AboutTeaser, ContactTeaser } from './components/HomeTeasers';
 import { watchPrinting } from './print';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AccentProvider } from './context/AccentContext';
-import { homePath, RouterProvider, SECTION_IDS, sectionPath, useRouter } from './router';
+import { RouterProvider, sectionPath, useRouter } from './router';
+import { AboutPage } from './components/pages/AboutPage';
+import { ContactPage } from './components/pages/ContactPage';
+import { ProjectsPage } from './components/pages/ProjectsPage';
 import { getHeadData } from './seo';
 import { ContentProvider, useCaseStudy, useProjects } from './content/ContentContext';
 
@@ -40,7 +42,7 @@ function useDocumentHead() {
 
 function PortfolioApp() {
   const { lang } = useLanguage();
-  const { route, syncPath } = useRouter();
+  const { route } = useRouter();
   useEffect(watchPrinting, []);
 
   const allProjects = useProjects();
@@ -51,7 +53,7 @@ function PortfolioApp() {
   useDocumentHead();
 
   // First-party page view (server/analytics.ts): path + referrer only, no cookie, no IP.
-  // Skipped for visitors with Do Not Track. Scrolling between home sections isn't a new view.
+  // Skipped for visitors with Do Not Track.
   const view = route.name === 'project' ? `project:${route.lang}:${route.slug}` : `${route.name}:${route.lang}`;
   useEffect(() => {
     if (navigator.doNotTrack === '1' || !navigator.sendBeacon) return;
@@ -63,42 +65,13 @@ function PortfolioApp() {
 
   // The intro curtain only plays when the visit starts on the home page: someone opening a
   // shared project link shouldn't wait for it. Decided once, on first render.
-  // (A link straight to a section — /contact — skips it too.)
   const [playIntro] = useState(() => {
-    const isHome = route.name === 'home' && !route.section;
+    const isHome = route.name === 'home';
     if (!isHome) skipIntro();
     return isHome;
   });
 
-  // Scroll spy: on the home page the URL follows the section being read (/projets,
-  // /a-propos, /contact, or / above them), without adding history entries. The header
-  // highlights the section from the URL.
-  const isHome = route.name === 'home';
-  useEffect(() => {
-    if (!isHome) return;
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const probe = window.scrollY + 250;
-      const current = SECTION_IDS.find((id) => {
-        const el = document.getElementById(id);
-        return !!el && probe >= el.offsetTop && probe < el.offsetTop + el.offsetHeight;
-      });
-      syncPath(current ? sectionPath(lang, current) : homePath(lang));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [isHome, lang, syncPath]);
-
-  const activeSection = selectedProject ? 'projets' : route.name === 'home' ? route.section ?? 'hero' : '';
+  const activeSection = selectedProject ? 'projets' : route.name === 'page' ? route.page : route.name === 'home' ? 'hero' : '';
 
   return (
     <div className="min-h-screen bg-[#F9F9FB] text-neutral-900 dark:bg-[#0A0A0C] dark:text-white font-sans antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-[var(--accent-primary)] dark:selection:text-[var(--accent-text)] relative overflow-x-clip transition-colors duration-300">
@@ -113,9 +86,6 @@ function PortfolioApp() {
       {/* Typographic intro curtain (home page landings only) */}
       {playIntro && <IntroCurtain />}
 
-      {/* Accent outline that glides onto links and buttons */}
-      <PointerHighlight />
-
       {/* ⌘K / Ctrl+K */}
       <CommandPalette />
 
@@ -126,24 +96,35 @@ function PortfolioApp() {
       {notFound ? (
         <NotFound />
       ) : route.name === 'privacy' ? (
-        <PrivacyPolicy />
+        <>
+          <PrivacyPolicy />
+          <PageFooter />
+        </>
       ) : route.name === 'stand' ? (
         <StandPage />
       ) : route.name === 'podium' ? (
         <PodiumPage />
+      ) : route.name === 'page' ? (
+        <>
+          {route.page === 'projets' ? <ProjectsPage /> : route.page === 'a-propos' ? <AboutPage /> : <ContactPage />}
+          <PageFooter />
+        </>
       ) : selectedProject ? (
-        <ProjectDetailView
-          project={selectedProject}
-          projects={allProjects}
-          backHref={sectionPath(lang, 'projets')}
-        />
+        <>
+          <ProjectDetailView
+            project={selectedProject}
+            projects={allProjects}
+            backHref={sectionPath(lang, 'projets')}
+          />
+          <PageFooter />
+        </>
       ) : (
         <main id="main-content" className="relative z-10">
           <Hero />
           <SkillsSection />
           <ProjectsSection />
-          <AboutSection />
-          <ContactSection />
+          <AboutTeaser />
+          <ContactTeaser />
         </main>
       )}
     </div>

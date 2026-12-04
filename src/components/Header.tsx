@@ -24,7 +24,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      className="w-8 h-8 inline-flex items-center justify-center rounded-full text-neutral-600 hover:text-black dark:text-[#A1A1AA] dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition cursor-pointer active:scale-[0.97]"
+      className="w-8 h-8 inline-flex items-center justify-center rounded-full text-neutral-600 dark:text-[#A1A1AA] hover:text-[var(--accent)] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition cursor-pointer active:scale-[0.97]"
       aria-label={label}
       title={label}
     >
@@ -105,7 +105,7 @@ export function Header({ activeSection }: HeaderProps) {
                   className={`font-syne cursor-pointer transition px-4 py-2 rounded-full text-xs active:scale-[0.97] ${
                     activeSection === item.id
                       ? 'bg-[var(--accent)] text-[var(--accent-contrast-text)] font-bold shadow-[0_4px_14px_-4px_rgba(var(--accent-rgb),0.6)]'
-                      : 'text-neutral-600 dark:text-[#A1A1AA] hover:text-black dark:hover:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.06] font-semibold'
+                      : 'text-neutral-600 dark:text-[#A1A1AA] hover:text-[var(--accent)] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] font-semibold'
                   }`}
                 >
                   {item.label}
@@ -124,7 +124,7 @@ export function Header({ activeSection }: HeaderProps) {
                   className={`font-syne px-2.5 py-1 rounded-full text-xs transition cursor-pointer ${
                     lang === 'fr'
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-bold shadow-xs'
-                      : 'text-neutral-500 dark:text-[#A1A1AA] hover:text-black dark:hover:text-white font-medium'
+                      : 'text-neutral-500 dark:text-[#A1A1AA] hover:text-[var(--accent)] font-medium'
                   }`}
                   title="Passer en français"
                   aria-label="Passer en français"
@@ -139,7 +139,7 @@ export function Header({ activeSection }: HeaderProps) {
                   className={`font-syne px-2.5 py-1 rounded-full text-xs transition cursor-pointer ${
                     lang === 'en'
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-bold shadow-xs'
-                      : 'text-neutral-500 dark:text-[#A1A1AA] hover:text-black dark:hover:text-white font-medium'
+                      : 'text-neutral-500 dark:text-[#A1A1AA] hover:text-[var(--accent)] font-medium'
                   }`}
                   title="Switch to English"
                   aria-label="Switch to English"

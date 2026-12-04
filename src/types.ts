@@ -13,7 +13,9 @@ export interface ProjectLogo {
 
 export interface Project {
   id: string;
-  kind: 'pro' | 'school-client' | 'school';
+  kind: 'pro' | 'personal' | 'school-client' | 'school';
+  /** Shown among the home page's featured projects */
+  featured?: boolean;
   name: string;
   number: string;
   subtitle: string;

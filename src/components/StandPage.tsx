@@ -46,7 +46,7 @@ export function StandPage() {
   const load = useLoadStats();
   const info = __BUILD_INFO__;
 
-  const indexedPages = getAllRoutes().filter((r) => !(r.name === 'home' && r.section) && !getHeadData(r).noindex).length;
+  const indexedPages = getAllRoutes().filter((r) => !getHeadData(r).noindex).length;
   const images = new Set(UNIFIED_PROJECTS.flatMap((p) => projectImagePaths('fr', p.id))).size;
   const videos = UNIFIED_PROJECTS.filter((p) => p.video).length;
   const since = info.firstCommit

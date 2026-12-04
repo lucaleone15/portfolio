@@ -65,6 +65,7 @@ export function toProject(p: StoredProject, lang: Language, keepIncomplete = fal
   return {
     id: p.id,
     kind: p.kind,
+    featured: p.featured,
     name: p.name,
     number: p.number,
     year: p.year,
