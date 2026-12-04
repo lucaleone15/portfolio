@@ -28,7 +28,6 @@ const translations = {
     // Projects Section
     'projects.index': '01',
     'projects.title': 'Projets',
-    'projects.seeAll': 'Filtrer les projets',
     'projects.viewProject': 'Voir le projet',
 
     // About Section
@@ -62,7 +61,6 @@ const translations = {
     // Projects Section
     'projects.index': '01',
     'projects.title': 'Projects',
-    'projects.seeAll': 'Filter projects',
     'projects.viewProject': 'View project',
 
     // About Section
