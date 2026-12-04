@@ -136,11 +136,13 @@
     box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.7);
   }
   @media (hover: hover) {
-    :is(a, button).glass:hover {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.75) 100%);
-    }
+    /* On hover a glass button fills with the accent colour, its text turning to the accent's
+       readable contrast colour (important: the buttons set their text colour with utilities,
+       which win over this layer) */
+    :is(a, button).glass:hover,
     .dark :is(a, button).glass:hover {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.11) 100%);
+      background: var(--accent);
+      color: var(--accent-contrast-text) !important;
     }
   }
 
