@@ -13,6 +13,7 @@ import { NotFound } from './components/NotFound';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { StandPage } from './components/StandPage';
 import { PodiumPage } from './components/PodiumPage';
+import { PageFooter } from './components/SiteFooter';
 import { watchPrinting } from './print';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -96,19 +97,32 @@ function PortfolioApp() {
       {notFound ? (
         <NotFound />
       ) : route.name === 'privacy' ? (
-        <PrivacyPolicy />
+        <>
+          <PrivacyPolicy />
+          <PageFooter />
+        </>
       ) : route.name === 'stand' ? (
         <StandPage />
       ) : route.name === 'podium' ? (
         <PodiumPage />
       ) : route.name === 'page' ? (
-        route.page === 'projets' ? <ProjectsPage /> : route.page === 'a-propos' ? <AboutPage /> : <ContactPage />
+        route.page === 'contact' ? (
+          <ContactPage />
+        ) : (
+          <>
+            {route.page === 'projets' ? <ProjectsPage /> : <AboutPage />}
+            <PageFooter />
+          </>
+        )
       ) : selectedProject ? (
-        <ProjectDetailView
-          project={selectedProject}
-          projects={allProjects}
-          backHref={sectionPath(lang, 'projets')}
-        />
+        <>
+          <ProjectDetailView
+            project={selectedProject}
+            projects={allProjects}
+            backHref={sectionPath(lang, 'projets')}
+          />
+          <PageFooter />
+        </>
       ) : (
         <main id="main-content" className="relative z-10">
           <Hero />

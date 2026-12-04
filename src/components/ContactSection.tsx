@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, FormEvent } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'motion/react';
 import { useContact } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
-import { formatDate, siteDates } from '../content/pageDates';
-import { Link, privacyPath, sectionPath } from '../router';
+import { Link, privacyPath } from '../router';
 import { Add01Icon, ArrowUpRight01Icon, Call02Icon, Copy01Icon, GithubIcon, Linkedin02Icon, Loading03Icon, Mail01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
+import { SiteFooter } from './SiteFooter';
 import { chipVariants, ContactRow, FloatingField, formRowVariants, RevealHeadline, RevealWords, Signature } from './ContactExtras';
 
 const TOPICS = {
@@ -168,10 +168,13 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
     // The whole contact area is one accent "sheet" rising over the page (rounded top):
     // form, direct contacts and signature share the same ground, so they read as one block.
     // Fixed deep accent (≥ 6:1 with white) in both themes.
-    <section id="contact" className="relative pt-6 sm:pt-10 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
+    // On the Contact page the sheet is the whole page: square, from the top, under the header.
+    <section id="contact" className={`relative bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300 ${asPage ? '' : 'pt-6 sm:pt-10'}`}>
       <div
         data-on-accent
-        className="relative overflow-hidden rounded-t-[2rem] sm:rounded-t-[3rem] bg-[var(--accent-light)] text-white pt-16 sm:pt-24 pb-20 sm:pb-28 selection:bg-white! selection:text-[var(--accent-light)]! [&_*:focus-visible]:outline-white"
+        className={`relative overflow-hidden bg-[var(--accent-light)] text-white pb-20 sm:pb-28 ${
+          asPage ? 'pt-32 sm:pt-40' : 'rounded-t-[2rem] sm:rounded-t-[3rem] pt-16 sm:pt-24'
+        } selection:bg-white! selection:text-[var(--accent-light)]! [&_*:focus-visible]:outline-white`}
       >
         {/* Depth: a darker pool bottom-left, a lighter one top-right, and grain */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -528,64 +531,9 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
           <span className="sr-only" role="status" aria-live="polite">{copied ? (lang === 'fr' ? 'Adresse copiée' : 'Address copied') : ''}</span>
         </div>
 
-        {/* Minimal Clean Footer with WCAG AAA Compliant High Contrast */}
-        {/* Footer. Phones: brand, then links (each kept on one line, wrapping as whole items),
-            then "back to top" on its own line. Wider screens: one row. */}
-        <footer className="mt-20 pt-8 border-t border-white/20 flex flex-col items-center gap-5 text-xs text-white/80 sm:flex-row sm:flex-wrap sm:justify-between">
-          <div className="flex items-center gap-2 whitespace-nowrap">
-            {/* The author's page */}
-            <Link href={sectionPath(lang, 'a-propos')} rel="author" className="font-bold text-white inline-flex items-baseline hover:text-white/80 transition-colors">
-              Luca Leone<span className="text-[#0A0A0C] font-bold">.</span>
-            </Link>
-            {/* Year may differ between build time and visit: not a real mismatch */}
-            <span className="font-medium" suppressHydrationWarning>© {new Date().getFullYear()}</span>
-            <span className="text-white/50">·</span>
-            <a href="https://heig-vd.ch/" target="_blank" rel="noopener noreferrer" className="font-medium hover:text-white transition-colors">
-              HEIG-VD
-            </a>
-          </div>
-          <nav aria-label={lang === 'fr' ? 'Pied de page' : 'Footer'} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link href={sectionPath(lang, 'projets')} className="whitespace-nowrap font-medium hover:text-white transition-colors">
-              {t('nav.projects')}
-            </Link>
-            <Link href={sectionPath(lang, 'a-propos')} className="whitespace-nowrap font-medium hover:text-white transition-colors">
-              {t('nav.about')}
-            </Link>
-            <a
-              href={contact.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whitespace-nowrap font-medium hover:text-white transition-colors"
-            >
-              LinkedIn
-            </a>
-            {contact.github && (
-              <a href={contact.github} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap font-medium hover:text-white transition-colors">
-                GitHub
-              </a>
-            )}
-            <Link href={privacyPath(lang)} className="whitespace-nowrap font-medium hover:text-white transition-colors">
-              {lang === 'fr' ? 'Confidentialité' : 'Privacy'}
-            </Link>
-          </nav>
-          {/* Last real update of the page (git, at build time) */}
-          <p className="whitespace-nowrap font-medium">
-            {lang === 'fr' ? 'Mis à jour le ' : 'Updated '}
-            <time dateTime={siteDates().modified}>{formatDate(siteDates().modified, lang)}</time>
-          </p>
-          <button
-            type="button"
-            onClick={() =>
-              window.scrollTo({
-                top: 0,
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-              })
-            }
-            className="font-syne whitespace-nowrap inline-flex items-center gap-1.5 font-bold text-white hover:text-white/70 transition-colors cursor-pointer"
-          >
-            {lang === 'fr' ? 'Retour en haut' : 'Back to top'} ↑
-          </button>
-        </footer>
+        <div className="mt-20">
+          <SiteFooter onAccent />
+        </div>
 
         {/* Signature */}
         <div className="mt-12 sm:mt-16 -mb-20 sm:-mb-28">
