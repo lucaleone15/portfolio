@@ -1,4 +1,5 @@
-import { motion } from 'motion/react';
+import { useRef, type PointerEvent } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
 import { useSite } from '../content/ContentContext';
@@ -109,31 +110,32 @@ export function ContactTeaser() {
         </div>
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
           <TeaserHeader index={t('contact.index')} title={t('contact.title')} onAccent />
-          <RevealHeadline className="mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] font-normal text-white/75">
-            <span className="block">
-              <RevealWords text={t('contact.talkPrefix')} />
-            </span>
-            <span className="block">
-              <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
-            </span>
-          </RevealHeadline>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
-            className="mb-10 sm:mb-12 text-lg sm:text-2xl leading-relaxed text-white/85"
-          >
-            {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
-          >
-            <MonogramLink href={sectionPath(lang, 'contact')} label={lang === 'fr' ? 'Me contacter' : 'Contact me'} />
-          </motion.div>
+          {/* Headline and sentence on the left; the round « Me contacter » on the right, level
+              with them (below on phones) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <div className="lg:col-span-9">
+              <RevealHeadline className="mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] font-normal text-white/75">
+                <span className="block">
+                  <RevealWords text={t('contact.talkPrefix')} />
+                </span>
+                <span className="block">
+                  <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
+                </span>
+              </RevealHeadline>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+                className="text-lg sm:text-2xl leading-relaxed text-white/85"
+              >
+                {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
+              </motion.p>
+            </div>
+            <div className="lg:col-span-3 flex lg:justify-end">
+              <InkButton href={sectionPath(lang, 'contact')} label={lang === 'fr' ? 'Me contacter' : 'Contact me'} />
+            </div>
+          </div>
 
           <div className="mt-20 sm:mt-28">
             <SiteFooter onAccent />
@@ -148,30 +150,73 @@ export function ContactTeaser() {
 }
 
 /**
- * The home page's « Me contacter », built on the site's LL monogram: at rest the two Ls sit
- * together beside the label, as in the logo. On hover (or keyboard focus) they slide apart to
- * opposite corners and frame the label, like brackets, while it moves to the middle.
+ * The home page's « Me contacter »: a white disc. On hover, ink spreads from the exact point
+ * where the pointer came in (and drains back out where it leaves), while the label's letters
+ * roll up one after the other, in white. The disc leans a little towards the pointer.
+ * Reduced motion: the ink simply appears, no roll, no lean.
  */
-function MonogramLink({ href, label }: { href: string; label: string }) {
-  const move =
-    'absolute border-white transition-[left,top,bottom,width,height,border-width] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none';
+function InkButton({ href, label }: { href: string; label: string }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const inkRef = useRef<HTMLSpanElement>(null);
+  const reduce = useReducedMotion();
+  const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 16, mass: 0.6 });
+  const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 16, mass: 0.6 });
+  // The ink's centre follows the pointer's way in and out
+  const place = (e: PointerEvent) => {
+    if (!ref.current || !inkRef.current) return;
+    const r = ref.current.getBoundingClientRect();
+    inkRef.current.style.left = `${e.clientX - r.left}px`;
+    inkRef.current.style.top = `${e.clientY - r.top}px`;
+  };
+  const lean = (e: PointerEvent) => {
+    if (reduce || e.pointerType !== 'mouse' || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((e.clientX - (r.left + r.width / 2)) * 0.22);
+    y.set((e.clientY - (r.top + r.height / 2)) * 0.22);
+  };
+  const leave = (e: PointerEvent) => {
+    place(e);
+    x.set(0);
+    y.set(0);
+  };
+  const roll = 'transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-translate-y-full group-focus-visible:-translate-y-full motion-reduce:transition-none';
   return (
-    <Link
-      href={href}
-      className="group relative inline-flex items-center h-20 sm:h-24 pl-[4.25rem] sm:pl-[4.75rem] pr-8 sm:pr-10 cursor-pointer outline-offset-8"
+    <motion.div
+      initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+      whileInView={{ scale: 1, opacity: 1 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.4 }}
     >
-      {/* Bottom-left L, then the top-right L (the logo's right L, turned 180°) */}
-      <span
-        aria-hidden="true"
-        className={`${move} left-0 bottom-[calc(50%-1.375rem)] sm:bottom-[calc(50%-1.5rem)] w-[23px] sm:w-[25px] h-11 sm:h-12 border-l-[9px] border-b-[9px] sm:border-l-[10px] sm:border-b-[10px] group-hover:bottom-0 group-hover:w-10 group-hover:h-full group-hover:border-l-4 group-hover:border-b-4 group-focus-visible:bottom-0 group-focus-visible:w-10 group-focus-visible:h-full group-focus-visible:border-l-4 group-focus-visible:border-b-4`}
-      />
-      <span
-        aria-hidden="true"
-        className={`${move} left-[21px] sm:left-[23px] top-[calc(50%-1.375rem)] sm:top-[calc(50%-1.5rem)] w-[23px] sm:w-[25px] h-11 sm:h-12 border-t-[9px] border-r-[9px] sm:border-t-[10px] sm:border-r-[10px] group-hover:top-0 group-hover:left-[calc(100%-2.5rem)] group-hover:w-10 group-hover:h-full group-hover:border-t-4 group-hover:border-r-4 group-focus-visible:top-0 group-focus-visible:left-[calc(100%-2.5rem)] group-focus-visible:w-10 group-focus-visible:h-full group-focus-visible:border-t-4 group-focus-visible:border-r-4`}
-      />
-      <span className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-x-4 group-focus-visible:-translate-x-4 motion-reduce:transition-none">
-        {label}
-      </span>
-    </Link>
+      <motion.div style={{ x, y }}>
+        <Link
+          ref={ref}
+          href={href}
+          aria-label={label}
+          onPointerEnter={place}
+          onPointerMove={lean}
+          onPointerLeave={leave}
+          className="font-syne group relative isolate grid place-items-center w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden bg-white text-[var(--accent-light)] text-base sm:text-lg font-bold cursor-pointer shadow-[0_24px_50px_-22px_rgba(0,0,0,0.55)] active:scale-[0.97] transition-[scale] duration-200"
+        >
+          {/* The ink: centred at the way in (the middle for the keyboard), grows to cover the disc */}
+          <span
+            ref={inkRef}
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 -z-10 w-0 h-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0A0A0C] transition-[width,height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:w-[220%] group-hover:h-[220%] group-focus-visible:w-[220%] group-focus-visible:h-[220%] motion-reduce:transition-none"
+          />
+          {/* The label: each letter rolls up and comes back in white from below */}
+          <span aria-hidden="true" className="flex overflow-hidden leading-[1.3]">
+            {Array.from(label).map((c, i) => {
+              const ch = c === ' ' ? '\u00a0' : c;
+              return (
+                <span key={i} className={`relative ${roll}`} style={{ transitionDelay: `${i * 22}ms` }}>
+                  {ch}
+                  <span className="absolute left-0 top-full text-white">{ch}</span>
+                </span>
+              );
+            })}
+          </span>
+        </Link>
+      </motion.div>
+    </motion.div>
   );
 }
