@@ -104,7 +104,10 @@ export function Header({ activeSection }: HeaderProps) {
                   aria-current={activeSection === item.id ? 'location' : undefined}
                   className={`font-syne cursor-pointer transition px-4 py-2 rounded-full text-xs active:scale-[0.97] ${
                     activeSection === item.id
-                      ? 'bg-[var(--accent)] text-[var(--accent-contrast-text)] font-bold shadow-[0_4px_14px_-4px_rgba(var(--accent-rgb),0.6)]'
+                      ? item.id === 'contact'
+                        ? // On the Contact page the header floats over the red sheet: a white pill
+                          'bg-white text-[var(--accent-light)] font-bold shadow-[0_4px_14px_-4px_rgba(0,0,0,0.25)]'
+                        : 'bg-[var(--accent)] text-[var(--accent-contrast-text)] font-bold shadow-[0_4px_14px_-4px_rgba(var(--accent-rgb),0.6)]'
                       : 'text-neutral-600 dark:text-[#A1A1AA] hover:text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.1)] font-semibold'
                   }`}
                 >
