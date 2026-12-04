@@ -22,9 +22,15 @@ export function filterProjects(projects: Project[], f: { q?: string; cat?: strin
     if (f.kind && kindGroup(p.kind) !== f.kind) return false;
     if (!terms.length) return true;
     // Each word searched must start a word of the project's texts (« ux » finds « UX/UI », not « deux »)
-    const text = words([p.name, p.subtitle, p.category, p.hook ?? '', p.summary, ...p.stack].join(' '));
-    return terms.every((term) => text.some((w) => w.startsWith(term)));
+    return wordsStart([p.name, p.subtitle, p.category, p.hook ?? '', p.summary, ...p.stack].join(' '), terms);
   });
+}
+
+/** Whether every searched word starts one of the text's words (capitals and accents ignored) */
+export function wordsStart(text: string, query: string | string[]): boolean {
+  const terms = typeof query === 'string' ? words(query) : query;
+  const own = words(text);
+  return terms.length > 0 && terms.every((term) => own.some((w) => w.startsWith(term)));
 }
 
 /** Folded words, split on anything that is not a letter or a digit */
