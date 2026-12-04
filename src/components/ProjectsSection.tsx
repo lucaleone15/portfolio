@@ -6,7 +6,9 @@ import { useProjects } from '../content/ContentContext';
 import { ProjectCard } from './ProjectCard';
 import { useLanguage } from '../context/LanguageContext';
 
-export function ProjectsSection() {
+/** `asPage`: on the Projects page, the title is the page's h1 and the home's index number goes */
+export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? 'h1' : 'h2';
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [showAllFilterPills, setShowAllFilterPills] = useState<boolean>(false);
   const { lang, t } = useLanguage();
@@ -68,12 +70,14 @@ export function ProjectsSection() {
           className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-6 mb-12"
         >
           <div className="flex items-baseline gap-3.5">
-            <span className="index-number text-2xl sm:text-3xl text-neutral-500 dark:text-white/40">
-              {t('projects.index')}
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl text-neutral-900 dark:text-white tracking-tight font-extrabold">
+            {!asPage && (
+              <span className="index-number text-2xl sm:text-3xl text-neutral-500 dark:text-white/40">
+                {t('projects.index')}
+              </span>
+            )}
+            <Heading className="text-3xl sm:text-4xl lg:text-5xl text-neutral-900 dark:text-white tracking-tight font-extrabold">
               {t('projects.title')}
-            </h2>
+            </Heading>
           </div>
 
           <div className="flex items-center gap-2">

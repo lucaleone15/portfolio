@@ -4,7 +4,7 @@ import { ProjectsSection } from '../ProjectsSection';
 export function ProjectsPage() {
   return (
     <main id="main-content" className="relative z-10 pt-16 sm:pt-20">
-      <ProjectsSection />
+      <ProjectsSection asPage />
     </main>
   );
 }

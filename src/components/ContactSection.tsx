@@ -173,7 +173,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
       <div
         data-on-accent
         className={`relative overflow-hidden bg-[var(--accent-light)] text-white pb-20 sm:pb-28 ${
-          asPage ? 'pt-32 sm:pt-40' : 'rounded-t-[2rem] sm:rounded-t-[3rem] pt-16 sm:pt-24'
+          asPage ? 'pt-36 sm:pt-48' : 'rounded-t-[2rem] sm:rounded-t-[3rem] pt-16 sm:pt-24'
         } selection:bg-white! selection:text-[var(--accent-light)]! [&_*:focus-visible]:outline-white`}
       >
         {/* Depth: a darker pool bottom-left, a lighter one top-right, and grain */}
@@ -190,7 +190,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-baseline gap-3.5 border-b border-white/20 pb-6 mb-12 sm:mb-16"
+          className={`flex items-baseline gap-3.5 border-b border-white/20 pb-6 ${asPage ? 'mb-10 sm:mb-12' : 'mb-12 sm:mb-16'}`}
         >
           {!asPage && (
             <span className="index-number text-2xl sm:text-3xl text-white/70">
@@ -201,11 +201,18 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
         </motion.div>
 
         {/* Headline: words rise out of their masks */}
-        <RevealHeadline className="mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] font-normal text-white/75">
-          <span className="block">
-            <RevealWords text={t('contact.talkPrefix')} />
+        {/* On the Contact page the headline shrinks so the form shows up right away */}
+        <RevealHeadline
+          className={`tracking-tight font-normal text-white/75 ${
+            asPage
+              ? 'mb-3 sm:mb-4 text-3xl sm:text-4xl lg:text-5xl leading-[1.1]'
+              : 'mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05]'
+          }`}
+        >
+          <span className={asPage ? '' : 'block'}>
+            <RevealWords text={t('contact.talkPrefix')} />{asPage && ' '}
           </span>
-          <span className="block">
+          <span className={asPage ? '' : 'block'}>
             <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
           </span>
         </RevealHeadline>
@@ -216,7 +223,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-14 sm:mb-20 max-w-3xl text-lg sm:text-2xl leading-relaxed text-white/85"
+          className={`max-w-3xl leading-relaxed text-white/85 ${asPage ? 'mb-10 sm:mb-14 text-base sm:text-xl' : 'mb-14 sm:mb-20 text-lg sm:text-2xl'}`}
         >
           {lang === 'fr' ? (
             <>

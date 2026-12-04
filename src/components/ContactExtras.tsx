@@ -229,7 +229,8 @@ export function ContactRow({
  * Width: the word is 5.4× its font size (measured), so the size is derived from the space
  * available (viewport minus side padding, capped by the 1200px container) ÷ 5.5.
  */
-export function Signature() {
+/** `onAccent`: white on the red contact sheet; otherwise ink on the page's own background */
+export function Signature({ onAccent = true }: { onAccent?: boolean }) {
   return (
     <div className="select-none text-[min(calc((100vw-3rem)/5.5),13.6rem)] sm:text-[min(calc((100vw-5rem)/5.5),13.6rem)] pb-[0.04em]" aria-hidden="true">
       <motion.p
@@ -237,7 +238,11 @@ export function Signature() {
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, margin: '-20px' }}
         transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
-        className="inline-block font-serif whitespace-nowrap font-black leading-[0.95] py-[0.14em] tracking-[-0.05em] bg-gradient-to-b from-white via-white/70 to-white/10 bg-clip-text text-transparent"
+        className={`inline-block font-serif whitespace-nowrap font-black leading-[0.95] py-[0.14em] tracking-[-0.05em] bg-gradient-to-b bg-clip-text text-transparent ${
+          onAccent
+            ? 'from-white via-white/70 to-white/10'
+            : 'from-neutral-900 via-neutral-900/60 to-neutral-900/5 dark:from-white dark:via-white/60 dark:to-white/5'
+        }`}
       >
         Luca Leone
         {/* The full stop as a block of the glyph's exact size and place (Plus Jakarta Sans 900:
@@ -249,7 +254,7 @@ export function Signature() {
             const dot = e.currentTarget;
             void import('../easter/dotBall').then((m) => m.launchDot(dot));
           }}
-          className="inline-block w-[0.155em] h-[0.155em] ml-[0.1265em] mr-[0.0765em] align-baseline bg-[#0A0A0C] cursor-pointer"
+          className={`inline-block w-[0.155em] h-[0.155em] ml-[0.1265em] mr-[0.0765em] align-baseline cursor-pointer ${onAccent ? 'bg-[#0A0A0C]' : 'bg-[var(--accent)]'}`}
         />
       </motion.p>
     </div>

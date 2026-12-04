@@ -2,6 +2,7 @@ import { useContact } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { formatDate, siteDates } from '../content/pageDates';
 import { Link, privacyPath, sectionPath } from '../router';
+import { Signature } from './ContactExtras';
 
 /**
  * The site's footer, on every page. `onAccent`: inside the red contact sheet (home and Contact),
@@ -94,8 +95,11 @@ export function SiteFooter({ onAccent = false, rule = true }: { onAccent?: boole
     No rule of its own: the page above already ends on one, or on enough space. */
 export function PageFooter() {
   return (
-    <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 pt-12 pb-10">
+    <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 pt-12 overflow-hidden">
       <SiteFooter rule={false} />
+      <div className="mt-12 sm:mt-16">
+        <Signature onAccent={false} />
+      </div>
     </div>
   );
 }
