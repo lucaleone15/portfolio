@@ -448,6 +448,3 @@
     transition: none !important;
   }
 }
-
-/* Text caret of the home page's draft message */
-@keyframes caret { 50% { opacity: 0; } }

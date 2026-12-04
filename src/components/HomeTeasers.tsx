@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
-import { useContact, useSite } from '../content/ContentContext';
+import { useSite } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Link, sectionPath } from '../router';
 import { RevealHeadline, RevealWords, Signature } from './ContactExtras';
@@ -97,7 +96,6 @@ export function AboutTeaser() {
  */
 export function ContactTeaser() {
   const { lang, t } = useLanguage();
-  const contact = useContact();
   return (
     <section id="contact" className="relative pt-6 sm:pt-10 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div
@@ -111,32 +109,31 @@ export function ContactTeaser() {
         </div>
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
           <TeaserHeader index={t('contact.index')} title={t('contact.title')} onAccent />
-          {/* Headline and sentence on the left; the round « Me contacter » sits on the right, its
-              bottom on the headline's last line (below it on phones) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div className="lg:col-span-7">
-              <RevealHeadline className="mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-[4.25rem] xl:text-7xl tracking-tight leading-[1.05] font-normal text-white/75">
-                <span className="block">
-                  <RevealWords text={t('contact.talkPrefix')} />
-                </span>
-                <span className="block">
-                  <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
-                </span>
-              </RevealHeadline>
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
-                className="text-lg sm:text-2xl leading-relaxed text-white/85"
-              >
-                {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
-              </motion.p>
-            </div>
-            <div className="lg:col-span-5">
-              <DraftCard href={sectionPath(lang, 'contact')} email={contact.email} />
-            </div>
-          </div>
+          <RevealHeadline className="mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] font-normal text-white/75">
+            <span className="block">
+              <RevealWords text={t('contact.talkPrefix')} />
+            </span>
+            <span className="block">
+              <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
+            </span>
+          </RevealHeadline>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+            className="mb-10 sm:mb-12 text-lg sm:text-2xl leading-relaxed text-white/85"
+          >
+            {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.6, delay: 0.45, ease: EASE }}
+          >
+            <MonogramLink href={sectionPath(lang, 'contact')} label={lang === 'fr' ? 'Me contacter' : 'Contact me'} />
+          </motion.div>
 
           <div className="mt-20 sm:mt-28">
             <SiteFooter onAccent />
@@ -150,89 +147,31 @@ export function ContactTeaser() {
   );
 }
 
-/** Subjects the draft's « Objet » line types out, one after the other */
-const SUBJECTS = {
-  fr: ['Un site pour mon club', 'Un stage chez vous', 'Une collaboration', 'Une idée à vous présenter'],
-  en: ['A site for my club', 'An internship', 'A collaboration', 'An idea to pitch'],
-};
-
-/** Types `items` one after the other, then erases them (reduced motion: the first one, still) */
-function useTyped(items: string[]) {
-  const reduce = useReducedMotion();
-  const [state, setState] = useState({ i: 0, n: 0, erasing: false });
-  useEffect(() => {
-    if (reduce) return;
-    const word = items[state.i % items.length];
-    const done = !state.erasing && state.n === word.length;
-    const empty = state.erasing && state.n === 0;
-    const id = window.setTimeout(
-      () =>
-        setState((s) =>
-          done ? { ...s, erasing: true } : empty ? { i: s.i + 1, n: 0, erasing: false } : { ...s, n: s.n + (s.erasing ? -1 : 1) },
-        ),
-      done ? 1600 : empty ? 300 : state.erasing ? 28 : 55,
-    );
-    return () => window.clearTimeout(id);
-  }, [state, items, reduce]);
-  return reduce ? items[0] : items[state.i % items.length].slice(0, state.n);
-}
-
 /**
- * The home page's call to write: a new message, already addressed, whose subject types itself
- * (a site, an internship, a collaboration…). The whole card leads to the Contact page; on hover
- * it rises, and its send button stretches out with its arrow.
+ * The home page's « Me contacter », built on the site's LL monogram: at rest the two Ls sit
+ * together beside the label, as in the logo. On hover (or keyboard focus) they slide apart to
+ * opposite corners and frame the label, like brackets, while it moves to the middle.
  */
-function DraftCard({ href, email }: { href: string; email: string }) {
-  const { lang } = useLanguage();
-  const subject = useTyped(SUBJECTS[lang]);
-  const fr = lang === 'fr';
-  const row = 'flex items-baseline gap-4 py-3.5 border-b border-black/[0.07]';
-  const key = 'w-14 shrink-0 text-xs font-semibold text-neutral-400';
+function MonogramLink({ href, label }: { href: string; label: string }) {
+  const move =
+    'absolute border-white transition-[left,top,bottom,width,height,border-width] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none';
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, rotate: 2 }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.9, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
+    <Link
+      href={href}
+      className="group relative inline-flex items-center h-20 sm:h-24 pl-[4.25rem] sm:pl-[4.75rem] pr-8 sm:pr-10 cursor-pointer outline-offset-8"
     >
-      <Link
-        href={href}
-        className="group block rounded-3xl bg-white text-neutral-900 p-6 sm:p-7 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.55)] transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:shadow-[0_40px_90px_-30px_rgba(0,0,0,0.65)]"
-      >
-        <div className="flex items-center justify-between pb-3">
-          <span className="eyebrow text-neutral-400">{fr ? 'Nouveau message' : 'New message'}</span>
-          <span aria-hidden="true" className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-200" />
-            <span className="w-2.5 h-2.5 rounded-full bg-neutral-200" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-light)]" />
-          </span>
-        </div>
-        <div className={row}>
-          <span className={key}>{fr ? 'À' : 'To'}</span>
-          <span className="min-w-0 truncate text-sm sm:text-base font-semibold">
-            Luca Leone <span className="font-normal text-neutral-500">&lt;{email}&gt;</span>
-          </span>
-        </div>
-        <div className={row}>
-          <span className={key}>{fr ? 'Objet' : 'Subject'}</span>
-          {/* Screen readers get the sentence once, not each keystroke */}
-          <span aria-hidden="true" className="min-w-0 truncate text-sm sm:text-base font-semibold">
-            {subject}
-            <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-[var(--accent-light)] motion-safe:animate-[caret_1s_steps(1)_infinite]" />
-          </span>
-          <span className="sr-only">{fr ? 'Votre projet, un stage ou une collaboration' : 'Your project, an internship or a collaboration'}</span>
-        </div>
-        {/* The body, still to write */}
-        <div aria-hidden="true" className="pt-5 pb-7 space-y-2.5">
-          <span className="block h-2 w-11/12 rounded-full bg-neutral-100" />
-          <span className="block h-2 w-4/5 rounded-full bg-neutral-100" />
-          <span className="block h-2 w-3/5 rounded-full bg-neutral-100" />
-        </div>
-        <span className="font-syne inline-flex items-center gap-2 h-12 pl-6 pr-5 rounded-full bg-[#0A0A0C] text-white text-sm font-bold transition-[background-color,padding] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:bg-[var(--accent-light)] group-hover:pr-7">
-          {fr ? 'Écrire le message' : 'Write the message'}
-          <Icon icon={ArrowRight02Icon} className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1.5" />
-        </span>
-      </Link>
-    </motion.div>
+      {/* Bottom-left L, then the top-right L (the logo's right L, turned 180°) */}
+      <span
+        aria-hidden="true"
+        className={`${move} left-0 bottom-[calc(50%-1.375rem)] sm:bottom-[calc(50%-1.5rem)] w-[23px] sm:w-[25px] h-11 sm:h-12 border-l-[9px] border-b-[9px] sm:border-l-[10px] sm:border-b-[10px] group-hover:bottom-0 group-hover:w-10 group-hover:h-full group-hover:border-l-4 group-hover:border-b-4 group-focus-visible:bottom-0 group-focus-visible:w-10 group-focus-visible:h-full group-focus-visible:border-l-4 group-focus-visible:border-b-4`}
+      />
+      <span
+        aria-hidden="true"
+        className={`${move} left-[21px] sm:left-[23px] top-[calc(50%-1.375rem)] sm:top-[calc(50%-1.5rem)] w-[23px] sm:w-[25px] h-11 sm:h-12 border-t-[9px] border-r-[9px] sm:border-t-[10px] sm:border-r-[10px] group-hover:top-0 group-hover:left-[calc(100%-2.5rem)] group-hover:w-10 group-hover:h-full group-hover:border-t-4 group-hover:border-r-4 group-focus-visible:top-0 group-focus-visible:left-[calc(100%-2.5rem)] group-focus-visible:w-10 group-focus-visible:h-full group-focus-visible:border-t-4 group-focus-visible:border-r-4`}
+      />
+      <span className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-x-4 group-focus-visible:-translate-x-4 motion-reduce:transition-none">
+        {label}
+      </span>
+    </Link>
   );
 }
