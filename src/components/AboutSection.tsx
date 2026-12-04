@@ -59,9 +59,9 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
       return next;
     });
   const dotClass = (key: string) =>
-    `absolute -left-8 top-1.5 w-[15px] h-[15px] rounded-full transition-[background-color,box-shadow] duration-300 group-hover:bg-[var(--accent)] ${
+    `absolute -left-8 top-1.5 w-[15px] h-[15px] rounded-full transition-colors duration-300 group-hover:bg-[var(--accent)] ${
       litSteps.has(key)
-        ? 'bg-[var(--accent)] shadow-[0_0_0_4px_rgba(var(--accent-rgb),0.18),0_0_14px_rgba(var(--accent-rgb),0.5)]'
+        ? 'bg-[var(--accent)]'
         : 'bg-neutral-300 dark:bg-neutral-700'
     }`;
   useEffect(() => {
