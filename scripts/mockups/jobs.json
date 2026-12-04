@@ -508,5 +508,94 @@
    "preset": "front"
   },
   "row": 8.6
+ },
+ {
+  "name": "fribourg-gotteron__avant",
+  "model": "phone-pro",
+  "images": [
+   "matiere/fribourg-gotteron/screens/avant-haut.png",
+   "matiere/fribourg-gotteron/screens/avant-equipe.png"
+  ],
+  "bg": [
+   "#044ad5",
+   "#07080c"
+  ],
+  "resolution": "4k",
+  "ratio": "4:3",
+  "camera": {
+   "preset": "front"
+  },
+  "row": 8.6
+ },
+ {
+  "name": "fribourg-gotteron__pendant",
+  "model": "phone-pro",
+  "images": [
+   "matiere/fribourg-gotteron/screens/pendant-classement.png",
+   "matiere/fribourg-gotteron/screens/pendant-regles.png"
+  ],
+  "bg": [
+   "#044ad5",
+   "#07080c"
+  ],
+  "resolution": "4k",
+  "ratio": "4:3",
+  "camera": {
+   "preset": "front"
+  },
+  "row": 8.6
+ },
+ {
+  "name": "fribourg-gotteron__apres",
+  "model": "phone-pro",
+  "images": [
+   "matiere/fribourg-gotteron/screens/apres-haut.png",
+   "matiere/fribourg-gotteron/screens/apres-retour.png"
+  ],
+  "bg": [
+   "#044ad5",
+   "#07080c"
+  ],
+  "resolution": "4k",
+  "ratio": "4:3",
+  "camera": {
+   "preset": "front"
+  },
+  "row": 8.6
+ },
+ {
+  "name": "fribourg-gotteron__jeux",
+  "model": "phone-pro",
+  "images": [
+   "matiere/fribourg-gotteron/screens/pendant-quiz.png",
+   "matiere/fribourg-gotteron/screens/pendant-concours.png"
+  ],
+  "bg": [
+   "#044ad5",
+   "#07080c"
+  ],
+  "resolution": "4k",
+  "ratio": "4:3",
+  "camera": {
+   "preset": "front"
+  },
+  "row": 8.6
+ },
+ {
+  "name": "fribourg-gotteron__dashboard",
+  "model": "laptop-14",
+  "images": [
+   "matiere/fribourg-gotteron/screens/dashboard.png"
+  ],
+  "bg": [
+   "#044ad5",
+   "#07080c"
+  ],
+  "resolution": "4k",
+  "ratio": "4:3",
+  "camera": {
+   "preset": "front"
+  },
+  "align": 0
  }
 ]

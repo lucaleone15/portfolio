@@ -1,0 +1,820 @@
+{
+  "id": "fribourg-gotteron",
+  "kind": "school-client",
+  "name": "Fribourg-Gottéron",
+  "number": "08",
+  "featured": true,
+  "year": "2026",
+  "published": "2026-12-04",
+  "imageUrl": "/images/fribourg-gotteron-apercu.webp",
+  "stack": [
+    {
+      "fr": "Stratégie digitale",
+      "en": "Digital strategy",
+      "enOf": "506186b2"
+    },
+    {
+      "fr": "Sponsoring & mesure",
+      "en": "Sponsorship & measurement",
+      "enOf": "accbcc30"
+    },
+    {
+      "fr": "UX/UI design",
+      "en": "UX/UI design",
+      "enOf": "6c8d968b"
+    },
+    {
+      "fr": "React & TypeScript",
+      "en": "React & TypeScript",
+      "enOf": "e7efbf39"
+    },
+    {
+      "fr": "Google Analytics 4",
+      "en": "Google Analytics 4",
+      "enOf": "fe24fc0e"
+    }
+  ],
+  "accentColor": "#044AD5",
+  "accentColorDark": "#2F6BFF",
+  "logo": {
+    "src": "/images/logos/fribourg-gotteron.webp",
+    "srcDark": "/images/logos/fribourg-gotteron-dark.webp",
+    "width": 175,
+    "height": 160,
+    "display": 34
+  },
+  "video": "/videos/fribourg-gotteron-dive.mp4",
+  "card": {
+    "subtitle": {
+      "fr": "Programme de match digital pour un club de hockey",
+      "en": "A digital match programme for a hockey club",
+      "enOf": "5044b15c"
+    },
+    "category": {
+      "fr": "Stratégie digitale",
+      "en": "Digital strategy",
+      "enOf": "506186b2"
+    },
+    "hook": {
+      "fr": "Un programme qu’on ouvrait une fois, puis qu’on oubliait.",
+      "en": "A programme people opened once, then forgot.",
+      "enOf": "79d8bdb5"
+    },
+    "badge": {
+      "fr": "Concept & prototype",
+      "en": "Concept & prototype",
+      "enOf": "015a973b"
+    },
+    "summary": {
+      "fr": "Un programme de match sur téléphone, utile avant, pendant et après le match, où chaque rubrique est présentée par un sponsor et mesurée.",
+      "en": "A match programme on the phone, useful before, during and after the game, where every section is presented by a sponsor and measured.",
+      "enOf": "ac58cb7a"
+    },
+    "overview": {
+      "fr": "Projet du cours EvalOptPro à la HEIG-VD, en équipe de quatre, sur un cas réel : le programme de match de Fribourg-Gottéron. Le programme actuel, un PDF, s’ouvre une fois pour la composition. Nous avons imaginé un programme sur téléphone qui suit la soirée du supporter, de la maison jusqu’au retour : composition, classement en direct, règles, quiz, concours, score final et horaires pour rentrer. Chaque rubrique est présentée par un sponsor, vendue dans trois offres, et mesurée dans un tableau de bord. J’ai développé le prototype en ligne, en français et en allemand.",
+      "en": "A project for the EvalOptPro course at HEIG-VD, in a team of four, on a real case: Fribourg-Gottéron’s match programme. Today’s programme, a PDF, gets opened once for the line-up. We designed a programme on the phone that follows the fan’s evening, from home to the ride back: line-up, live standings, rules, quiz, contest, final score and times to get home. Every section is presented by a sponsor, sold in three packages, and measured in a dashboard. I built the live prototype, in French and German.",
+      "enOf": "6248c310"
+    }
+  },
+  "seo": {
+    "title": {
+      "fr": "Fribourg-Gottéron : programme de match digital | Luca Leone",
+      "en": "Fribourg-Gottéron: a digital match programme | Luca Leone",
+      "enOf": "73c04a38"
+    },
+    "description": {
+      "fr": "Un programme de match sur téléphone pour Fribourg-Gottéron : utile avant, pendant et après le match, chaque rubrique vendue à un sponsor et mesurée.",
+      "en": "A phone match programme for Fribourg-Gottéron: useful before, during and after the game, with every section sold to a sponsor and measured.",
+      "enOf": "f57371a8"
+    },
+    "llms": "**[Fribourg-Gottéron – Programme de match digital](https://luca-leone.ch/projets/fribourg-gotteron)** (2026) :\n   - *Type* : Projet académique sur un cas réel, le HC Fribourg-Gottéron (cours EvalOptPro, HEIG-VD).\n   - *Problème* : le programme de match actuel, un PDF, s'ouvre une fois pour la composition ; il est lent, peu lisible sur téléphone et coupé par des annonces non traduites.\n   - *Réponse* : un programme sur téléphone utile avant, pendant et après le match (composition, classement en direct, règles, quiz, concours, retour à la maison), où chaque rubrique est présentée par un sponsor ; trois offres de sponsoring (6'000, 15'000 et 21'500 CHF par saison) et une mesure en quatre niveaux, de l'exposition à la conversion.\n   - *Rôle* : concept en équipe de quatre (Romain Blanchard, Cindy Demont, Luca Leone, Sacha Loskov) ; Luca a développé le prototype (React, TypeScript, Google Analytics 4, français et allemand) et le tableau de bord des sponsors.\n   - *Statut* : concept et prototype présentés le 12 novembre 2026 ; les objectifs de la V1 (3'850 visites par match, 40 % des spectateurs, 30 % des visites hors de l'app du club) sont des cibles, pas des résultats.\n   - *Outils* : Figma, FigJam, React, TypeScript, GA4."
+  },
+  "study": {
+    "kicker": {
+      "fr": "Stratégie digitale · Hockey sur glace",
+      "en": "Digital strategy · Ice hockey",
+      "enOf": "49b9eb5c"
+    },
+    "title": {
+      "fr": "Le programme qu’on garde ouvert",
+      "en": "The programme you keep open",
+      "enOf": "f7fc9f04"
+    },
+    "hook": {
+      "fr": "Le programme de match de Fribourg-Gottéron, on l’ouvrait une fois pour la composition. Le reste, on allait le chercher ailleurs.",
+      "en": "Fribourg-Gottéron’s match programme got opened once, for the line-up. Everything else, fans looked for elsewhere.",
+      "enOf": "209d87f0"
+    },
+    "intro": {
+      "fr": "Dans le cours EvalOptPro, à la HEIG-VD, nous étions quatre à travailler sur un cas réel : le programme de match de Fribourg-Gottéron, club de hockey de National League. Nous avons repensé ce que le programme apporte au supporter et ce qu’il rapporte au club : un programme sur téléphone qui sert toute la soirée, des sponsors liés à des contenus plutôt qu’à des emplacements, et une mesure de ce que chacun y gagne. De mon côté, j’ai développé le prototype que nous avons présenté le 12 novembre 2026.",
+      "en": "In the EvalOptPro course at HEIG-VD, four of us worked on a real case: the match programme of Fribourg-Gottéron, a National League hockey club. We rethought what the programme gives fans and what it brings the club: a phone programme that is useful all evening, sponsors tied to content rather than to ad slots, and a way to measure what each of them gets out of it. My part was building the prototype we presented on 12 November 2026.",
+      "enOf": "b18338c7"
+    },
+    "meta": [
+      {
+        "label": {
+          "fr": "Contexte",
+          "en": "Context",
+          "enOf": "4debab7b"
+        },
+        "value": {
+          "fr": "Cours EvalOptPro, HEIG-VD",
+          "en": "EvalOptPro course, HEIG-VD",
+          "enOf": "35b4fa63"
+        }
+      },
+      {
+        "label": {
+          "fr": "Année",
+          "en": "Year",
+          "enOf": "26a73d12"
+        },
+        "value": {
+          "fr": "2026",
+          "en": "2026",
+          "enOf": "40293d93"
+        }
+      },
+      {
+        "label": {
+          "fr": "Durée",
+          "en": "Duration",
+          "enOf": "2e6ca78a"
+        },
+        "value": {
+          "fr": "Automne 2026, présenté le 12 novembre",
+          "en": "Autumn 2026, presented on 12 November",
+          "enOf": "320e7612"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mon rôle",
+          "en": "My role",
+          "enOf": "4f1073ea"
+        },
+        "value": {
+          "fr": "Concept en équipe, prototype",
+          "en": "Team concept, prototype",
+          "enOf": "f307d379"
+        }
+      },
+      {
+        "label": {
+          "fr": "Équipe",
+          "en": "Team",
+          "enOf": "b3e19a1e"
+        },
+        "value": {
+          "fr": "Romain Blanchard, Cindy Demont, Luca Leone, Sacha Loskov",
+          "en": "Romain Blanchard, Cindy Demont, Luca Leone, Sacha Loskov",
+          "enOf": "cd778698"
+        }
+      },
+      {
+        "label": {
+          "fr": "Outils",
+          "en": "Tools",
+          "enOf": "e7781d3b"
+        },
+        "value": {
+          "fr": "Figma, FigJam, React, TypeScript, GA4",
+          "en": "Figma, FigJam, React, TypeScript, GA4",
+          "enOf": "944c4d75"
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "fr": "Voir le prototype",
+          "en": "See the prototype",
+          "enOf": "e97110f6"
+        },
+        "href": "https://programme-gotteron.netlify.app/"
+      }
+    ],
+    "sources": [
+      {
+        "label": {
+          "fr": "HC Fribourg-Gottéron",
+          "en": "HC Fribourg-Gottéron",
+          "enOf": "2f74728b"
+        },
+        "href": "https://www.gotteron.ch/"
+      },
+      {
+        "label": {
+          "fr": "Lausanne HC",
+          "en": "Lausanne HC",
+          "enOf": "a664b9d9"
+        },
+        "href": "https://www.lhc.ch/"
+      },
+      {
+        "label": {
+          "fr": "Columbus Blue Jackets",
+          "en": "Columbus Blue Jackets",
+          "enOf": "7b50abea"
+        },
+        "href": "https://www.nhl.com/bluejackets/"
+      },
+      {
+        "label": {
+          "fr": "Chelsea FC",
+          "en": "Chelsea FC",
+          "enOf": "3eb9b265"
+        },
+        "href": "https://www.chelseafc.com/"
+      },
+      {
+        "label": {
+          "fr": "Formula 1",
+          "en": "Formula 1",
+          "enOf": "b64f80e2"
+        },
+        "href": "https://www.formula1.com/"
+      },
+      {
+        "label": {
+          "fr": "HEIG-VD · ingénierie des médias",
+          "en": "HEIG-VD · Media Engineering",
+          "enOf": "f6fa277e"
+        },
+        "href": "https://heig-vd.ch/formation/bachelor/ingenierie-des-medias"
+      }
+    ],
+    "brief": [
+      {
+        "label": {
+          "fr": "Le problème",
+          "en": "The problem",
+          "enOf": "e89fc97b"
+        },
+        "text": {
+          "fr": "Le programme actuel, un PDF, s’ouvre une fois : lent à charger, peu lisible sur téléphone et coupé par des annonces non traduites.",
+          "en": "Today’s programme, a PDF, gets opened once: slow to load, hard to read on a phone and broken up by untranslated ads.",
+          "enOf": "b7658fe7"
+        }
+      },
+      {
+        "label": {
+          "fr": "Notre réponse",
+          "en": "Our answer",
+          "enOf": "1afb29a5"
+        },
+        "text": {
+          "fr": "Un programme sur téléphone, utile de la maison jusqu’au retour, où chaque rubrique est présentée par un sponsor.",
+          "en": "A phone programme, useful from home to the ride back, where every section is presented by a sponsor.",
+          "enOf": "f92251c9"
+        }
+      },
+      {
+        "label": {
+          "fr": "Le résultat",
+          "en": "The result",
+          "enOf": "4f44b406"
+        },
+        "text": {
+          "fr": "Un prototype en ligne en deux langues, trois offres de sponsoring et un tableau de bord pour mesurer ce que chaque sponsor y gagne.",
+          "en": "A live prototype in two languages, three sponsorship packages and a dashboard to measure what each sponsor gets out of it.",
+          "enOf": "85982619"
+        }
+      }
+    ],
+    "sections": [
+      {
+        "id": "probleme",
+        "nav": {
+          "fr": "Le problème",
+          "en": "The problem",
+          "enOf": "e89fc97b"
+        },
+        "title": {
+          "fr": "On l’ouvrait une fois",
+          "en": "Opened once",
+          "enOf": "aeaa9e10"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Mardi soir, 19 h 02. Julien sort son téléphone devant la BCF Arena. Il veut la composition, le classement, et savoir comment rentrer. Le programme lui donne la composition. Le reste, il doit le chercher ailleurs.",
+              "en": "Tuesday evening, 7:02 pm. Julien takes out his phone outside the BCF Arena. He wants the line-up, the standings, and how to get home. The programme gives him the line-up. Everything else, he has to look for elsewhere.",
+              "enOf": "085b638e"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Julien est un supporter type, que nous avons imaginé pour garder le match en tête. Son parcours nous a montré trois problèmes. La performance : la première page du programme met du temps à charger. La lecture : les logos des sponsors des joueurs sont difficiles à lire. Le bilinguisme : à Fribourg, on lit en français et en allemand, mais les annonces coupent la lecture et ne sont pas traduites.",
+              "en": "Julien is a typical fan we made up to keep the match in mind. His evening showed us three problems. Performance: the programme’s first page is slow to load. Readability: the players’ sponsor logos are hard to read. Two languages: Fribourg reads in French and German, but the ads break up the reading and aren’t translated.",
+              "enOf": "dc7f4045"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Pourtant, le public est là. Le club parle déjà à des dizaines de milliers de personnes sur les réseaux : le programme pourrait en profiter, et ses sponsors avec lui.",
+              "en": "And yet the audience is there. The club already talks to tens of thousands of people on social media: the programme could benefit, and its sponsors with it.",
+              "enOf": "e23ab00d"
+            }
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": 83300,
+                "label": {
+                  "fr": "abonnés sur Instagram",
+                  "en": "Instagram followers",
+                  "enOf": "f1bc2ced"
+                }
+              },
+              {
+                "value": 48000,
+                "label": {
+                  "fr": "abonnés sur Facebook",
+                  "en": "Facebook followers",
+                  "enOf": "8689a7bf"
+                }
+              },
+              {
+                "value": 13000,
+                "label": {
+                  "fr": "abonnés sur TikTok",
+                  "en": "TikTok followers",
+                  "enOf": "0bac7be5"
+                }
+              }
+            ],
+            "source": {
+              "fr": "Comptes du club, relevés par l’équipe en automne 2026",
+              "en": "The club’s accounts, noted by the team in autumn 2026",
+              "enOf": "74467d9c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "benchmark",
+        "nav": {
+          "fr": "Le benchmark",
+          "en": "Benchmark",
+          "enOf": "eba4b735"
+        },
+        "title": {
+          "fr": "Vendre un contenu, pas un emplacement",
+          "en": "Selling content, not a slot",
+          "enOf": "a63b375e"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Nous avons regardé ce que font d’autres clubs et d’autres sports. Les meilleurs ne vendent pas une place pour un logo : ils vendent un contenu que le public a envie de voir, avec le nom du partenaire dessus.",
+              "en": "We looked at what other clubs and sports do. The best ones don’t sell a spot for a logo: they sell content people want to see, with the partner’s name on it.",
+              "enOf": "68610aaa"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Le Lausanne HC confie chaque rubrique à un seul partenaire. Les Columbus Blue Jackets, en NHL, expliquent les règles avec des animations. Chelsea crée des visuels sur mesure pour chaque partenaire. Et la Formule 1 accompagne ses fans avec du contenu utile avant, pendant et après la course.",
+              "en": "Lausanne HC gives each section to a single partner. The Columbus Blue Jackets, in the NHL, explain the rules with animations. Chelsea makes custom visuals for each partner. And Formula 1 keeps fans company with useful content before, during and after the race.",
+              "enOf": "53a369b1"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Nous avons aussi comparé les prix. Au Lausanne HC, un partenariat va de 9’420 à 19’300 CHF ; aux Young Boys, de 4’000 à 23’000 CHF. Ces chiffres nous ont servi à placer les offres de Gottéron dans le marché.",
+              "en": "We also compared prices. At Lausanne HC, a partnership runs from CHF 9,420 to 19,300; at Young Boys, from CHF 4,000 to 23,000. These figures helped us place Gottéron’s packages in the market.",
+              "enOf": "fca7049e"
+            }
+          }
+        ]
+      },
+      {
+        "id": "idee",
+        "nav": {
+          "fr": "L’idée",
+          "en": "The idea",
+          "enOf": "18484b59"
+        },
+        "title": {
+          "fr": "Une raison d’ouvrir à chaque moment",
+          "en": "A reason to open it at every moment",
+          "enOf": "5c526618"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Nous avons suivi la soirée du supporter en six moments : à la maison, sur le trajet, à l’entrée, pendant le match, après le match et sur le retour. À chaque moment, il a une question différente, et le programme doit y répondre.",
+              "en": "We followed the fan’s evening in six moments: at home, on the way, at the entrance, during the game, after the game and on the way back. At each moment there’s a different question, and the programme has to answer it.",
+              "enOf": "83b6db29"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Trois principes ont guidé le concept. Une raison d’ouvrir le programme à tout moment. Chaque contenu est lié à un sponsor. Et tout est mesurable, pour que le club puisse montrer à ses partenaires ce que leur argent a rapporté.",
+              "en": "Three principles guided the concept. A reason to open the programme at any moment. Every piece of content is tied to a sponsor. And everything can be measured, so the club can show its partners what their money brought in.",
+              "enOf": "27d53392"
+            }
+          }
+        ]
+      },
+      {
+        "id": "programme",
+        "nav": {
+          "fr": "Le programme",
+          "en": "The programme",
+          "enOf": "dc8e90a4"
+        },
+        "title": {
+          "fr": "Avant, pendant, après",
+          "en": "Before, during, after",
+          "enOf": "edc30781"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "J’ai développé le prototype pour qu’on puisse le tenir en main : un site pensé d’abord pour le téléphone, en React et TypeScript, en français et en allemand. Il prend un vrai match comme exemple, Fribourg-Gottéron contre le HC Davos, et la page d’accueil suit l’heure du match : avant, elle annonce ; pendant, elle suit ; après, elle raconte.",
+              "en": "I built the prototype so it could be held in the hand: a phone-first site in React and TypeScript, in French and German. It uses a real game as its example, Fribourg-Gottéron against HC Davos, and the home page follows the time of the match: before, it announces; during, it follows; after, it tells the story.",
+              "enOf": "5400047c"
+            }
+          },
+          {
+            "type": "steps",
+            "frame": "mockup",
+            "steps": [
+              {
+                "text": {
+                  "fr": "Avant le match : l’affiche et le compte à rebours, puis la composition ligne par ligne. Les cartes des joueurs portent le logo de leur sponsor, enfin lisible.",
+                  "en": "Before the game: the poster and the countdown, then the line-up line by line. The player cards carry their sponsor’s logo, readable at last.",
+                  "enOf": "ad37dc19"
+                },
+                "image": {
+                  "src": "/images/case/fribourg-gotteron/app-avant-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "Deux téléphones : l’affiche du match Fribourg-Gottéron contre HC Davos avec le compte à rebours, et la composition de l’équipe présentée par un sponsor",
+                    "en": "Two phones: the Fribourg-Gottéron v HC Davos match poster with the countdown, and the team line-up presented by a sponsor",
+                    "enOf": "5c1581ab"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "fr": "Pendant le match : le classement qui bouge avec le score, et les règles du hockey en bref, pour celles et ceux qui découvrent. À la pause, où trouver une buvette.",
+                  "en": "During the game: standings that move with the score, and the rules of hockey in short, for newcomers. At the break, where to find a bar.",
+                  "enOf": "38eb8f65"
+                },
+                "image": {
+                  "src": "/images/case/fribourg-gotteron/app-pendant-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "Deux téléphones : le classement en direct de National League et les règles du hockey en bref",
+                    "en": "Two phones: the live National League standings and the rules of hockey in short",
+                    "enOf": "77083850"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "fr": "Pour patienter : un quiz de trois questions et un concours avec un lot à gagner, chacun présenté par un sponsor différent.",
+                  "en": "To pass the time: a three-question quiz and a contest with a prize to win, each presented by a different sponsor.",
+                  "enOf": "fd92af92"
+                },
+                "image": {
+                  "src": "/images/case/fribourg-gotteron/app-jeux-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "Deux téléphones : le quiz du match présenté par Le Gruyère et le concours présenté par Cardinal",
+                    "en": "Two phones: the match quiz presented by Le Gruyère and the contest presented by Cardinal",
+                    "enOf": "17566791"
+                  }
+                }
+              },
+              {
+                "text": {
+                  "fr": "Après le match : le score final, le match en trois chiffres, puis les bus, les trains et la route pour rentrer chez soi.",
+                  "en": "After the game: the final score, the match in three numbers, then buses, trains and the road to get home.",
+                  "enOf": "7701d902"
+                },
+                "image": {
+                  "src": "/images/case/fribourg-gotteron/app-apres-mockup.webp",
+                  "width": 1600,
+                  "height": 1200,
+                  "alt": {
+                    "fr": "Deux téléphones : le score final 3 à 1 et la rubrique pour rentrer chez soi avec les transports publics",
+                    "en": "Two phones: the 3–1 final score and the section for getting home by public transport",
+                    "enOf": "ec69a5c4"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sponsoring",
+        "nav": {
+          "fr": "Le sponsoring",
+          "en": "Sponsorship",
+          "enOf": "6b4e6dd8"
+        },
+        "title": {
+          "fr": "Chaque rubrique a son sponsor",
+          "en": "Every section has its sponsor",
+          "enOf": "e890ce2e"
+        },
+        "tone": "accent",
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Dans le programme, chaque rubrique est « présentée par » un partenaire du club : la composition, le classement, le quiz, le concours, le retour à la maison. Le sponsor n’est plus un logo posé dans un coin, il accompagne un contenu que les supporters viennent chercher. Les sponsors du prototype sont une proposition de répartition.",
+              "en": "In the programme, every section is “presented by” one of the club’s partners: the line-up, the standings, the quiz, the contest, the way home. The sponsor is no longer a logo in a corner; it comes with content the fans are looking for. The sponsors in the prototype are a suggested allocation.",
+              "enOf": "355f552b"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Nous avons proposé trois offres par saison. Local, pour les PME : une bannière toute la saison et un rapport par trimestre. Régio : une rubrique au choix, un visuel au format story, un code promo et un rapport par mois. Dragon : dix matchs phares, de la vidéo, un concours à chaque match et un rapport après chaque match.",
+              "en": "We suggested three packages per season. Local, for small businesses: a banner all season and a quarterly report. Régio: a section of their choice, a story-format visual, a promo code and a monthly report. Dragon: ten headline games, video, a contest every game and a report after each game.",
+              "enOf": "77dbd4f8"
+            }
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": 6000,
+                "label": {
+                  "fr": "CHF par saison, offre Local",
+                  "en": "CHF per season, Local package",
+                  "enOf": "86b117f7"
+                }
+              },
+              {
+                "value": 15000,
+                "label": {
+                  "fr": "CHF par saison, offre Régio",
+                  "en": "CHF per season, Régio package",
+                  "enOf": "5ef26722"
+                }
+              },
+              {
+                "value": 21500,
+                "label": {
+                  "fr": "CHF par saison, offre Dragon",
+                  "en": "CHF per season, Dragon package",
+                  "enOf": "429554b7"
+                }
+              }
+            ],
+            "source": {
+              "fr": "Prix proposés au club",
+              "en": "Prices suggested to the club",
+              "enOf": "5e2cbbef"
+            }
+          }
+        ]
+      },
+      {
+        "id": "mesure",
+        "nav": {
+          "fr": "La mesure",
+          "en": "Measurement",
+          "enOf": "3820a885"
+        },
+        "title": {
+          "fr": "Du vu au converti",
+          "en": "From seen to converted",
+          "enOf": "10ff58df"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Pour qu’un sponsor renouvelle, il faut lui montrer ce que sa rubrique a rapporté. Nous avons défini quatre niveaux de mesure : l’exposition (les impressions vraiment visibles), l’attention (les vues de rubrique et le temps passé), l’interaction (les clics et les vidéos regardées) et la conversion (les codes promo, les QR codes scannés et les participations au concours).",
+              "en": "For a sponsor to renew, you have to show what their section brought in. We set four levels of measurement: exposure (impressions that were really visible), attention (section views and time spent), interaction (clicks and videos watched) and conversion (promo codes, scanned QR codes and contest entries).",
+              "enOf": "5074b39a"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Dans le prototype, j’ai branché ces mesures sur Google Analytics 4 : chaque rubrique et chaque sponsor envoient leurs événements, et l’origine de chaque visite est notée. J’ai aussi fait un tableau de bord pour le club et pour chaque sponsor, rempli de valeurs fictives pour montrer à quoi ressemblerait le bilan.",
+              "en": "In the prototype, I wired these measurements to Google Analytics 4: every section and every sponsor sends its events, and the source of each visit is recorded. I also built a dashboard for the club and for each sponsor, filled with made-up values to show what the report would look like.",
+              "enOf": "ca96cf54"
+            }
+          },
+          {
+            "type": "image",
+            "image": {
+              "src": "/images/case/fribourg-gotteron/app-dashboard-mockup.webp",
+              "width": 1600,
+              "height": 1200,
+              "alt": {
+                "fr": "Un ordinateur portable affichant le bilan du programme de match, avec des valeurs fictives",
+                "en": "A laptop showing the match programme’s report, with made-up values",
+                "enOf": "48b4376e"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "Pour la première version, nous avons fixé des objectifs chiffrés au club. Ce sont des cibles, pas des résultats : le programme n’a pas encore été utilisé lors d’un vrai match.",
+              "en": "For the first version, we set the club numerical goals. These are targets, not results: the programme hasn’t been used at a real game yet.",
+              "enOf": "aa3cd109"
+            }
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": 3850,
+                "label": {
+                  "fr": "visites visées par match",
+                  "en": "visits per game, targeted",
+                  "enOf": "8374fb43"
+                }
+              },
+              {
+                "value": 40,
+                "suffix": {
+                  "fr": " %",
+                  "en": " %",
+                  "enOf": "acc5aaae"
+                },
+                "label": {
+                  "fr": "des spectateurs qui l’ouvrent, visé",
+                  "en": "of spectators opening it, targeted",
+                  "enOf": "d401623e"
+                }
+              },
+              {
+                "value": 30,
+                "suffix": {
+                  "fr": " %",
+                  "en": " %",
+                  "enOf": "acc5aaae"
+                },
+                "label": {
+                  "fr": "des visites venues d’ailleurs que l’app du club, visé",
+                  "en": "of visits coming from outside the club’s app, targeted",
+                  "enOf": "d40c6ccb"
+                }
+              }
+            ],
+            "source": {
+              "fr": "Objectifs de la V1 présentés au club",
+              "en": "V1 goals presented to the club",
+              "enOf": "f1bfd8f8"
+            }
+          }
+        ]
+      },
+      {
+        "id": "resultats",
+        "nav": {
+          "fr": "Résultats",
+          "en": "Results",
+          "enOf": "89638ae2"
+        },
+        "title": {
+          "fr": "Un prototype en ligne",
+          "en": "A live prototype",
+          "enOf": "b1822736"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Nous avons présenté le concept le 12 novembre 2026, avec le prototype en ligne pour que chacun puisse l’ouvrir sur son téléphone. Il couvre les trois moments du match, en français et en allemand, avec ses rubriques sponsorisées, ses mesures et le tableau de bord.",
+              "en": "We presented the concept on 12 November 2026, with the prototype online so everyone could open it on their phone. It covers the three moments of the game, in French and German, with its sponsored sections, its measurements and the dashboard.",
+              "enOf": "fd3cf5c3"
+            }
+          },
+          {
+            "type": "figures",
+            "items": [
+              {
+                "value": 3,
+                "label": {
+                  "fr": "moments du match : avant, pendant, après",
+                  "en": "moments of the game: before, during, after",
+                  "enOf": "38cbd3cc"
+                }
+              },
+              {
+                "value": 8,
+                "label": {
+                  "fr": "rubriques présentées par un sponsor",
+                  "en": "sections presented by a sponsor",
+                  "enOf": "900a4b1b"
+                }
+              },
+              {
+                "value": 2,
+                "label": {
+                  "fr": "langues, français et allemand",
+                  "en": "languages, French and German",
+                  "enOf": "26f5215a"
+                }
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "La suite proposée au club : tester le programme lors d’un vrai match, puis ajuster les rubriques et les offres d’après les premières mesures.",
+              "en": "The next step suggested to the club: test the programme at a real game, then adjust the sections and packages based on the first measurements.",
+              "enOf": "14232abd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "retenu",
+        "nav": {
+          "fr": "Ce que je retiens",
+          "en": "What I learned",
+          "enOf": "efd73be7"
+        },
+        "title": {
+          "fr": "Ce que je retiens",
+          "en": "What I learned",
+          "enOf": "efd73be7"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": {
+              "fr": "Un programme de match n’est pas qu’un document à lire : c’est un produit, avec un public et des clients. Penser au sponsor en même temps qu’au supporter a changé nos choix : chaque rubrique devait être utile au public avant de pouvoir être vendue.",
+              "en": "A match programme isn’t just a document to read: it’s a product, with an audience and customers. Thinking about the sponsor at the same time as the fan changed our choices: every section had to be useful to the public before it could be sold.",
+              "enOf": "6adf448c"
+            }
+          },
+          {
+            "type": "text",
+            "text": {
+              "fr": "J’ai aussi vu ce que change un prototype qu’on peut tenir en main. Montrer le classement bouger ou le logo d’un sponsor sur une carte de joueur convainc plus vite qu’une slide. Et prévoir la mesure dès le début, plutôt qu’à la fin, oblige à se demander ce que chaque écran doit vraiment produire.",
+              "en": "I also saw what a prototype you can hold changes. Showing the standings move, or a sponsor’s logo on a player card, convinces faster than a slide. And planning the measurement from the start, rather than at the end, forces you to ask what each screen should really achieve.",
+              "enOf": "20cb04fd"
+            }
+          }
+        ]
+      }
+    ],
+    "credits": [
+      {
+        "name": "Romain Blanchard",
+        "role": {
+          "fr": "Concept et stratégie",
+          "en": "Concept and strategy",
+          "enOf": "5eb56b24"
+        }
+      },
+      {
+        "name": "Cindy Demont",
+        "role": {
+          "fr": "Concept et stratégie",
+          "en": "Concept and strategy",
+          "enOf": "5eb56b24"
+        }
+      },
+      {
+        "name": "Luca Leone",
+        "role": {
+          "fr": "Concept et prototype",
+          "en": "Concept and prototype",
+          "enOf": "3f45f726"
+        }
+      },
+      {
+        "name": "Sacha Loskov",
+        "role": {
+          "fr": "Concept et stratégie",
+          "en": "Concept and strategy",
+          "enOf": "5eb56b24"
+        }
+      }
+    ],
+    "creditsNote": {
+      "fr": "Cours EvalOptPro du Bachelor en Ingénierie des médias, HEIG-VD, sur le cas de Fribourg-Gottéron. Photos et logos : HC Fribourg-Gottéron et ses partenaires.",
+      "en": "EvalOptPro course of the Bachelor in Media Engineering, HEIG-VD, on the case of Fribourg-Gottéron. Photos and logos: HC Fribourg-Gottéron and its partners.",
+      "enOf": "73fc4c69"
+    }
+  }
+}
