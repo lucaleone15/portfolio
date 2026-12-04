@@ -7,7 +7,6 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { ProjectDetailView } from './components/ProjectDetailView';
-import { PointerHighlight } from './components/PointerHighlight';
 import { CommandPalette } from './components/CommandPalette';
 import { IntroCurtain, skipIntro } from './components/IntroCurtain';
 import { NotFound } from './components/NotFound';
@@ -86,9 +85,6 @@ function PortfolioApp() {
 
       {/* Typographic intro curtain (home page landings only) */}
       {playIntro && <IntroCurtain />}
-
-      {/* Accent outline that glides onto links and buttons */}
-      <PointerHighlight />
 
       {/* ⌘K / Ctrl+K */}
       <CommandPalette />
