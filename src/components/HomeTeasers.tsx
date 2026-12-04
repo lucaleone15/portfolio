@@ -1,7 +1,8 @@
-import { motion } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
-import { useSite } from '../content/ContentContext';
+import { useContact, useSite } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Link, sectionPath } from '../router';
 import { RevealHeadline, RevealWords, Signature } from './ContactExtras';
@@ -96,6 +97,7 @@ export function AboutTeaser() {
  */
 export function ContactTeaser() {
   const { lang, t } = useLanguage();
+  const contact = useContact();
   return (
     <section id="contact" className="relative pt-6 sm:pt-10 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div
@@ -109,32 +111,32 @@ export function ContactTeaser() {
         </div>
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
           <TeaserHeader index={t('contact.index')} title={t('contact.title')} onAccent />
-          <RevealHeadline className="mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] font-normal text-white/75">
-            <span className="block">
-              <RevealWords text={t('contact.talkPrefix')} />
-            </span>
-            <span className="block">
-              <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
-            </span>
-          </RevealHeadline>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
-            className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10"
-          >
-            <p className="max-w-xl text-lg sm:text-2xl leading-relaxed text-white/85">
-              {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
-            </p>
-            <Link
-              href={sectionPath(lang, 'contact')}
-              className="font-syne group shrink-0 self-start sm:self-auto inline-flex items-center gap-2 py-4 px-8 rounded-full bg-white text-[var(--accent-light)] text-sm sm:text-base font-bold hover:bg-[#0A0A0C] hover:text-white transition-colors cursor-pointer active:scale-[0.97]"
-            >
-              {lang === 'fr' ? 'Me contacter' : 'Contact me'}
-              <Icon icon={ArrowRight02Icon} className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </motion.div>
+          {/* Headline and sentence on the left; the round « Me contacter » sits on the right, its
+              bottom on the headline's last line (below it on phones) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <div className="lg:col-span-7">
+              <RevealHeadline className="mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-[4.25rem] xl:text-7xl tracking-tight leading-[1.05] font-normal text-white/75">
+                <span className="block">
+                  <RevealWords text={t('contact.talkPrefix')} />
+                </span>
+                <span className="block">
+                  <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
+                </span>
+              </RevealHeadline>
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+                className="text-lg sm:text-2xl leading-relaxed text-white/85"
+              >
+                {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
+              </motion.p>
+            </div>
+            <div className="lg:col-span-5">
+              <DraftCard href={sectionPath(lang, 'contact')} email={contact.email} />
+            </div>
+          </div>
 
           <div className="mt-20 sm:mt-28">
             <SiteFooter onAccent />
@@ -145,5 +147,92 @@ export function ContactTeaser() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Subjects the draft's « Objet » line types out, one after the other */
+const SUBJECTS = {
+  fr: ['Un site pour mon club', 'Un stage chez vous', 'Une collaboration', 'Une idée à vous présenter'],
+  en: ['A site for my club', 'An internship', 'A collaboration', 'An idea to pitch'],
+};
+
+/** Types `items` one after the other, then erases them (reduced motion: the first one, still) */
+function useTyped(items: string[]) {
+  const reduce = useReducedMotion();
+  const [state, setState] = useState({ i: 0, n: 0, erasing: false });
+  useEffect(() => {
+    if (reduce) return;
+    const word = items[state.i % items.length];
+    const done = !state.erasing && state.n === word.length;
+    const empty = state.erasing && state.n === 0;
+    const id = window.setTimeout(
+      () =>
+        setState((s) =>
+          done ? { ...s, erasing: true } : empty ? { i: s.i + 1, n: 0, erasing: false } : { ...s, n: s.n + (s.erasing ? -1 : 1) },
+        ),
+      done ? 1600 : empty ? 300 : state.erasing ? 28 : 55,
+    );
+    return () => window.clearTimeout(id);
+  }, [state, items, reduce]);
+  return reduce ? items[0] : items[state.i % items.length].slice(0, state.n);
+}
+
+/**
+ * The home page's call to write: a new message, already addressed, whose subject types itself
+ * (a site, an internship, a collaboration…). The whole card leads to the Contact page; on hover
+ * it rises, and its send button stretches out with its arrow.
+ */
+function DraftCard({ href, email }: { href: string; email: string }) {
+  const { lang } = useLanguage();
+  const subject = useTyped(SUBJECTS[lang]);
+  const fr = lang === 'fr';
+  const row = 'flex items-baseline gap-4 py-3.5 border-b border-black/[0.07]';
+  const key = 'w-14 shrink-0 text-xs font-semibold text-neutral-400';
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40, rotate: 2 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.9, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
+    >
+      <Link
+        href={href}
+        className="group block rounded-3xl bg-white text-neutral-900 p-6 sm:p-7 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.55)] transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:shadow-[0_40px_90px_-30px_rgba(0,0,0,0.65)]"
+      >
+        <div className="flex items-center justify-between pb-3">
+          <span className="eyebrow text-neutral-400">{fr ? 'Nouveau message' : 'New message'}</span>
+          <span aria-hidden="true" className="flex gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-200" />
+            <span className="w-2.5 h-2.5 rounded-full bg-neutral-200" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-light)]" />
+          </span>
+        </div>
+        <div className={row}>
+          <span className={key}>{fr ? 'À' : 'To'}</span>
+          <span className="min-w-0 truncate text-sm sm:text-base font-semibold">
+            Luca Leone <span className="font-normal text-neutral-500">&lt;{email}&gt;</span>
+          </span>
+        </div>
+        <div className={row}>
+          <span className={key}>{fr ? 'Objet' : 'Subject'}</span>
+          {/* Screen readers get the sentence once, not each keystroke */}
+          <span aria-hidden="true" className="min-w-0 truncate text-sm sm:text-base font-semibold">
+            {subject}
+            <span className="inline-block w-[2px] h-[1.1em] -mb-[0.2em] ml-0.5 bg-[var(--accent-light)] motion-safe:animate-[caret_1s_steps(1)_infinite]" />
+          </span>
+          <span className="sr-only">{fr ? 'Votre projet, un stage ou une collaboration' : 'Your project, an internship or a collaboration'}</span>
+        </div>
+        {/* The body, still to write */}
+        <div aria-hidden="true" className="pt-5 pb-7 space-y-2.5">
+          <span className="block h-2 w-11/12 rounded-full bg-neutral-100" />
+          <span className="block h-2 w-4/5 rounded-full bg-neutral-100" />
+          <span className="block h-2 w-3/5 rounded-full bg-neutral-100" />
+        </div>
+        <span className="font-syne inline-flex items-center gap-2 h-12 pl-6 pr-5 rounded-full bg-[#0A0A0C] text-white text-sm font-bold transition-[background-color,padding] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:bg-[var(--accent-light)] group-hover:pr-7">
+          {fr ? 'Écrire le message' : 'Write the message'}
+          <Icon icon={ArrowRight02Icon} className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1.5" />
+        </span>
+      </Link>
+    </motion.div>
   );
 }
