@@ -100,7 +100,7 @@ export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
             </button>
           </div>
           ) : (
-            <AllProjectsLink count={allProjects.length} className="hidden sm:inline-flex" />
+            <AllProjectsLink className="hidden sm:inline-flex" />
           )}
         </motion.div>
 
@@ -153,7 +153,7 @@ export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
 
         {!asPage && (
           <div className="mt-12 flex justify-center">
-            <AllProjectsLink count={allProjects.length} />
+            <AllProjectsLink />
           </div>
         )}
       </div>
@@ -161,15 +161,15 @@ export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
   );
 }
 
-/** « Voir les 7 projets → », to the Projects page */
-function AllProjectsLink({ count, className = 'inline-flex' }: { count: number; className?: string }) {
+/** « Voir tous les projets → », to the Projects page */
+function AllProjectsLink({ className = 'inline-flex' }: { className?: string }) {
   const { lang } = useLanguage();
   return (
     <Link
       href={sectionPath(lang, 'projets')}
       className={`glass font-syne group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white items-center gap-2 cursor-pointer active:scale-[0.97] ${className}`}
     >
-      {lang === 'fr' ? `Voir les ${count} projets` : `See all ${count} projects`}
+      {lang === 'fr' ? 'Voir tous les projets' : 'See all projects'}
       <Icon icon={ArrowRight02Icon} className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
     </Link>
   );

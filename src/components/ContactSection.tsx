@@ -5,8 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Link, privacyPath } from '../router';
 import { Add01Icon, ArrowUpRight01Icon, Call02Icon, Copy01Icon, GithubIcon, Linkedin02Icon, Loading03Icon, Mail01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
-import { SiteFooter } from './SiteFooter';
-import { chipVariants, ContactRow, FloatingField, formRowVariants, RevealHeadline, RevealWords, Signature } from './ContactExtras';
+import { chipVariants, ContactRow, FloatingField, formRowVariants, RevealHeadline, RevealWords } from './ContactExtras';
 
 const TOPICS = {
   fr: ['Projet', 'Collaboration', 'Stage / emploi', 'Autre'],
@@ -165,45 +164,31 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
   )}&body=${encodeURIComponent(formData.message)}`;
 
   return (
-    // The whole contact area is one accent "sheet" rising over the page (rounded top):
-    // form, direct contacts and signature share the same ground, so they read as one block.
-    // Fixed deep accent (≥ 6:1 with white) in both themes.
-    // On the Contact page the sheet is the whole page: square, from the top, under the header.
-    <section id="contact" className={`relative bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300 ${asPage ? '' : 'pt-6 sm:pt-10'}`}>
-      <div
-        data-on-accent
-        className={`relative overflow-hidden bg-[var(--accent-light)] text-white pb-20 sm:pb-28 ${
-          asPage ? 'pt-36 sm:pt-48' : 'rounded-t-[2rem] sm:rounded-t-[3rem] pt-16 sm:pt-24'
-        } selection:bg-white! selection:text-[var(--accent-light)]! [&_*:focus-visible]:outline-white`}
-      >
-        {/* Depth: a darker pool bottom-left, a lighter one top-right, and grain */}
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -top-1/3 -right-1/4 w-[70vw] h-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.14),transparent)]" />
-          <div className="absolute -bottom-1/3 -left-1/4 w-[70vw] h-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.22),transparent)]" />
-          <div className="paper-grain absolute inset-0 opacity-[0.08] mix-blend-overlay" />
-        </div>
+    // The Contact page, on the page's own background like the other pages (the red sheet is the
+    // home page's ContactTeaser)
+    <section id="contact" className="relative py-20 sm:py-28 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
         
-        {/* Section header, same as Projects and About: index "03" + "Contact", in white on the accent */}
+        {/* Page header, same as Projects and About */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className={`flex items-baseline gap-3.5 border-b border-white/20 pb-6 ${asPage ? 'mb-10 sm:mb-12' : 'mb-12 sm:mb-16'}`}
+          className={`flex items-baseline gap-3.5 border-b border-black/[0.08] dark:border-white/[0.08] pb-6 ${asPage ? 'mb-10 sm:mb-12' : 'mb-12 sm:mb-16'}`}
         >
           {!asPage && (
-            <span className="index-number text-2xl sm:text-3xl text-white/70">
+            <span className="index-number text-2xl sm:text-3xl text-neutral-500 dark:text-white/40">
               {t('contact.index')}
             </span>
           )}
-          <Heading className="text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight font-extrabold">{t('contact.title')}</Heading>
+          <Heading className="text-3xl sm:text-4xl lg:text-5xl text-neutral-900 dark:text-white tracking-tight font-extrabold">{t('contact.title')}</Heading>
         </motion.div>
 
         {/* Headline: words rise out of their masks */}
         {/* On the Contact page the headline shrinks so the form shows up right away */}
         <RevealHeadline
-          className={`tracking-tight font-normal text-white/75 ${
+          className={`tracking-tight font-normal text-neutral-500 dark:text-[#A1A1AA] ${
             asPage
               ? 'mb-3 sm:mb-4 text-3xl sm:text-4xl lg:text-5xl leading-[1.1]'
               : 'mb-6 sm:mb-8 text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05]'
@@ -213,7 +198,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
             <RevealWords text={t('contact.talkPrefix')} />{asPage && ' '}
           </span>
           <span className={asPage ? '' : 'block'}>
-            <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-white" />
+            <RevealWords text={t('contact.talkHighlight')} delay={0.2} className="font-extrabold text-neutral-900 dark:text-white" />
           </span>
         </RevealHeadline>
 
@@ -223,7 +208,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className={`max-w-3xl leading-relaxed text-white/85 ${asPage ? 'mb-10 sm:mb-14 text-base sm:text-xl' : 'mb-14 sm:mb-20 text-lg sm:text-2xl'}`}
+          className={`max-w-3xl leading-relaxed text-neutral-700 dark:text-[#D4D4D8] ${asPage ? 'mb-10 sm:mb-14 text-base sm:text-xl' : 'mb-14 sm:mb-20 text-lg sm:text-2xl'}`}
         >
           {lang === 'fr' ? (
             <>
@@ -247,7 +232,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
             className="contents"
           >
             {/* Row 1 — label */}
-            <motion.p ref={formTopRef} {...row(0)} id="contact-topic-label" className="lg:col-span-7 lg:row-start-1 mb-3 lg:mb-4 self-end eyebrow text-white/70">
+            <motion.p ref={formTopRef} {...row(0)} id="contact-topic-label" className="lg:col-span-7 lg:row-start-1 mb-3 lg:mb-4 self-end eyebrow text-neutral-500 dark:text-[#A1A1AA]">
               {lang === 'fr' ? 'Votre demande concerne' : 'This is about'}
               <span aria-hidden="true"> *</span>
             </motion.p>
@@ -293,8 +278,8 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                           onClick={() => chooseTopic(topic)}
                           className={`font-syne group h-11 px-2.5 sm:px-3 max-[359px]:text-[13px] inline-flex items-center justify-center gap-1.5 rounded-full border text-sm font-bold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-200 active:scale-[0.97] cursor-pointer ${
                             selected
-                              ? 'bg-white border-white text-[var(--accent-light)]'
-                              : `bg-transparent text-white hover:bg-white/15 hover:border-white ${topicMissing ? 'border-white' : 'border-white/50'}`
+                              ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-contrast-text)]'
+                              : `bg-transparent text-neutral-900 dark:text-white hover:border-[var(--accent)] hover:text-[var(--accent)] ${topicMissing ? 'border-[var(--accent)]' : 'border-black/20 dark:border-white/25'}`
                           }`}
                         >
                           <span aria-hidden="true" className="relative w-4 h-4 shrink-0">
@@ -312,7 +297,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                       );
                     })}
               {topicMissing && (
-                <p id="contact-topic-error" className="col-span-full pt-1 text-xs font-semibold text-white">
+                <p id="contact-topic-error" className="col-span-full pt-1 text-xs font-semibold text-[var(--accent)]">
                   {lang === 'fr' ? 'Choisissez le sujet de votre demande.' : 'Choose what your message is about.'}
                 </p>
               )}
@@ -380,13 +365,13 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                         initial={{ opacity: 0, y: -6 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -6 }}
-                        className={`text-sm font-medium ${submitStatus === 'error' ? 'text-white font-semibold' : 'text-white/90'}`}
+                        className={`text-sm font-medium ${submitStatus === 'error' ? 'text-[var(--accent)] font-semibold' : 'text-neutral-700 dark:text-[#D4D4D8]'}`}
                       >
                         {statusMessage}
                         {submitStatus === 'error' && (
                           <a
                             href={mailtoFallback}
-                            className="font-syne ml-2 inline-flex items-center gap-1.5 underline underline-offset-4 decoration-white/50 hover:decoration-white font-bold"
+                            className="font-syne ml-2 inline-flex items-center gap-1.5 underline underline-offset-4 decoration-current/40 hover:decoration-current font-bold"
                           >
                             {lang === 'fr' ? 'Envoyer via votre messagerie' : 'Send with your mail app'} ↗
                           </a>
@@ -402,7 +387,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                     disabled={isSubmitting}
                     // The browser checks the text fields itself; the topic is flagged at the same time
                     onClick={() => !formData.subject && setTopicMissing(true)}
-                    className="font-syne relative min-w-[15rem] h-14 px-10 rounded-full bg-white text-[var(--accent-light)] hover:bg-white/90 disabled:cursor-wait font-bold text-sm tracking-wide transition duration-200 cursor-pointer shadow-xs active:scale-[0.97] inline-flex items-center justify-center overflow-hidden"
+                    className="font-syne relative min-w-[15rem] h-14 px-10 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black disabled:cursor-wait font-bold text-sm tracking-wide transition duration-200 cursor-pointer shadow-xs active:scale-[0.97] inline-flex items-center justify-center overflow-hidden"
                   >
                     {/* State morph: the labels cross-fade through a light blur so they read as one
                         element changing, not two swapping */}
@@ -431,9 +416,9 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                       </motion.span>
                     </AnimatePresence>
                   </button>
-                <p className="mt-4 text-xs text-white/70 leading-relaxed max-w-md">
+                <p className="mt-4 text-xs text-neutral-500 dark:text-[#A1A1AA] leading-relaxed max-w-md">
                   {lang === 'fr' ? 'Vos données servent uniquement à vous répondre. ' : 'Your data is only used to reply to you. '}
-                  <Link href={privacyPath(lang)} className="underline underline-offset-2 decoration-white/40 hover:decoration-white">
+                  <Link href={privacyPath(lang)} className="underline underline-offset-2 decoration-current/40 hover:text-[var(--accent)]">
                     {lang === 'fr' ? 'Politique de confidentialité' : 'Privacy policy'}
                   </Link>
                 </p>
@@ -449,33 +434,33 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
               transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
               className="lg:col-span-7 lg:row-start-1 lg:row-span-5 self-center py-4 lg:py-0 scroll-mt-28"
             >
-              <p className="eyebrow text-white/70 inline-flex items-center gap-2">
+              <p className="eyebrow text-neutral-500 dark:text-[#A1A1AA] inline-flex items-center gap-2">
                 <Icon icon={Tick02Icon} className="w-4 h-4" />
                 {lang === 'fr' ? 'Message envoyé' : 'Message sent'}
               </p>
               <h3
                 ref={thanksRef}
                 tabIndex={-1}
-                className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-white outline-none"
+                className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] text-neutral-900 dark:text-white outline-none"
               >
                 {lang === 'fr' ? `Merci${sent?.name ? ` ${sent.name}` : ''} !` : `Thank you${sent?.name ? `, ${sent.name}` : ''}!`}
               </h3>
-              <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-white/85">
+              <p className="mt-6 max-w-xl text-lg sm:text-xl leading-relaxed text-neutral-700 dark:text-[#D4D4D8]">
                 {lang === 'fr'
                   ? 'Votre message est bien arrivé. Je le lis attentivement et je reviens vers vous rapidement.'
                   : 'Your message has arrived. I’ll read it carefully and get back to you soon.'}
               </p>
               {sent?.confirmed && (
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75">
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-500 dark:text-[#A1A1AA]">
                   {lang === 'fr' ? 'Une confirmation vous a été envoyée à ' : 'A confirmation has been sent to '}
-                  <strong className="font-semibold text-white break-words">{sent.email}</strong>
+                  <strong className="font-semibold text-neutral-900 dark:text-white break-words">{sent.email}</strong>
                   {lang === 'fr' ? '. Pensez à regarder dans les indésirables si vous ne la voyez pas.' : '. Check your spam folder if you don’t see it.'}
                 </p>
               )}
               <button
                 type="button"
                 onClick={writeAgain}
-                className="font-syne mt-10 h-12 px-6 rounded-full border border-white/50 text-white text-sm font-bold hover:bg-white/15 hover:border-white transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] cursor-pointer"
+                className="font-syne mt-10 h-12 px-6 rounded-full border border-black/20 dark:border-white/25 text-neutral-900 dark:text-white text-sm font-bold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] cursor-pointer"
               >
                 {lang === 'fr' ? 'Envoyer un autre message' : 'Send another message'}
               </button>
@@ -485,7 +470,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
           {/* Direct contact rows, beside the form from the topics down */}
           {/* A card of its own beside the form: its rows don't try to line up with the form's
               fields, so the two sets of lines never look almost-but-not-quite aligned */}
-          <ul role="list" className="mt-16 lg:mt-0 lg:col-start-8 lg:col-span-5 lg:row-start-2 lg:row-span-4 self-start overflow-hidden rounded-3xl bg-white/[0.07] ring-1 ring-inset ring-white/20">
+          <ul role="list" className="mt-16 lg:mt-0 lg:col-start-8 lg:col-span-5 lg:row-start-2 lg:row-span-4 self-start overflow-hidden rounded-3xl bg-white dark:bg-white/[0.04] ring-1 ring-inset ring-black/[0.08] dark:ring-white/10">
             <ContactRow
               className="last:border-b-0"
               icon={<Icon icon={Mail01Icon} className="w-5 h-5" />}
@@ -499,7 +484,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                   onClick={copyEmailToClipboard}
                   aria-label={lang === 'fr' ? 'Copier l’adresse email' : 'Copy the email address'}
                   title={lang === 'fr' ? 'Copier l’adresse' : 'Copy the address'}
-                  className="shrink-0 w-14 sm:w-16 flex items-center justify-center text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="shrink-0 w-14 sm:w-16 flex items-center justify-center text-neutral-500 dark:text-[#A1A1AA] hover:text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.08)] transition-colors cursor-pointer"
                 >
                   <Icon icon={copied ? Tick02Icon : Copy01Icon} className="w-5 h-5" />
                 </button>
@@ -538,15 +523,6 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
           <span className="sr-only" role="status" aria-live="polite">{copied ? (lang === 'fr' ? 'Adresse copiée' : 'Address copied') : ''}</span>
         </div>
 
-        <div className="mt-20">
-          <SiteFooter onAccent />
-        </div>
-
-        {/* Signature */}
-        <div className="mt-12 sm:mt-16 -mb-20 sm:-mb-28">
-          <Signature />
-        </div>
-      </div>
       </div>
     </section>
   );

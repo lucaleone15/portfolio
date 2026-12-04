@@ -105,14 +105,10 @@ function PortfolioApp() {
       ) : route.name === 'podium' ? (
         <PodiumPage />
       ) : route.name === 'page' ? (
-        route.page === 'contact' ? (
-          <ContactPage />
-        ) : (
-          <>
-            {route.page === 'projets' ? <ProjectsPage /> : <AboutPage />}
-            <PageFooter />
-          </>
-        )
+        <>
+          {route.page === 'projets' ? <ProjectsPage /> : route.page === 'a-propos' ? <AboutPage /> : <ContactPage />}
+          <PageFooter />
+        </>
       ) : selectedProject ? (
         <>
           <ProjectDetailView
