@@ -3,6 +3,7 @@ import type { Project } from '../types';
 import type { CaseStudy } from '../data/caseStudies/types';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTENT } from './load';
+import { featuredProjects } from './featured';
 import type { Content } from './schema';
 import { toCaseStudy, toProject, toSite, visibleProjects, type LocalizedSite } from './localize';
 
@@ -33,6 +34,12 @@ export function useProjects(): Project[] {
   const content = useContent();
   const { lang } = useLanguage();
   return useMemo(() => visibleProjects(content, lang).map((p) => toProject(p, lang)), [content, lang]);
+}
+
+/** The home page's featured projects (at most 4) */
+export function useFeaturedProjects(): Project[] {
+  const projects = useProjects();
+  return useMemo(() => featuredProjects(projects), [projects]);
 }
 
 export function useCaseStudy(projectId: string): CaseStudy | null {

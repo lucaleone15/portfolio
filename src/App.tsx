@@ -4,8 +4,6 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { AboutSection } from './components/AboutSection';
-import { ContactSection } from './components/ContactSection';
 import { ProjectDetailView } from './components/ProjectDetailView';
 import { CommandPalette } from './components/CommandPalette';
 import { IntroCurtain, skipIntro } from './components/IntroCurtain';
@@ -14,6 +12,7 @@ import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { StandPage } from './components/StandPage';
 import { PodiumPage } from './components/PodiumPage';
 import { PageFooter } from './components/SiteFooter';
+import { AboutTeaser, ContactTeaser } from './components/HomeTeasers';
 import { watchPrinting } from './print';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -128,8 +127,8 @@ function PortfolioApp() {
           <Hero />
           <SkillsSection />
           <ProjectsSection />
-          <AboutSection />
-          <ContactSection />
+          <AboutTeaser />
+          <ContactTeaser />
         </main>
       )}
     </div>

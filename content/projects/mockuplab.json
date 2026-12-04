@@ -3,6 +3,7 @@
   "kind": "personal",
   "name": "MockupLab",
   "number": "07",
+  "featured": true,
   "year": "2026",
   "published": "2026-11-26",
   "imageUrl": "/images/mockuplab-apercu.webp",

@@ -1,19 +1,25 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown01Icon, FilterHorizontalIcon } from '@hugeicons/core-free-icons';
+import { ArrowDown01Icon, ArrowRight02Icon, FilterHorizontalIcon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
-import { useProjects } from '../content/ContentContext';
+import { useFeaturedProjects, useProjects } from '../content/ContentContext';
+import { Link, sectionPath } from '../router';
 import { ProjectCard } from './ProjectCard';
 import { useLanguage } from '../context/LanguageContext';
 
-/** `asPage`: on the Projects page, the title is the page's h1 and the home's index number goes */
+/**
+ * Home: the featured projects and a link to all of them. `asPage`: on the Projects page, every
+ * project with the category filter; the title is the page's h1 and the home's index number goes.
+ */
 export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
   const Heading = asPage ? 'h1' : 'h2';
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [showAllFilterPills, setShowAllFilterPills] = useState<boolean>(false);
   const { lang, t } = useLanguage();
 
-  const currentProjects = useProjects();
+  const allProjects = useProjects();
+  const featured = useFeaturedProjects();
+  const currentProjects = asPage ? allProjects : featured;
 
   // Dynamically compute category filters based on current projects
   const uniqueCategories = Array.from(new Set(currentProjects.map((p) => p.category).filter(Boolean)));
@@ -80,6 +86,7 @@ export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
             </Heading>
           </div>
 
+          {asPage ? (
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowAllFilterPills(!showAllFilterPills)}
@@ -92,6 +99,9 @@ export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
               <Icon icon={ArrowDown01Icon} className={`w-3.5 h-3.5 transition-transform duration-200 ${showAllFilterPills ? 'rotate-180' : ''}`} />
             </button>
           </div>
+          ) : (
+            <AllProjectsLink count={allProjects.length} className="hidden sm:inline-flex" />
+          )}
         </motion.div>
 
         {/* Optional Filter Pills */}
@@ -140,7 +150,27 @@ export function ProjectsSection({ asPage = false }: { asPage?: boolean }) {
             </motion.div>
           ))}
         </div>
+
+        {!asPage && (
+          <div className="mt-12 flex justify-center">
+            <AllProjectsLink count={allProjects.length} />
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+/** « Voir les 7 projets → », to the Projects page */
+function AllProjectsLink({ count, className = 'inline-flex' }: { count: number; className?: string }) {
+  const { lang } = useLanguage();
+  return (
+    <Link
+      href={sectionPath(lang, 'projets')}
+      className={`glass font-syne group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white items-center gap-2 cursor-pointer active:scale-[0.97] ${className}`}
+    >
+      {lang === 'fr' ? `Voir les ${count} projets` : `See all ${count} projects`}
+      <Icon icon={ArrowRight02Icon} className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+    </Link>
   );
 }

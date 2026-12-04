@@ -159,6 +159,7 @@ export const StoredProjectSchema = z
     kind: z.enum(['pro', 'personal', 'school-client', 'school']).describe('Type de projet'),
     name: str('Nom'),
     number: str('Numéro'),
+    featured: z.boolean().describe('Mis en avant sur l’accueil').optional(),
     year: str('Année'),
     published: z
       .string()
