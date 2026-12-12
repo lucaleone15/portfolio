@@ -1,10 +1,10 @@
-import { useRef, type PointerEvent } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { motion } from 'motion/react';
 import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
 import { useSite } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Link, sectionPath } from '../router';
+import { ContactOrb } from './ContactOrb';
 import { RevealHeadline, RevealWords, Signature } from './ContactExtras';
 import { SiteFooter } from './SiteFooter';
 
@@ -50,7 +50,7 @@ export function AboutTeaser() {
             className="md:col-span-5 lg:col-span-4"
           >
             {/* Same framing as the About page's portrait */}
-            <div className="relative rounded-2xl overflow-hidden bg-neutral-200 dark:bg-[#141416] aspect-[4/5] max-w-xs sm:max-w-sm md:max-w-none w-full shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden bg-neutral-200 dark:bg-[#141416] aspect-[4/5] sm:max-w-sm md:max-w-none w-full shadow-2xl">
               <img
                 src="/photo.webp"
                 alt={lang === 'fr' ? 'Portrait de Luca Leone' : 'Portrait of Luca Leone'}
@@ -110,7 +110,7 @@ export function ContactTeaser() {
         </div>
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
           <TeaserHeader index={t('contact.index')} title={t('contact.title')} onAccent />
-          {/* Headline and sentence on the left; the round « Me contacter » on the right, level
+          {/* Headline and sentence on the left; the « Me contacter » ball on the right, level
               with them (below on phones) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             <div className="lg:col-span-9">
@@ -132,8 +132,8 @@ export function ContactTeaser() {
                 {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
               </motion.p>
             </div>
-            <div className="lg:col-span-3 flex lg:justify-end">
-              <InkButton href={sectionPath(lang, 'contact')} label={lang === 'fr' ? 'Me contacter' : 'Contact me'} />
+            <div className="lg:col-span-3 flex justify-center lg:justify-end">
+              <ContactOrb href={sectionPath(lang, 'contact')} label={lang === 'fr' ? 'Me contacter' : 'Contact me'} />
             </div>
           </div>
 
@@ -146,77 +146,5 @@ export function ContactTeaser() {
         </div>
       </div>
     </section>
-  );
-}
-
-/**
- * The home page's « Me contacter »: a white disc. On hover, ink spreads from the exact point
- * where the pointer came in (and drains back out where it leaves), while the label's letters
- * roll up one after the other, in white. The disc leans a little towards the pointer.
- * Reduced motion: the ink simply appears, no roll, no lean.
- */
-function InkButton({ href, label }: { href: string; label: string }) {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const inkRef = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 16, mass: 0.6 });
-  const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 16, mass: 0.6 });
-  // The ink's centre follows the pointer's way in and out
-  const place = (e: PointerEvent) => {
-    if (!ref.current || !inkRef.current) return;
-    const r = ref.current.getBoundingClientRect();
-    inkRef.current.style.left = `${e.clientX - r.left}px`;
-    inkRef.current.style.top = `${e.clientY - r.top}px`;
-  };
-  const lean = (e: PointerEvent) => {
-    if (reduce || e.pointerType !== 'mouse' || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.22);
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.22);
-  };
-  const leave = (e: PointerEvent) => {
-    place(e);
-    x.set(0);
-    y.set(0);
-  };
-  const roll = 'transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-translate-y-full group-focus-visible:-translate-y-full motion-reduce:transition-none';
-  return (
-    <motion.div
-      initial={reduce ? false : { scale: 0.6, opacity: 0 }}
-      whileInView={{ scale: 1, opacity: 1 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.4 }}
-    >
-      <motion.div style={{ x, y }}>
-        <Link
-          ref={ref}
-          href={href}
-          aria-label={label}
-          onPointerEnter={place}
-          onPointerMove={lean}
-          onPointerLeave={leave}
-          className="font-syne group relative isolate grid place-items-center w-44 h-44 sm:w-52 sm:h-52 rounded-full overflow-hidden bg-white text-[var(--accent-light)] text-base sm:text-lg font-bold cursor-pointer shadow-[0_24px_50px_-22px_rgba(0,0,0,0.55)] active:scale-[0.97] transition-[scale] duration-200"
-        >
-          {/* The ink: centred at the way in (the middle for the keyboard), grows to cover the disc */}
-          <span
-            ref={inkRef}
-            aria-hidden="true"
-            className="absolute left-1/2 top-1/2 -z-10 w-0 h-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0A0A0C] transition-[width,height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:w-[220%] group-hover:h-[220%] group-focus-visible:w-[220%] group-focus-visible:h-[220%] motion-reduce:transition-none"
-          />
-          {/* The label: each letter rolls up and comes back in white from below */}
-          <span aria-hidden="true" className="flex overflow-hidden leading-[1.3]">
-            {Array.from(label).map((c, i) => {
-              const ch = c === ' ' ? '\u00a0' : c;
-              return (
-                <span key={i} className={`relative ${roll}`} style={{ transitionDelay: `${i * 22}ms` }}>
-                  {ch}
-                  <span className="absolute left-0 top-full text-white">{ch}</span>
-                </span>
-              );
-            })}
-          </span>
-        </Link>
-      </motion.div>
-    </motion.div>
   );
 }
