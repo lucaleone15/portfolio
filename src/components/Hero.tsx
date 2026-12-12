@@ -374,10 +374,11 @@ export function Hero() {
         className="relative w-full overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] min-h-[calc(100svh-5.25rem)] sm:min-h-[calc(100svh-6.25rem)] max-h-[1000px] print:min-h-0 text-white flex flex-col"
         style={{ background: RED_PANEL }}
       >
-        {/* Grain in three layers (coarse, fine, high-contrast specks): a printed, noisy surface */}
-        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.8] mix-blend-overlay z-[1]" aria-hidden="true" />
-        <div className="paper-grain paper-grain-fine pointer-events-none absolute inset-0 opacity-[0.6] mix-blend-soft-light z-[1]" aria-hidden="true" />
-        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.35] mix-blend-overlay contrast-[2.2] z-[1]" aria-hidden="true" />
+        {/* Grain in three layers (coarse, fine, high-contrast specks): a printed, noisy surface.
+            Phones: smaller tiles, lighter, no specks layer, so the dense screens don't show pixels */}
+        <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.5] sm:opacity-[0.8] max-sm:[background-size:150px_150px] mix-blend-overlay z-[1]" aria-hidden="true" />
+        <div className="paper-grain paper-grain-fine pointer-events-none absolute inset-0 opacity-[0.45] sm:opacity-[0.6] max-sm:[background-size:80px_80px] mix-blend-soft-light z-[1]" aria-hidden="true" />
+        <div className="hidden sm:block paper-grain pointer-events-none absolute inset-0 opacity-[0.35] mix-blend-overlay contrast-[2.2] z-[1]" aria-hidden="true" />
 
         {/* Text lines up with the nav's logo (same inset) */}
         <div className="relative z-10 flex-1 flex flex-col justify-between gap-10 px-5 sm:px-7 pt-10 sm:pt-16 pb-8 sm:pb-12">

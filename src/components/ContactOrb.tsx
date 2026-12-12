@@ -11,7 +11,7 @@ import { ORB_CONTACT, Orb, useOrbEngine } from './Orb';
  * Hover / keyboard focus: the rings stop, a white ring closes around the ball, the ball swells and
  * lights up from inside, its colours swirl faster, its light follows the pointer and it leans
  * towards it.
- * Phones: the rings keep calling, scrolling stirs the colours, a tap squeezes it and lights it up.
+ * Phones: a smaller ball with its caption beside it, in a row; the rings keep calling, scrolling stirs the colours, a tap squeezes it and lights it up.
  */
 export function ContactOrb({ href, label }: { href: string; label: string }) {
   const engine = useOrbEngine();
@@ -54,7 +54,7 @@ export function ContactOrb({ href, label }: { href: string; label: string }) {
       viewport={{ once: true, margin: '-40px' }}
       transition={{ type: 'spring', stiffness: 200, damping: 18, delay: 0.3 }}
     >
-      <motion.div style={{ x, y }} className="pb-14 sm:pb-16">
+      <motion.div style={{ x, y }} className="pr-40 sm:pr-0 sm:pb-16">
         <Link
           ref={box}
           href={href}
@@ -64,7 +64,7 @@ export function ContactOrb({ href, label }: { href: string; label: string }) {
           onPointerEnter={() => engine.push(1)}
           onPointerLeave={onLeave}
           onPointerDown={onDown}
-          className="group relative block w-44 h-44 sm:w-56 sm:h-56 rounded-full cursor-pointer select-none outline-none [-webkit-tap-highlight-color:transparent] active:scale-[0.92] transition-[scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+          className="group relative block w-24 h-24 sm:w-56 sm:h-56 rounded-full cursor-pointer select-none outline-none [-webkit-tap-highlight-color:transparent] active:scale-[0.92] transition-[scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
         >
           {/* Rings calling for a press; they give way to the hover ring */}
           <span aria-hidden="true" className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0 group-active:opacity-0">
@@ -74,7 +74,7 @@ export function ContactOrb({ href, label }: { href: string; label: string }) {
           {/* Hover / focus: a white ring closes around the ball */}
           <span
             aria-hidden="true"
-            className="absolute -inset-3 sm:-inset-4 rounded-full border-2 border-white opacity-0 scale-125 transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 group-active:opacity-100 group-active:scale-100"
+            className="absolute -inset-2 sm:-inset-4 rounded-full border-2 border-white opacity-0 scale-125 transition-[opacity,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 group-active:opacity-100 group-active:scale-100"
           />
           <Orb
             engine={engine}
@@ -88,10 +88,11 @@ export function ContactOrb({ href, label }: { href: string; label: string }) {
               className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,235,240,0.75),rgba(255,46,85,0.25)_35%,transparent_62%)] opacity-0 scale-50 transition-[opacity,scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 group-active:opacity-100 group-active:scale-100"
             />
           </Orb>
-          {/* Says what the ball does, under it; its line grows on hover */}
+          {/* Says what the ball does: beside it on phones (a row, like a button), under it from sm
+              up; its line grows on hover */}
           <span
             aria-hidden="true"
-            className="absolute left-1/2 -translate-x-1/2 top-full mt-7 sm:mt-8 whitespace-nowrap font-syne text-base sm:text-lg font-bold text-white"
+            className="absolute left-full ml-6 top-1/2 -translate-y-1/2 sm:ml-0 sm:left-1/2 sm:-translate-x-1/2 sm:top-full sm:translate-y-0 sm:mt-8 whitespace-nowrap font-syne text-lg font-bold text-white"
           >
             {label}
             <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-white origin-left scale-x-[0.35] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100" />

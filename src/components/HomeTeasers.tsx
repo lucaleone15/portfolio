@@ -132,7 +132,7 @@ export function ContactTeaser() {
                 {lang === 'fr' ? 'Un projet, une collaboration ou un stage ? Écrivez-moi.' : 'A project, a collaboration or an internship? Get in touch.'}
               </motion.p>
             </div>
-            <div className="lg:col-span-3 flex justify-center lg:justify-end">
+            <div className="lg:col-span-3 flex justify-start lg:justify-end">
               <ContactOrb href={sectionPath(lang, 'contact')} label={lang === 'fr' ? 'Me contacter' : 'Contact me'} />
             </div>
           </div>
