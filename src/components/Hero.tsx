@@ -364,14 +364,16 @@ export function Hero() {
   };
 
   return (
-    // Same side margins as the nav's bar, and starts just under it
+    // Same side margins as the nav's bar, and starts just under it. Phones: the panel is as tall
+    // as its content, not the screen (mobile browsers settle the screen's height only after the
+    // first scroll, which made the panel shrink under the finger and pushed the buttons off-screen)
     <section className="relative px-3 sm:px-6 pt-[4.75rem] sm:pt-[5.5rem] pb-6 sm:pb-10 print:pt-6 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div
         ref={panel}
         data-on-accent
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="relative w-full overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] min-h-[calc(100svh-5.25rem)] sm:min-h-[calc(100svh-6.25rem)] max-h-[1000px] print:min-h-0 text-white flex flex-col"
+        className="relative w-full overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] sm:min-h-[calc(100svh-6.25rem)] max-h-[1000px] print:min-h-0 text-white flex flex-col"
         style={{ background: RED_PANEL }}
       >
         {/* Grain in three layers (coarse, fine, high-contrast specks): a printed, noisy surface.
@@ -381,7 +383,7 @@ export function Hero() {
         <div className="hidden sm:block paper-grain pointer-events-none absolute inset-0 opacity-[0.35] mix-blend-overlay contrast-[2.2] z-[1]" aria-hidden="true" />
 
         {/* Text lines up with the nav's logo (same inset) */}
-        <div className="relative z-10 flex-1 flex flex-col justify-between gap-10 px-5 sm:px-7 pt-10 sm:pt-16 pb-8 sm:pb-12">
+        <div className="relative z-10 flex-1 flex flex-col justify-between gap-16 sm:gap-10 px-5 sm:px-7 pt-10 sm:pt-16 pb-8 sm:pb-12">
           <motion.div ref={title} {...reveal()} className="space-y-4 sm:space-y-6">
             {/* Optional line above the title (left out when empty; the atelier shows where it goes) */}
             {(hero.eyebrow || editing) && (
