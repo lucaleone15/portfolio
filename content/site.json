@@ -6,7 +6,8 @@
     "linkedin": "https://linkedin.com/in/leone-luca",
     "github": "https://github.com/lucaleone15",
     "instagram": "https://www.instagram.com/lucaleone.studio/",
-    "cv": "/pdf/CV-LucaLeone2026.pdf"
+    "cv": "/pdf/CV-LucaLeone2026.pdf",
+    "cvEn": "/pdf/CV-LucaLeone2026-EN.pdf"
   },
   "hero": {
     "eyebrow": {
@@ -281,9 +282,9 @@
       "id": "ui-ux",
       "number": "01",
       "title": {
-        "fr": "UI/UX Design",
-        "en": "UI/UX Design",
-        "enOf": "302729b9"
+        "fr": "Design UI/UX",
+        "en": "UI/UX design",
+        "enOf": "ae5bc081"
       },
       "desc": {
         "fr": "Conception d'interfaces intuitives et ergonomiques, wireframes, prototypes interactifs haute fidélité et design systems modulaires.",
@@ -317,9 +318,9 @@
       "id": "web-dev",
       "number": "02",
       "title": {
-        "fr": "Développement Web",
-        "en": "Web Development",
-        "enOf": "c6357aef"
+        "fr": "Développement web",
+        "en": "Web development",
+        "enOf": "63aae34f"
       },
       "desc": {
         "fr": "Intégration et développement d'applications web sur mesure, modernes, véloces et pensées pour répondre précisément aux besoins de chaque projet.",
@@ -353,9 +354,9 @@
       "id": "comm-digitale",
       "number": "03",
       "title": {
-        "fr": "Communication Digitale",
-        "en": "Digital Communication",
-        "enOf": "a429f086"
+        "fr": "Communication digitale",
+        "en": "Digital communication",
+        "enOf": "7b9f1e66"
       },
       "desc": {
         "fr": "Élaboration de stratégies de contenu numérique, gestion de communautés et déploiement de campagnes multicanales engageantes.",
@@ -384,9 +385,9 @@
       "id": "dir-art",
       "number": "04",
       "title": {
-        "fr": "Direction Artistique",
-        "en": "Art Direction",
-        "enOf": "cbcf7e7d"
+        "fr": "Direction artistique",
+        "en": "Art direction",
+        "enOf": "f149625d"
       },
       "desc": {
         "fr": "Création d'identités visuelles singulières, déclinaison de chartes graphiques, typographie soignée et cohérence de marque.",
@@ -415,9 +416,9 @@
       "id": "prod-video",
       "number": "05",
       "title": {
-        "fr": "Production Audiovisuelle",
-        "en": "Audiovisual Production",
-        "enOf": "3a0fd9c3"
+        "fr": "Production audiovisuelle",
+        "en": "Audiovisual production",
+        "enOf": "ccd40363"
       },
       "desc": {
         "fr": "Captation photo, tournage et montage vidéo dynamique sur le terrain, étalonnage et formats courts optimisés pour le web et les réseaux.",
@@ -451,9 +452,9 @@
       "id": "gest-projet",
       "number": "06",
       "title": {
-        "fr": "Gestion de Projet Média",
-        "en": "Media Project Management",
-        "enOf": "d30ceaf3"
+        "fr": "Gestion de projet média",
+        "en": "Media project management",
+        "enOf": "265965f3"
       },
       "desc": {
         "fr": "Coordination d'initiatives pluridisciplinaires, méthodologies agiles, cadrage des besoins et pilotage rigoureux du brief à la livraison.",

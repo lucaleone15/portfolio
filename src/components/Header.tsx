@@ -253,8 +253,7 @@ export function Header({ activeSection }: HeaderProps) {
 
             <div className="pt-6 border-t border-black/10 dark:border-white/10 space-y-3">
               <div className="flex justify-between items-center text-xs text-neutral-500 dark:text-[#A1A1AA]">
-                <span className="font-medium">{lang === 'fr' ? 'Ingénierie des médias' : 'Media Engineering'}</span>
-                <span className="font-medium">HEIG-VD</span>
+                <span className="font-medium">{lang === 'fr' ? 'Communication digitale, design et web' : 'Digital communication, design and web'}</span>
               </div>
 
               <div className="flex gap-2">

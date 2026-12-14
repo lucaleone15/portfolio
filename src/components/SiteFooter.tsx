@@ -41,10 +41,6 @@ export function SiteFooter({ onAccent = false, rule = true }: { onAccent?: boole
         </Link>
         {/* Year may differ between build time and visit: not a real mismatch */}
         <span className="font-medium" suppressHydrationWarning>© {new Date().getFullYear()}</span>
-        <span className={tone.sep}>·</span>
-        <a href="https://heig-vd.ch/" target="_blank" rel="noopener noreferrer" className={link}>
-          HEIG-VD
-        </a>
       </div>
       <nav aria-label={lang === 'fr' ? 'Pied de page' : 'Footer'} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
         <Link href={sectionPath(lang, 'projets')} className={link}>

@@ -59,6 +59,8 @@ export function SkillsSection() {
   };
   useEffect(() => cancelHover, []);
 
+  const soft = 'font-normal text-neutral-900/55 dark:text-white/60';
+
   return (
     <section
       id="competences"
@@ -74,17 +76,16 @@ export function SkillsSection() {
           className="max-w-3xl mb-12 sm:mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.18]">
+            {/* Same weight split as the hero: the plain words light, the key words extra-bold */}
             {lang === 'fr' ? (
               <>
-                Savoir-faire alliant{' '}
-                <span className="text-[var(--accent)]">créativité</span> et{' '}
-                <span className="text-[var(--accent)]">technique</span>.
+                <span className={soft}>Savoir-faire alliant</span> créativité <span className={soft}>et</span> technique
+                <span className="text-[var(--accent)]">.</span>
               </>
             ) : (
               <>
-                Expertise bridging{' '}
-                <span className="text-[var(--accent)]">design</span> and{' '}
-                <span className="text-[var(--accent)]">technology</span>.
+                <span className={soft}>Expertise bridging</span> design <span className={soft}>and</span> technology
+                <span className="text-[var(--accent)]">.</span>
               </>
             )}
           </h2>

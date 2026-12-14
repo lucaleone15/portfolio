@@ -176,7 +176,7 @@ export default function CommandPaletteDialog({ open, onOpenChange }: { open: boo
           </Command.Item>
           <Command.Item
             value="cv curriculum resume voir view télécharger download"
-            onSelect={() => run(() => window.open(contact.cv, '_blank', 'noopener'))}
+            onSelect={() => run(() => window.open(lang === 'en' && contact.cvEn ? contact.cvEn : contact.cv, '_blank', 'noopener'))}
             className={item}
           >
             <Icon icon={Pdf02Icon} className="w-4 h-4 shrink-0 opacity-60" />

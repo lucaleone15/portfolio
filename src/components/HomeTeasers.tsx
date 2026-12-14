@@ -95,18 +95,23 @@ export function AboutTeaser() {
  * Home: the red contact sheet, short. The headline and one button to the Contact page (the form
  * lives there), then the site's footer and signature.
  */
+/** The hero panel's red gradient, mirrored: the bright centre top-left, so the page ends as it begins */
+const CONTACT_PANEL =
+  'radial-gradient(120% 95% at 22% 0%, #D81A3B 0%, #C50E36 26%, #A80A2E 50%, #5E0518 80%, #2E0211 100%)';
+
 export function ContactTeaser() {
   const { lang, t } = useLanguage();
   return (
     <section id="contact" className="relative pt-6 sm:pt-10 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div
         data-on-accent
+        style={{ background: CONTACT_PANEL }}
         className="relative overflow-hidden rounded-t-[2rem] sm:rounded-t-[3rem] bg-[var(--accent-light)] text-white pt-16 sm:pt-24 pb-20 sm:pb-28 selection:bg-white! selection:text-[var(--accent-light)]! [&_*:focus-visible]:outline-white"
       >
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute -top-1/3 -right-1/4 w-[70vw] h-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.14),transparent)]" />
-          <div className="absolute -bottom-1/3 -left-1/4 w-[70vw] h-[70vw] rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.22),transparent)]" />
-          <div className="paper-grain absolute inset-0 opacity-[0.08] mix-blend-overlay" />
+          {/* Same grain as the hero panel (lighter tiles on phones) */}
+          <div className="paper-grain absolute inset-0 opacity-[0.5] sm:opacity-[0.8] max-sm:[background-size:150px_150px] mix-blend-overlay" />
+          <div className="paper-grain paper-grain-fine absolute inset-0 opacity-[0.45] sm:opacity-[0.6] max-sm:[background-size:80px_80px] mix-blend-soft-light" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
           <TeaserHeader index={t('contact.index')} title={t('contact.title')} onAccent />

@@ -215,6 +215,7 @@ export const SiteSchema = z.object({
       github: str('GitHub').optional(),
       instagram: str('Instagram (données structurées et llms.txt, pas affiché sur le site)').optional(),
       cv: str('CV (pdf)'),
+      cvEn: str('CV en anglais (pdf), pour le site en anglais').optional(),
     })
     .describe('Contact'),
   hero: z

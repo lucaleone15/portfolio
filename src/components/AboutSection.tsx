@@ -136,7 +136,7 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
 
           {/* CV: same place and style as the projects filter button */}
           <a
-            href={contact.cv}
+            href={lang === 'en' && contact.cvEn ? contact.cvEn : contact.cv}
             target="_blank"
             rel="noopener"
             className="glass font-syne group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white inline-flex items-center gap-2 cursor-pointer active:scale-[0.97]"

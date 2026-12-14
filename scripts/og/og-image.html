@@ -1,57 +1,46 @@
 <!doctype html>
 <!--
   Social preview image (1200×630), rendered to public/og-image.jpg (headless Chrome, then JPEG):
-  same background as the intro / hero (accent "aurora" + grain) and the wordmark.
-  Regenerate after a design change (see scripts/og/README.md).
+  the home hero's red panel (same radial gradient and grain), its headline with the light/bold
+  weight split, and the cut-out portrait. Regenerate after a design change (see scripts/og/README.md).
 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Syne:wght@700&display=swap" rel="stylesheet" />
 <style>
   * { margin: 0; box-sizing: border-box; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; background: #0A0A0C; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #2E0211; }
   body { position: relative; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #fff; }
-  .blob { position: absolute; border-radius: 9999px; filter: blur(110px); }
-  .a { width: 720px; height: 720px; top: -320px; right: -180px; background: rgba(255, 46, 85, 0.42); }
-  .b { width: 620px; height: 620px; top: 120px; left: -320px; background: rgba(120, 20, 60, 0.45); }
-  .c { width: 480px; height: 480px; bottom: -300px; left: 430px; background: rgba(255, 110, 140, 0.18); }
-  .grain {
-    position: absolute; inset: 0; opacity: 0.09; mix-blend-mode: screen;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  }
-  .content { position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 800px; padding: 72px 0 72px 88px; display: flex; flex-direction: column; justify-content: space-between; }
-  .label { white-space: nowrap; font-size: 20px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
-  .name { font-size: 104px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
-  .tagline { margin-top: 20px; white-space: nowrap; font-size: 27px; font-weight: 500; line-height: 1.3; color: rgba(255,255,255,0.82); }
-  .tagline b { color: #FF2E55; font-weight: 800; }
-  /* Cut-out portrait (scripts/og/photo-transparent.png) rising from the bottom edge, with an
-     accent glow behind the head */
-  .glow { position: absolute; width: 560px; height: 560px; left: 680px; top: 0px; border-radius: 9999px;
-          background: radial-gradient(closest-side, rgba(255,46,85,0.55), rgba(255,46,85,0.12) 60%, transparent); filter: blur(10px); }
-  .cutout { position: absolute; height: 1062px; left: 618px; top: -85px; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.55)); }
-  .name .dot { color: #FF2E55; }
-  .bottom { display: flex; gap: 40px; align-items: baseline; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.6); }
+  /* Same gradient as the hero panel (Hero.tsx), bright centre low on the right */
+  .panel { position: absolute; inset: 0;
+           background: radial-gradient(120% 95% at 78% 100%, #D81A3B 0%, #C50E36 26%, #A80A2E 50%, #5E0518 80%, #2E0211 100%); }
+  .grain { position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  .content { position: absolute; z-index: 2; inset: 0; width: 780px; padding: 64px 0 60px 80px;
+             display: flex; flex-direction: column; justify-content: space-between; }
+  .brand { font-family: "Syne", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.01em; }
+  .brand span, .headline .dot { color: #FF2E55; }
+  .headline { font-size: 76px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; }
+  .headline .soft { font-weight: 400; color: rgba(255,255,255,0.7); }
+  .headline .dot { color: #fff; }
+  .bottom { display: flex; gap: 32px; align-items: baseline; font-size: 22px; font-weight: 500; color: rgba(255,255,255,0.75); }
   .bottom strong { color: #fff; font-weight: 700; }
+  .cutout { position: absolute; z-index: 1; height: 1000px; left: 660px; top: -60px;
+            filter: drop-shadow(0 30px 60px rgba(46,2,17,0.55)); }
 </style>
 </head>
 <body>
-  <div class="blob a"></div>
-  <div class="blob b"></div>
-  <div class="blob c"></div>
+  <div class="panel"></div>
   <div class="grain"></div>
+  <img class="cutout" src="photo-transparent.png" alt="" />
   <div class="content">
-    <p class="label">Ingénierie des médias · HEIG-VD</p>
-    <div>
-      <p class="name">Luca Leone<span class="dot">.</span></p>
-      <p class="tagline">Je transforme des <b>idées</b> en <b>expériences digitales</b>.</p>
-    </div>
+    <p class="brand">Luca Leone<span>.</span></p>
+    <p class="headline"><span class="soft">Je transforme des</span> idées <span class="soft">en</span><br />expériences digitales<span class="dot">.</span></p>
     <div class="bottom">
-      <span>Design · Communication · Web</span>
+      <span>Communication digitale, design et web</span>
       <strong>luca-leone.ch</strong>
     </div>
   </div>
-  <div class="glow"></div>
-  <img class="cutout" src="photo-transparent.png" alt="" />
 </body>
 </html>
