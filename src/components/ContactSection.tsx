@@ -1,3 +1,4 @@
+import { Breadcrumbs } from './Breadcrumbs';
 import { useEffect, useRef, useState, FormEvent } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'motion/react';
 import { useContact } from '../content/ContentContext';
@@ -169,6 +170,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
     <section id="contact" className="relative py-20 sm:py-28 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div className="relative max-w-7xl mx-auto px-6 sm:px-10">
         
+        {asPage && <Breadcrumbs items={[{ label: t('contact.title') }]} className="mb-8 sm:mb-10" />}
         {/* Page header, same as Projects and About */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -276,7 +278,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                           aria-checked={selected}
                           tabIndex={tabStop ? 0 : -1}
                           onClick={() => chooseTopic(topic)}
-                          className={`font-syne group h-11 px-2.5 sm:px-3 max-[359px]:text-[13px] inline-flex items-center justify-center gap-1.5 rounded-full border text-sm font-bold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-200 active:scale-[0.97] cursor-pointer ${
+                          className={`font-sans group h-11 px-2.5 sm:px-3 max-[359px]:text-[13px] inline-flex items-center justify-center gap-1.5 rounded-full border text-sm font-bold whitespace-nowrap transition-[background-color,border-color,color,scale] duration-200 active:scale-[0.97] cursor-pointer ${
                             selected
                               ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-contrast-text)]'
                               : `bg-transparent text-neutral-900 dark:text-white hover:border-[var(--accent)] hover:text-[var(--accent)] ${topicMissing ? 'border-[var(--accent)]' : 'border-black/20 dark:border-white/25'}`
@@ -371,7 +373,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                         {submitStatus === 'error' && (
                           <a
                             href={mailtoFallback}
-                            className="font-syne ml-2 inline-flex items-center gap-1.5 underline underline-offset-4 decoration-current/40 hover:decoration-current font-bold"
+                            className="font-sans ml-2 inline-flex items-center gap-1.5 underline underline-offset-4 decoration-current/40 hover:decoration-current font-bold"
                           >
                             {lang === 'fr' ? 'Envoyer via votre messagerie' : 'Send with your mail app'} ↗
                           </a>
@@ -387,7 +389,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
                     disabled={isSubmitting}
                     // The browser checks the text fields itself; the topic is flagged at the same time
                     onClick={() => !formData.subject && setTopicMissing(true)}
-                    className="font-syne relative min-w-[15rem] h-14 px-10 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black disabled:cursor-wait font-bold text-sm tracking-wide transition duration-200 cursor-pointer shadow-xs active:scale-[0.97] inline-flex items-center justify-center overflow-hidden"
+                    className="font-sans relative min-w-[15rem] h-14 px-10 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] hover:bg-neutral-900 hover:text-white dark:hover:bg-white dark:hover:text-black disabled:cursor-wait font-bold text-sm tracking-wide transition duration-200 cursor-pointer shadow-xs active:scale-[0.97] inline-flex items-center justify-center overflow-hidden"
                   >
                     {/* State morph: the labels cross-fade through a light blur so they read as one
                         element changing, not two swapping */}
@@ -460,7 +462,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
               <button
                 type="button"
                 onClick={writeAgain}
-                className="font-syne mt-10 h-12 px-6 rounded-full border border-black/20 dark:border-white/25 text-neutral-900 dark:text-white text-sm font-bold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] cursor-pointer"
+                className="font-sans mt-10 h-12 px-6 rounded-full border border-black/20 dark:border-white/25 text-neutral-900 dark:text-white text-sm font-bold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] cursor-pointer"
               >
                 {lang === 'fr' ? 'Envoyer un autre message' : 'Send another message'}
               </button>

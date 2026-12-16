@@ -245,13 +245,13 @@ export function NotFound() {
           <div className="flex flex-wrap gap-3.5">
             <Link
               href={homePath(lang)}
-              className="font-syne py-4 px-8 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] hover:opacity-90 text-sm sm:text-base font-bold transition active:scale-[0.97]"
+              className="font-sans py-4 px-8 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] hover:opacity-90 text-sm sm:text-base font-bold transition active:scale-[0.97]"
             >
               {fr ? 'Retour sur le tracé' : 'Back on track'}
             </Link>
             <Link
               href={sectionPath(lang, 'projets')}
-              className="glass font-syne py-4 px-8 rounded-full text-neutral-900 dark:text-white text-sm sm:text-base font-bold active:scale-[0.97]"
+              className="glass font-sans py-4 px-8 rounded-full text-neutral-900 dark:text-white text-sm sm:text-base font-bold active:scale-[0.97]"
             >
               {fr ? 'Voir les projets' : 'See the projects'}
             </Link>

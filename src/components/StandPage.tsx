@@ -189,13 +189,13 @@ export function StandPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href={hiddenPath(lang, 'podium')}
-            className="font-syne inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] text-sm font-bold active:scale-[0.97]"
+            className="font-sans inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] text-sm font-bold active:scale-[0.97]"
           >
             🏁 {fr ? 'Voir le podium des départs' : 'See the starts podium'}
           </Link>
           <Link
             href={homePath(lang)}
-            className="glass font-syne inline-flex items-center h-12 px-6 rounded-full text-neutral-900 dark:text-white text-sm font-bold active:scale-[0.97]"
+            className="glass font-sans inline-flex items-center h-12 px-6 rounded-full text-neutral-900 dark:text-white text-sm font-bold active:scale-[0.97]"
           >
             {fr ? 'Retour au portfolio' : 'Back to the portfolio'}
           </Link>

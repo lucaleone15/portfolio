@@ -261,9 +261,32 @@ function pageHead(lang: Language, page: SectionId): HeadData {
     canonical: abs(sectionPath(lang, page)),
     url: undefined,
     alternates: alternatesFor({ name: 'page', lang, page }),
-    // The person's structured data lives on the About page (the author URL) and the home page
-    jsonLd: page === 'a-propos' ? home.jsonLd : null,
+    // The person's structured data lives on the About page (the author URL) and the home page;
+    // every page carries its breadcrumb (Home / page), the same trail as the visible one
+    jsonLd: withBreadcrumb(page === 'a-propos' ? home.jsonLd : null, lang, PAGE_NAMES[lang][page], abs(sectionPath(lang, page))),
   };
+}
+
+const PAGE_NAMES: Record<Language, Record<SectionId, string>> = {
+  fr: { projets: 'Projets', 'a-propos': 'À propos', contact: 'Contact' },
+  en: { projets: 'Projects', 'a-propos': 'About', contact: 'Contact' },
+};
+
+/** Adds a BreadcrumbList (Home / name) to a page's JSON-LD, or makes it the only node */
+function withBreadcrumb(jsonLd: object | null, lang: Language, name: string, url: string): object {
+  const crumb = {
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: HOME_COPY[lang].home, item: abs(homePath(lang)) },
+      { '@type': 'ListItem', position: 2, name, item: url },
+    ],
+  };
+  if (!jsonLd) return { '@context': 'https://schema.org', '@graph': [crumb] };
+  const ld = jsonLd as { '@context'?: string; '@graph'?: object[] };
+  if (ld['@graph']) return { ...ld, '@graph': [...ld['@graph'], crumb] };
+  const { '@context': context = 'https://schema.org', ...node } = ld;
+  return { '@context': context, '@graph': [node, crumb] };
 }
 
 function blockImages(block: CaseBlock): string[] {
@@ -397,16 +420,21 @@ function privacyHead(lang: Language): HeadData {
     imageAlt: 'Luca Leone',
     // Useful to visitors, not a page anyone should land on from a search
     noindex: true,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${url}#webpage`,
+    jsonLd: withBreadcrumb(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: IN_LANGUAGE[lang],
+        isPartOf: { '@id': WEBSITE_ID },
+      },
+      lang,
+      lang === 'fr' ? 'Confidentialité' : 'Privacy',
       url,
-      name: title,
-      description,
-      inLanguage: IN_LANGUAGE[lang],
-      isPartOf: { '@id': WEBSITE_ID },
-    },
+    ),
   };
 }
 

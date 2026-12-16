@@ -1,3 +1,4 @@
+import { Breadcrumbs } from './Breadcrumbs';
 import { useLanguage } from '../context/LanguageContext';
 import { homePath, Link } from '../router';
 import { USER_INFO } from '../data/portfolioData';
@@ -213,6 +214,7 @@ export function PrivacyPolicy() {
   return (
     <main id="main-content" className="relative z-10 pt-28 sm:pt-36 pb-24 sm:pb-32">
       <article className="max-w-3xl mx-auto px-6 sm:px-10">
+        <Breadcrumbs items={[{ label: c.label }]} className="mb-8 sm:mb-10" />
         <p className="eyebrow sm:text-base text-[var(--accent)] mb-5">{c.label}</p>
         <h1 className="font-serif text-4xl sm:text-6xl font-extrabold tracking-[-0.035em] leading-[1.05] text-neutral-900 dark:text-white mb-6">
           {c.title}
@@ -260,7 +262,7 @@ export function PrivacyPolicy() {
           </p>
           <Link
             href={homePath(lang)}
-            className="font-syne inline-flex items-center gap-2 text-sm font-bold text-neutral-900 dark:text-white hover:text-[var(--accent)] transition-colors"
+            className="font-sans inline-flex items-center gap-2 text-sm font-bold text-neutral-900 dark:text-white hover:text-[var(--accent)] transition-colors"
           >
             ← {c.back}
           </Link>

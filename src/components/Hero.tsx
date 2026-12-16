@@ -136,7 +136,7 @@ function Headline({ running }: { running: boolean }) {
   return (
     <h1 className="font-normal">
       <span className="sr-only">
-        {lang === 'fr' ? 'Luca Leone, étudiant en ingénierie des médias à la HEIG-VD — ' : 'Luca Leone, Media Engineering student at HEIG-VD — '}
+        {lang === 'fr' ? 'Luca Leone, designer et développeur web, étudiant en ingénierie des médias à la HEIG-VD (Vaud) — ' : 'Luca Leone, web designer and developer, Media Engineering student at HEIG-VD (Vaud) — '}
       </span>
       {/* Phones */}
       <span className="sm:hidden block font-serif text-white leading-[1.04] tracking-[-0.04em] text-[clamp(2.4rem,11vw,3.4rem)]">
@@ -303,7 +303,7 @@ function InkPill({ href, label, tone }: { href: string; label: string; tone: 'so
       onPointerEnter={place}
       onPointerLeave={place}
       aria-label={label}
-      className={`group relative isolate overflow-hidden font-syne py-4 px-8 sm:px-9 rounded-full text-sm sm:text-base font-bold inline-flex items-center justify-center cursor-pointer active:scale-[0.97] transition-[scale,border-color] duration-200 ${
+      className={`group relative isolate overflow-hidden font-sans py-4 px-8 sm:px-9 rounded-full text-sm sm:text-base font-bold inline-flex items-center justify-center cursor-pointer active:scale-[0.97] transition-[scale,border-color] duration-200 ${
         solid ? 'bg-white text-[#8E0A26] shadow-[0_14px_34px_-14px_rgba(0,0,0,0.6)]' : 'border border-white/40 hover:border-white text-white'
       }`}
     >

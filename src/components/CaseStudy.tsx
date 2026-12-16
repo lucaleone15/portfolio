@@ -668,7 +668,7 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
                 <ProjectLogo project={project} scale={1.3} eager />
               </span>
             )}
-            <span {...edit('kind')} className="inline-flex h-7 items-center rounded-full bg-black/[0.06] px-3 font-syne text-xs font-bold text-neutral-800 dark:bg-white/[0.1] dark:text-white">
+            <span {...edit('kind')} className="inline-flex h-7 items-center rounded-full bg-black/[0.06] px-3 font-sans text-xs font-bold text-neutral-800 dark:bg-white/[0.1] dark:text-white">
               {PROJECT_KIND_LABEL[project.kind][lang]}
             </span>
           </div>
@@ -690,7 +690,7 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
                 href={link.href}
                 target="_blank"
                 rel="noopener"
-                className={`font-syne group inline-flex items-center gap-2 h-12 px-6 rounded-full text-sm font-bold transition active:scale-[0.97] ${
+                className={`font-sans group inline-flex items-center gap-2 h-12 px-6 rounded-full text-sm font-bold transition active:scale-[0.97] ${
                   i === 0 ? 'hover:opacity-90' : 'glass text-neutral-900 dark:text-white'
                 }`}
                 style={i === 0 ? { backgroundColor: 'var(--pa)', color: 'var(--pa-on)' } : undefined}

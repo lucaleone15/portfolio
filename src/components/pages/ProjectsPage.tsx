@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '../Breadcrumbs';
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Cancel01Icon, Search01Icon } from "@hugeicons/core-free-icons";
@@ -83,7 +84,7 @@ export function ProjectsPage() {
   const label =
     "shrink-0 sm:w-24 text-xs font-bold uppercase tracking-[0.12em] text-neutral-500 dark:text-[#A1A1AA]";
   const chip = (active: boolean) =>
-    `font-syne text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer font-bold active:scale-[0.97] transition-colors ${
+    `font-sans text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer font-bold active:scale-[0.97] transition-colors ${
       active
         ? "bg-neutral-900 text-white dark:bg-white dark:text-black"
         : "border border-black/10 dark:border-white/15 text-neutral-700 dark:text-[#D4D4D8] hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -96,6 +97,7 @@ export function ProjectsPage() {
         className="py-20 sm:py-28 bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
+          <Breadcrumbs items={[{ label: t("projects.title") }]} className="mb-8 sm:mb-10" />
           {/* Page header, same as About and Contact */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -216,6 +218,7 @@ export function ProjectsPage() {
             </div>
           </div>
 
+          <h2 className="sr-only">{fr ? "Liste des projets" : "List of projects"}</h2>
           {shown.length ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
               {shown.map((project, idx) => (
@@ -242,7 +245,7 @@ export function ProjectsPage() {
               <button
                 type="button"
                 onClick={() => setFilters({ q: "", cat: "", kind: "" })}
-                className="glass font-syne px-5 py-2.5 rounded-full text-sm font-bold text-neutral-900 dark:text-white cursor-pointer active:scale-[0.97]"
+                className="glass font-sans px-5 py-2.5 rounded-full text-sm font-bold text-neutral-900 dark:text-white cursor-pointer active:scale-[0.97]"
               >
                 {fr ? "Tout afficher" : "Show everything"}
               </button>

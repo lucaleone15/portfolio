@@ -370,7 +370,7 @@
 
 
 /* Small label over a title or a group, written as typed (no capitals, no spacing): one style
-   site-wide (body font; Syne is kept for pills and buttons). Colour per use: muted inside a
+   site-wide (body font; Syne is kept only for the name). Colour per use: muted inside a
    section, the accent above a page or section title, which also gets sm:text-base. */
 @utility eyebrow {
   font-family: var(--font-body);

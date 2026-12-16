@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowLeft01Icon, ArrowLeft02Icon, ArrowRight01Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
+import { Breadcrumbs } from './Breadcrumbs';
 import { ProjectLogo } from './ProjectLogo';
 import { Project } from '../types';
 import { projectAccentVars } from '../data/portfolioData';
@@ -63,17 +64,11 @@ export function ProjectDetailView({
       style={projectAccentVars(project)}
       className="project-accent min-h-screen bg-[#F9F9FB] text-neutral-900 dark:bg-[#0A0A0C] dark:text-white pt-24 sm:pt-28 pb-20 sm:pb-32 transition-colors duration-300"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10">
         {/* Sticky-friendly Navigation Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-6 mb-8 sm:mb-12">
-          {/* Back button */}
-          <Link
-            href={backHref}
-            className="glass font-syne group inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-neutral-900 dark:text-white text-xs sm:text-sm font-bold cursor-pointer active:scale-[0.97]"
-          >
-            <Icon icon={ArrowLeft02Icon} className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span>{lang === 'fr' ? 'Retour aux projets' : 'Back to projects'}</span>
-          </Link>
+          {/* Where we are: Home / Projects / this project */}
+          <Breadcrumbs items={[{ label: lang === 'fr' ? 'Projets' : 'Projects', href: backHref }, { label: project.name }]} />
 
           {/* Project Carousel Switcher Bar */}
           <div className="flex items-center gap-2 sm:gap-3">
@@ -85,7 +80,7 @@ export function ProjectDetailView({
             <Link
               href={prevHref}
               rel="prev"
-              className="glass font-syne inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-neutral-800 dark:text-white/90 hover:text-black dark:hover:text-white text-xs font-semibold cursor-pointer group active:scale-[0.97]"
+              className="glass font-sans inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-neutral-800 dark:text-white/90 hover:text-black dark:hover:text-white text-xs font-semibold cursor-pointer group active:scale-[0.97]"
               title={prevProject.name}
               aria-label={`${lang === 'fr' ? 'Projet précédent' : 'Previous project'} : ${prevProject.name}`}
             >
@@ -97,7 +92,7 @@ export function ProjectDetailView({
             <Link
               href={nextHref}
               rel="next"
-              className="glass font-syne inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-neutral-800 dark:text-white/90 hover:text-black dark:hover:text-white text-xs font-semibold cursor-pointer group active:scale-[0.97]"
+              className="glass font-sans inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-neutral-800 dark:text-white/90 hover:text-black dark:hover:text-white text-xs font-semibold cursor-pointer group active:scale-[0.97]"
               title={nextProject.name}
               aria-label={`${lang === 'fr' ? 'Projet suivant' : 'Next project'} : ${nextProject.name}`}
             >
@@ -176,7 +171,7 @@ export function ProjectDetailView({
             {/* Back to the list of projects (the card morphs back): same button as at the top */}
             <Link
               href={backHref}
-              className="glass font-syne group inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-neutral-900 dark:text-white text-xs sm:text-sm font-bold cursor-pointer active:scale-[0.97]"
+              className="glass font-sans group inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-neutral-900 dark:text-white text-xs sm:text-sm font-bold cursor-pointer active:scale-[0.97]"
             >
               <Icon icon={ArrowLeft02Icon} className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
               {lang === 'fr' ? 'Retour aux projets' : 'Back to projects'}

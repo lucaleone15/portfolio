@@ -240,7 +240,7 @@ export function Signature({ onAccent = true }: { onAccent?: boolean }) {
         transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
         className={`inline-block font-serif whitespace-nowrap font-black leading-[0.95] py-[0.14em] tracking-[-0.05em] bg-gradient-to-b bg-clip-text text-transparent ${
           onAccent
-            ? 'from-white via-white/70 to-white/10'
+            ? 'from-white to-white'
             : 'from-neutral-900 via-neutral-900/60 to-neutral-900/5 dark:from-white dark:via-white/60 dark:to-white/5'
         }`}
       >
@@ -254,7 +254,7 @@ export function Signature({ onAccent = true }: { onAccent?: boolean }) {
             const dot = e.currentTarget;
             void import('../easter/dotBall').then((m) => m.launchDot(dot));
           }}
-          className={`inline-block w-[0.155em] h-[0.155em] ml-[0.1265em] mr-[0.0765em] align-baseline cursor-pointer ${onAccent ? 'bg-[#0A0A0C]' : 'bg-[var(--accent)]'}`}
+          className={`inline-block w-[0.155em] h-[0.155em] ml-[0.1265em] mr-[0.0765em] align-baseline cursor-pointer ${onAccent ? 'bg-[#FF2E55]' : 'bg-[var(--accent)]'}`}
         />
       </motion.p>
     </div>

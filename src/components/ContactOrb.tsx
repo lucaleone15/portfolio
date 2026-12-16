@@ -110,7 +110,7 @@ export function ContactOrb({ href, label }: { href: string; label: string }) {
               up; its line grows on hover */}
           <span
             aria-hidden="true"
-            className="absolute left-full ml-6 top-1/2 -translate-y-1/2 sm:ml-0 sm:left-1/2 sm:-translate-x-1/2 sm:top-full sm:translate-y-0 sm:mt-8 whitespace-nowrap font-syne text-lg font-bold text-white"
+            className="absolute left-full ml-6 top-1/2 -translate-y-1/2 sm:ml-0 sm:left-1/2 sm:-translate-x-1/2 sm:top-full sm:translate-y-0 sm:mt-8 whitespace-nowrap font-sans text-lg font-bold text-white"
           >
             {label}
             <span className="absolute left-0 right-0 -bottom-1 h-[2px] bg-white origin-left scale-x-[0.35] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100 group-data-[pressed]:scale-x-100" />

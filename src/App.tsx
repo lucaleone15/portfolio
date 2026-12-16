@@ -11,8 +11,8 @@ import { NotFound } from './components/NotFound';
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { StandPage } from './components/StandPage';
 import { PodiumPage } from './components/PodiumPage';
-import { PageFooter } from './components/SiteFooter';
-import { AboutTeaser, ContactTeaser } from './components/HomeTeasers';
+import { SiteClosing } from './components/SiteClosing';
+import { AboutTeaser } from './components/HomeTeasers';
 import { watchPrinting } from './print';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -98,7 +98,7 @@ function PortfolioApp() {
       ) : route.name === 'privacy' ? (
         <>
           <PrivacyPolicy />
-          <PageFooter />
+          <SiteClosing />
         </>
       ) : route.name === 'stand' ? (
         <StandPage />
@@ -107,7 +107,7 @@ function PortfolioApp() {
       ) : route.name === 'page' ? (
         <>
           {route.page === 'projets' ? <ProjectsPage /> : route.page === 'a-propos' ? <AboutPage /> : <ContactPage />}
-          <PageFooter />
+          <SiteClosing withContact={route.page !== 'contact'} />
         </>
       ) : selectedProject ? (
         <>
@@ -116,7 +116,7 @@ function PortfolioApp() {
             projects={allProjects}
             backHref={sectionPath(lang, 'projets')}
           />
-          <PageFooter />
+          <SiteClosing />
         </>
       ) : (
         <main id="main-content" className="relative z-10">
@@ -124,7 +124,7 @@ function PortfolioApp() {
           <SkillsSection />
           <ProjectsSection />
           <AboutTeaser />
-          <ContactTeaser />
+          <SiteClosing id="contact" />
         </main>
       )}
     </div>

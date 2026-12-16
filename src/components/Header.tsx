@@ -62,10 +62,10 @@ export function Header({ activeSection }: HeaderProps) {
     };
   }, [isMenuOpen]);
 
-  const navItems: { id: SectionId; label: string; index: string }[] = [
-    { id: 'projets', label: t('nav.projects'), index: t('projects.index') || '01' },
-    { id: 'a-propos', label: t('nav.about'), index: t('about.index') || '02' },
-    { id: 'contact', label: t('nav.contact'), index: t('contact.index') || '03' },
+  const navItems: { id: SectionId; label: string }[] = [
+    { id: 'projets', label: t('nav.projects') },
+    { id: 'a-propos', label: t('nav.about') },
+    { id: 'contact', label: t('nav.contact') },
   ];
 
   return (
@@ -102,7 +102,7 @@ export function Header({ activeSection }: HeaderProps) {
                   key={item.id}
                   href={sectionPath(lang, item.id)}
                   aria-current={activeSection === item.id ? 'location' : undefined}
-                  className={`font-syne cursor-pointer transition px-4 py-2 rounded-full text-xs active:scale-[0.97] ${
+                  className={`font-sans cursor-pointer transition px-4 py-2 rounded-full text-xs active:scale-[0.97] ${
                     activeSection === item.id
                       ? 'bg-[var(--accent)] text-[var(--accent-contrast-text)] font-bold shadow-[0_4px_14px_-4px_rgba(var(--accent-rgb),0.6)]'
                       : 'text-neutral-600 dark:text-[#A1A1AA] hover:text-[var(--accent)] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] font-semibold'
@@ -121,7 +121,7 @@ export function Header({ activeSection }: HeaderProps) {
                   keepScroll
                   hrefLang="fr"
                   aria-current={lang === 'fr' ? 'true' : undefined}
-                  className={`font-syne px-2.5 py-1 rounded-full text-xs transition cursor-pointer ${
+                  className={`font-sans px-2.5 py-1 rounded-full text-xs transition cursor-pointer ${
                     lang === 'fr'
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-bold shadow-xs'
                       : 'text-neutral-500 dark:text-[#A1A1AA] hover:text-[var(--accent)] font-medium'
@@ -136,7 +136,7 @@ export function Header({ activeSection }: HeaderProps) {
                   keepScroll
                   hrefLang="en"
                   aria-current={lang === 'en' ? 'true' : undefined}
-                  className={`font-syne px-2.5 py-1 rounded-full text-xs transition cursor-pointer ${
+                  className={`font-sans px-2.5 py-1 rounded-full text-xs transition cursor-pointer ${
                     lang === 'en'
                       ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-bold shadow-xs'
                       : 'text-neutral-500 dark:text-[#A1A1AA] hover:text-[var(--accent)] font-medium'
@@ -156,7 +156,7 @@ export function Header({ activeSection }: HeaderProps) {
             <button
               ref={menuButtonRef}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="font-syne md:hidden flex items-center gap-2 h-10 px-4 rounded-full bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/10 dark:hover:bg-white/15 text-neutral-900 dark:text-white text-xs font-bold cursor-pointer transition active:scale-[0.97]"
+              className="font-sans md:hidden flex items-center gap-2 h-10 px-4 rounded-full bg-black/[0.05] dark:bg-white/[0.08] hover:bg-black/10 dark:hover:bg-white/15 text-neutral-900 dark:text-white text-xs font-bold cursor-pointer transition active:scale-[0.97]"
               aria-label={isMenuOpen ? t('nav.close') : t('nav.menu')}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
@@ -195,37 +195,35 @@ export function Header({ activeSection }: HeaderProps) {
             // Same path in and out (spatial consistency); leaving is faster than arriving
             exit={{ x: '100%', transition: { duration: 0.2, ease: [0.32, 0.72, 0, 1] } }}
             transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
-            className="glass-bar fixed inset-y-2 right-2 z-[60] w-[calc(100%-1rem)] sm:w-[380px] rounded-[2rem] p-8 sm:p-10 flex flex-col justify-between"
+            // The site's red panel: nearly black at the top, bright at the bottom
+            style={{ background: 'radial-gradient(140% 90% at 80% 100%, #E0243F 0%, #C50E36 30%, #8E0A26 55%, #4A0414 80%, #1E010B 100%)' }}
+            className="fixed inset-y-2 right-2 z-[60] w-[calc(100%-1rem)] sm:w-[380px] overflow-hidden rounded-[2rem] p-8 sm:p-10 flex flex-col justify-between text-white shadow-2xl [&_*:focus-visible]:outline-white"
           >
-            <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-4 text-xs text-neutral-500 dark:text-[#A1A1AA]">
-              <span className="uppercase tracking-wider font-semibold">{t('nav.menu')}</span>
+            <div className="paper-grain pointer-events-none absolute inset-0 opacity-[0.5] [background-size:150px_150px] mix-blend-overlay" aria-hidden="true" />
+
+            <div className="relative flex items-center justify-end border-b border-white/20 pb-4 text-xs text-white/75">
               <div className="flex items-center gap-2.5">
-                <div className="flex items-center p-0.5 bg-black/5 dark:bg-white/[0.06] rounded-full text-xs font-semibold">
-                  <Link
-                    href={alternatePath(route, 'fr')}
-                    keepScroll
-                    hrefLang="fr"
-                    aria-current={lang === 'fr' ? 'true' : undefined}
-                    onClick={closeMenu}
-                    className={`font-syne px-2.5 py-1 rounded-full cursor-pointer transition-colors ${lang === 'fr' ? 'bg-black text-white dark:bg-white dark:text-black font-bold' : 'text-neutral-500 dark:text-zinc-400 hover:text-black dark:hover:text-white'}`}
-                  >
-                    FR
-                  </Link>
-                  <Link
-                    href={alternatePath(route, 'en')}
-                    keepScroll
-                    hrefLang="en"
-                    aria-current={lang === 'en' ? 'true' : undefined}
-                    onClick={closeMenu}
-                    className={`font-syne px-2.5 py-1 rounded-full cursor-pointer transition-colors ${lang === 'en' ? 'bg-black text-white dark:bg-white dark:text-black font-bold' : 'text-neutral-500 dark:text-zinc-400 hover:text-black dark:hover:text-white'}`}
-                  >
-                    EN
-                  </Link>
+                <div className="flex items-center p-0.5 bg-white/10 rounded-full text-xs font-semibold">
+                  {(['fr', 'en'] as const).map((l) => (
+                    <Link
+                      key={l}
+                      href={alternatePath(route, l)}
+                      keepScroll
+                      hrefLang={l}
+                      aria-current={lang === l ? 'true' : undefined}
+                      onClick={closeMenu}
+                      className={`font-sans px-2.5 py-1 rounded-full cursor-pointer transition-colors ${lang === l ? 'bg-white text-[#C50E36] font-bold' : 'text-white/75 hover:text-white'}`}
+                    >
+                      {l.toUpperCase()}
+                    </Link>
+                  ))}
                 </div>
-                <ThemeToggle />
+                <div className="[&_button]:text-white [&_button:hover]:bg-white/10">
+                  <ThemeToggle />
+                </div>
                 <button
                   onClick={() => setIsMenuOpen(false)}
-                  className="p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/10 text-neutral-900 dark:text-white cursor-pointer transition-colors"
+                  className="w-9 h-9 rounded-full bg-white text-[#C50E36] inline-flex items-center justify-center cursor-pointer active:scale-[0.95] transition-transform"
                   aria-label={t('nav.close')}
                 >
                   <Icon icon={Cancel01Icon} className="w-4 h-4" />
@@ -233,57 +231,40 @@ export function Header({ activeSection }: HeaderProps) {
               </div>
             </div>
 
-            <div className="space-y-3 my-auto">
+            <div className="relative space-y-1 my-auto">
               {navItems.map((item) => (
                 <Link
                   key={item.id}
                   href={sectionPath(lang, item.id)}
                   onClick={closeMenu}
-                  className="w-full text-left group flex items-baseline gap-4 cursor-pointer p-4 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition"
+                  aria-current={activeSection === item.id ? 'page' : undefined}
+                  className="block w-full text-left cursor-pointer px-3 py-2 rounded-2xl text-[3.25rem] leading-[1.05] sm:text-6xl font-extrabold tracking-tight text-white hover:bg-white/10 transition"
                 >
-                  <span className="index-number text-2xl sm:text-3xl text-neutral-500 dark:text-white/60 group-hover:text-[var(--accent)] transition-colors shrink-0">
-                    {item.index}
-                  </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white group-hover:text-[var(--accent)] transition-colors">
-                    {item.label}
-                  </span>
+                  {item.label}
                 </Link>
               ))}
             </div>
 
-            <div className="pt-6 border-t border-black/10 dark:border-white/10 space-y-3">
-              <div className="flex justify-between items-center text-xs text-neutral-500 dark:text-[#A1A1AA]">
-                <span className="font-medium">{lang === 'fr' ? 'Communication digitale, design et web' : 'Digital communication, design and web'}</span>
-              </div>
-
+            <div className="relative pt-6 border-t border-white/20 space-y-3">
+              <p className="text-xs font-medium text-white/75">
+                {lang === 'fr' ? 'Communication digitale, design et web' : 'Digital communication, design and web'}
+              </p>
               <div className="flex gap-2">
-                <a
-                  href={contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2.5 rounded-full bg-black/[0.05] hover:bg-black hover:text-white dark:bg-white/[0.08] dark:hover:bg-white dark:hover:text-black text-neutral-900 dark:text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors text-xs cursor-pointer"
-                >
+                <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="flex-1 py-2.5 rounded-full bg-white/10 hover:bg-white hover:text-[#C50E36] text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors text-xs cursor-pointer">
                   <Icon icon={Linkedin02Icon} className="w-4 h-4" />
                   <span>LinkedIn</span>
                   <Icon icon={ArrowUpRight01Icon} className="w-3 h-3" />
                 </a>
-
                 {contact.github && (
-                  <a
-                    href={contact.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-2.5 rounded-full bg-black/[0.05] hover:bg-black hover:text-white dark:bg-white/[0.08] dark:hover:bg-white dark:hover:text-black text-neutral-900 dark:text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors text-xs cursor-pointer"
-                  >
+                  <a href={contact.github} target="_blank" rel="noopener noreferrer" className="flex-1 py-2.5 rounded-full bg-white/10 hover:bg-white hover:text-[#C50E36] text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors text-xs cursor-pointer">
                     <Icon icon={GithubIcon} className="w-4 h-4" />
                     <span>GitHub</span>
                     <Icon icon={ArrowUpRight01Icon} className="w-3 h-3" />
                   </a>
                 )}
-
                 <a
                   href={`mailto:${contact.email}`}
-                  className="flex-1 py-2.5 rounded-full bg-neutral-900 text-white hover:bg-[var(--accent)] hover:text-[var(--accent-contrast-text)] dark:bg-white dark:text-black dark:hover:bg-[var(--accent)] dark:hover:text-[var(--accent-contrast-text)] font-bold inline-flex items-center justify-center gap-1 shadow-xs transition-colors text-xs cursor-pointer"
+                  className="flex-1 py-2.5 rounded-full bg-white text-[#8E0A26] hover:bg-white/90 font-bold inline-flex items-center justify-center gap-1 transition-colors text-xs cursor-pointer"
                 >
                   <span>Email</span>
                   <Icon icon={ArrowUpRight01Icon} className="w-3 h-3" />

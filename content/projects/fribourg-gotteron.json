@@ -83,9 +83,9 @@
       "enOf": "73c04a38"
     },
     "description": {
-      "fr": "Un programme de match sur téléphone pour Fribourg-Gottéron : utile avant, pendant et après le match, chaque rubrique vendue à un sponsor et mesurée.",
-      "en": "A phone match programme for Fribourg-Gottéron: useful before, during and after the game, with every section sold to a sponsor and measured.",
-      "enOf": "f57371a8"
+      "fr": "Un programme de match sur téléphone pour Fribourg-Gottéron : utile avant, pendant et après le match, chaque rubrique vendue à un sponsor.",
+      "en": "A phone match programme for Fribourg-Gottéron: useful before, during and after the game, with every section sold to a sponsor.",
+      "enOf": "9ffb84d7"
     },
     "llms": "**[Fribourg-Gottéron – Programme de match digital](https://luca-leone.ch/projets/fribourg-gotteron)** (2026) :\n   - *Type* : Projet académique sur un cas réel, le HC Fribourg-Gottéron (cours EvalOptPro, HEIG-VD).\n   - *Problème* : le programme de match actuel, un PDF, s'ouvre une fois pour la composition ; il est lent, peu lisible sur téléphone et coupé par des annonces non traduites.\n   - *Réponse* : un programme sur téléphone utile avant, pendant et après le match (composition, classement en direct, règles, quiz, concours, retour à la maison), où chaque rubrique est présentée par un sponsor ; trois offres de sponsoring (6'000, 15'000 et 21'500 CHF par saison) et une mesure en quatre niveaux, de l'exposition à la conversion.\n   - *Rôle* : concept en équipe de quatre (Romain Blanchard, Cindy Demont, Luca Leone, Sacha Loskov) ; Luca a développé le prototype (React, TypeScript, Google Analytics 4, français et allemand) et le tableau de bord des sponsors.\n   - *Statut* : concept et prototype présentés le 12 novembre 2026 ; les objectifs de la V1 (3'850 visites par match, 40 % des spectateurs, 30 % des visites hors de l'app du club) sont des cibles, pas des résultats.\n   - *Outils* : Figma, FigJam, React, TypeScript, GA4."
   },

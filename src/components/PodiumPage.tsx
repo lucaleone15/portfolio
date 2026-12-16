@@ -72,7 +72,7 @@ export function PodiumPage() {
           <button
             type="button"
             onClick={race}
-            className="font-syne inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] text-sm font-bold cursor-pointer active:scale-[0.97]"
+            className="font-sans inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[var(--accent)] text-[var(--accent-contrast-text)] text-sm font-bold cursor-pointer active:scale-[0.97]"
           >
             🚦 {fr ? 'Tenter le départ' : 'Take the start'}
           </button>

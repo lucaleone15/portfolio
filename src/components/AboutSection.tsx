@@ -1,3 +1,4 @@
+import { Breadcrumbs } from './Breadcrumbs';
 import { ArrowUpRight01Icon, Pdf02Icon } from '@hugeicons/core-free-icons';
 import { Icon } from './Icon';
 import { motion } from 'motion/react';
@@ -37,6 +38,8 @@ function bioWords(paragraph: string) {
 /** `asPage`: on the About page, the section's title is the page's h1 */
 export function AboutSection({ asPage = false }: { asPage?: boolean }) {
   const Heading = asPage ? 'h1' : 'h2';
+  // One level below the section's title, whatever it is
+  const SubHeading = asPage ? 'h2' : 'h3';
   const { lang, t } = useLanguage();
 
   const { bio, quote, education, experience, languages, passions } = useSite().about;
@@ -115,6 +118,7 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
   return (
     <section ref={sectionRef} id="a-propos" className="relative py-20 sm:py-28 border-b border-black/[0.06] dark:border-white/[0.06] bg-[#F9F9FB] dark:bg-[#0A0A0C] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 sm:px-10">
+        {asPage && <Breadcrumbs items={[{ label: t('about.title') }]} className="mb-8 sm:mb-10" />}
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -139,7 +143,7 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
             href={lang === 'en' && contact.cvEn ? contact.cvEn : contact.cv}
             target="_blank"
             rel="noopener"
-            className="glass font-syne group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white inline-flex items-center gap-2 cursor-pointer active:scale-[0.97]"
+            className="glass font-sans group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white inline-flex items-center gap-2 cursor-pointer active:scale-[0.97]"
           >
             <Icon icon={Pdf02Icon} className="w-4 h-4" />
             {lang === 'fr' ? 'Voir mon CV' : 'View my CV'}
@@ -256,9 +260,9 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-6"
             >
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <SubHeading className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
                 {t('about.experienceTitle')}
-              </h3>
+              </SubHeading>
 
               <div data-timeline className="relative space-y-8 pl-8">
                 {/* Rail + progress drawn by the scroll */}
@@ -328,9 +332,9 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
               transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6 space-y-6"
             >
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
+              <SubHeading className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
                 {t('about.educationTitle')}
-              </h3>
+              </SubHeading>
 
               <div data-timeline className="relative space-y-8 pl-8">
                 {/* Rail + progress drawn by the scroll */}

@@ -56,9 +56,6 @@ export function ProjectsSection() {
           className="flex flex-wrap items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-6 mb-12"
         >
           <div className="flex items-baseline gap-3.5">
-            <span className="index-number text-2xl sm:text-3xl text-neutral-500 dark:text-white/40">
-              {t('projects.index')}
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl text-neutral-900 dark:text-white tracking-tight font-extrabold">
               {t('projects.title')}
             </h2>
@@ -106,7 +103,7 @@ function AllProjectsLink({ className = 'inline-flex' }: { className?: string }) 
   return (
     <Link
       href={sectionPath(lang, 'projets')}
-      className={`glass font-syne group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white items-center gap-2 cursor-pointer active:scale-[0.97] ${className}`}
+      className={`glass font-sans group px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-neutral-900 dark:text-white items-center gap-2 cursor-pointer active:scale-[0.97] ${className}`}
     >
       {lang === 'fr' ? 'Voir tous les projets' : 'See all projects'}
       <Icon icon={ArrowRight02Icon} className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
