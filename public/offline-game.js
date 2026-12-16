@@ -99,7 +99,7 @@
   ctx.scale(dpr, dpr);
 
   var ROAD_L = 58, ROAD_R = W - 58; // asphalt between the kerbs (grass wide enough to show its mown stripes)
-  var KART_W = 27, KART_H = 76, KART_Y = H - 96; // the car's size on the track (its drawing is 200 × 560)
+  var KART_W = 29, KART_H = 76, KART_Y = H - 96; // the car's size on the track (its drawing is 174 × 452)
   var HIT_W = 22, HIT_H = 62; // a little forgiving: wheels brushing a cone don't count
 
   // The car (kept by the service worker); until it loads, a simple shape stands in
